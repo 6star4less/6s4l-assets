@@ -1,0 +1,32 @@
+{
+ "golf": 17,
+ "sport": {
+  "Rose Bowl": 0,
+  "Australian Open": 0,
+  "Super Bowl": 1,
+  "Daytona 500": 0,
+  "Australian Grand Prix": 0,
+  "Japanese Grand Prix": 1,
+  "Men's Final Four": 0,
+  "Masters": 0,
+  "Bahrain Grand Prix": 0,
+  "Kentucky Derby": 0,
+  "Miami Grand Prix": 0,
+  "Canadian Grand Prix": 0,
+  "French Open": 5,
+  "Indy 500": 0,
+  "Champions League Final": 0,
+  "Monaco Grand Prix": 9,
+  "US Open Golf": 0,
+  "Women's World Cup": 0,
+  "Wimbledon": 26,
+  "MLB All-Star Game": 0,
+  "The Open": 4,
+  "Belgian Grand Prix": 0,
+  "Hungarian Grand Prix": 0,
+  "Ryder Cup": 0,
+  "Rugby World Cup": 8,
+  "Summer Games": 0,
+  "FIFA World Cup": 0
+ }
+}
