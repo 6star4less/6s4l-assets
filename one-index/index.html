@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Raleway,Arial
 .menu h2{font-size:12.5px;font-weight:800;color:var(--mute);margin:0 0 6px}
 .menu h2+div{margin-bottom:16px}
 .menu a{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600}
-.menu a:hover{background:var(--card)}.menu a.on{background:#1B2E6B;color:#fff}
+.menu a:focus{outline:none}.menu a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}.menu a:hover{background:var(--card)}.menu a.on{background:#1B2E6B;color:#fff}
 .menu a i{font-style:normal;font-weight:500;color:var(--mute);font-size:13px}.menu a.on i{color:#C9D4F2}
 .menu .il{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--mute)}
 .menu .il a{display:inline;padding:0;color:var(--blue)}
@@ -267,7 +267,7 @@ function send(body,msg,okText){msg.className='note';msg.textContent='Sending...'
 let FBK='';
 $('fb').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){FBK=c.dataset.v;$('fb').querySelectorAll('.chip').forEach(n=>n.classList.toggle('on',n===c));$('fbMore').hidden=false;$('fbNote').focus();return}
   if(e.target.id==='fbSend'){send({action:'feedback',kind:'Simplified index: '+FBK,note:$('fbNote').value,email:$('fbMail').value,page:'Simplified index',where:location.hash||'',clicks:'',device:navigator.userAgent.slice(0,140)},$('fbMsg'),'Thank you. That has come straight to me.');e.target.disabled=true}});
-$('menuList').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();try{history.replaceState(null,'','#'+a.dataset.s)}catch(_){}go(a.dataset.s)});
+$('menuList').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=a.dataset.s;if(STATE[s]&&STATE[s].open){openReg(s);try{history.replaceState(null,'',location.pathname)}catch(_){}return}try{history.replaceState(null,'','#'+s)}catch(_){}go(s)});
 $('mGo').addEventListener('change',e=>{if(e.target.value){try{history.replaceState(null,'','#'+e.target.value)}catch(_){}go(e.target.value)}});
 const routeTo=()=>{const h=location.hash.slice(1);if(h&&$(h))go(h)};window.addEventListener('hashchange',routeTo);
 Promise.all(['summary','golf','sport'].map(n=>fetch('data/'+n+'.json').then(r=>r.json()))).then(([m,g,sp])=>{META=m;GOLF=g.sailings||{};SPORT=sp||{};renderTop();routeTo()}).catch(()=>{$('note').textContent='The index could not load. Refresh to try again.'});
