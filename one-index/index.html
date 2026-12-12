@@ -99,6 +99,7 @@ tr.cr>td{background:var(--soft);padding:12px}
 .fb b{font-weight:800}.fb .opt{display:flex;flex-wrap:wrap;gap:6px}.fb textarea{font:inherit;font-size:15px;width:100%;min-height:62px;border:1px solid var(--line);border-radius:9px;padding:8px}
 .fb .more{flex:1 1 100%;display:grid;gap:8px}.fb .more[hidden]{display:none}.fb .more input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:9px;padding:7px 10px}
 .fb .ok{color:var(--green);font-weight:700}.fb .bad{color:var(--red);font-weight:700}
+.guide{margin:0 0 10px;font-size:14.5px;font-weight:800}.guide a{color:var(--blue);text-decoration:none}
 .links a.live{position:relative;display:inline-flex;align-items:center;gap:4px;margin:0 0 3px auto;width:max-content;background:#C62828;color:#fff;border-radius:5px;padding:1px 7px;font-size:11.5px;letter-spacing:.06em;font-weight:800}
 .links a.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 .links a.live:hover{background:#9E1C1C}
@@ -120,7 +121,7 @@ tr.cr>td{background:var(--soft);padding:12px}
 <div class="in page">
   <nav class="menu" aria-label="Destinations">
     <h2>DESTINATIONS</h2><div id="menuList"></div>
-    <h2>GUIDES</h2><div><a href="https://www.6star4less.com/post/antarctic_ultimate_discount_guide" target="_top">Antarctica guide</a><a href="https://www.6star4less.com/post/galapagos-cruise-guide-best-discounts" target="_top">Galapagos guide</a><a href="https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know" target="_top">Alaska guide</a><a href="https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide" target="_top">Tahiti guide</a></div>
+    <h2>GUIDES</h2><div><a href="https://www.6star4less.com/post/antarctic_ultimate_discount_guide" target="_top">Antarctica guide</a><a href="https://www.6star4less.com/post/galapagos-cruise-guide-best-discounts" target="_top">Galapagos guide</a><a href="https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know" target="_top">Alaska guide</a><a href="https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide" target="_top">Tahiti guide</a><a href="https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises" target="_top">Kimberley guide</a></div>
     <h2>FULL INDEXES</h2><div><a href="https://www.6star4less.com/" target="_top">Cruise price index</a><a href="https://www.6star4less.com/antarctica-cruise-deals" target="_top">Antarctica</a><a href="https://www.6star4less.com/galapagos-price-index" target="_top">Galapagos</a><a href="https://www.6star4less.com/kimberley-price-index" target="_top">Kimberley</a></div>
     <p class="il">Airline staff: interline fares are on the <a href="https://www.6star4less.com/interline-1" target="_top">closed interline page</a>.</p>
     <div class="key" id="key"></div>
@@ -156,6 +157,7 @@ const key=x=>x[13]+'|'+x[2];
 function live(x){const v=META.vid[x[0]];if(!v)return '';const sid=META.sid[x[1]],[y,m]=x[2].split('-');
   return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin=1013&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
 const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x[0]),'ship='+encodeURIComponent(x[1]),'depart='+encodeURIComponent(dn(x[2])),'nights='+x[3],'source=simplified-index','intent=ask'].join('&');
+const GUIDE={antarctica:['https://www.6star4less.com/post/antarctic_ultimate_discount_guide','Read my Antarctica guide'],galapagos:['https://www.6star4less.com/post/galapagos-cruise-guide-best-discounts','Read my Galapagos guide'],alaska:['https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know','Read my Alaska guide'],kimberley:['https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises','Read my Kimberley guide'],'south-pacific-australia':['https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide','Read my Tahiti guide']};
 const SIG='https://static.wixstatic.com/media/efb2a7_0948d49d69d540feb17bac8dc606056d~mv2.png';
 const EXEC='https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec';
 const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -224,7 +226,7 @@ function list(s){const st=STATE[s],len=(LEN[s]||[]).find(l=>l[0]===st.len);
     .sort((a,b)=>st.sort==='price'?a[7]-b[7]:(a[2]<b[2]?-1:a[2]>b[2]?1:a[7]-b[7]))}
 function body(r){const s=r.slug,st=STATE[s],all=DATA[s],L=list(s);st.view=L;const months=[...new Set(all.map(x=>x[2].slice(0,7)))].sort(),lines=[...new Set(all.map(x=>x[0]))].sort();
   const has=k=>all.some(x=>x[10].includes(k));
-  return (BAN[s]?`<img class="ban" src="${BAN[s]}" alt="${esc(r.name)}">`:'')+`<div class="body"><div class="share">Share: <code>${esc(location.host+location.pathname)}#${s}</code><button class="btn" data-k="copy">Copy link</button><span data-copied hidden>Copied</span></div>
+  return (BAN[s]?`<img class="ban" src="${BAN[s]}" alt="${esc(r.name)}">`:'')+`<div class="body">${GUIDE[s]?`<p class="guide"><a href="${GUIDE[s][0]}" target="_top">${GUIDE[s][1]} &rarr;</a></p>`:''}<div class="share">Share: <code>${esc(location.host+location.pathname)}#${s}</code><button class="btn" data-k="copy">Copy link</button><span data-copied hidden>Copied</span></div>
   <div class="ctl"><select data-k="line" aria-label="Cruise line"><option value="all">All cruise lines</option>${lines.map(l=>`<option${st.line===l?' selected':''}>${esc(l)}</option>`).join('')}</select>
   <select data-k="max" aria-label="Budget"><option value="0">Any budget</option>${[3000,5000,8000,12000,20000].map(v=>`<option value="${v}"${+st.max===v?' selected':''}>Up to ${fmt(v)}</option>`).join('')}</select>
   <select data-k="mon" aria-label="Month"><option value="all">Every month</option>${months.map(m=>`<option value="${m}"${st.mon===m?' selected':''}>${ym(m)}</option>`).join('')}</select>
