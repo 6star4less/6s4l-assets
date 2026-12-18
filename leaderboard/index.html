@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cruise leaderboard | 6 Star 4 Less</title>
+<meta name="description" content="This week's best cruise deals by brand, by destination and by month, from Fleet Captain James's cruise price index at 6 Star 4 Less.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* S6-LEADERBOARD, 19 Dec 2026. James: "Leaderboard is very strong feature only we have ... a page that opens from weekly wrap to leader board that allows people to search by brand, month, region." Data: the simplified index's weekly files. */
+:root{color-scheme:light;--bg:#EAECF0;--card:#fff;--ink:#1B2E6B;--text:#2a3352;--mute:#5d6578;--line:#dde3ed;--soft:#F4F6FA;--blue:#4A78D4;--green:#0E8A3E;--red:#B8322A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.45 Raleway,Arial,sans-serif}
+a{color:var(--blue)}
+.top{background:var(--ink);color:#fff}
+.top .in{max-width:1100px;margin:0 auto;padding:22px 16px 18px}
+.top img{height:38px;display:block;margin-bottom:12px}
+h1{margin:0;font-size:30px;font-weight:800;line-height:1.15}
+.top p{margin:6px 0 0;color:#cfd8f2;font-size:15.5px}
+.top .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.top .links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:6px 13px;font-weight:700;font-size:13.5px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(27,46,107,.06)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button,.rank button{font:700 13.5px Raleway,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.tabs button.on,.rank button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;flex:1 1 11em;max-width:16em}
+.rank{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rank span{font-weight:700;font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
+.note{color:var(--mute);font-size:13.5px;margin:8px 2px 0}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(27,46,107,.06)}
+.rk{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.rk.t{background:var(--ink);color:#fff}
+.grp{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+.ship{font-weight:800;color:var(--ink);font-size:16px}
+.sub{color:var(--mute);font-size:13.5px}
+.pr{text-align:right;white-space:nowrap}
+.pr b{display:block;font-size:19px;color:var(--ink);font-weight:800}
+.pr .a{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.pr .m{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;border-radius:12px;padding:2px 8px}
+.m.s{background:#E6F4EC;color:var(--green)}.m.n{background:var(--soft);color:var(--ink)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.live{background:var(--red);color:#fff;text-decoration:none;font:800 10.5px/1 Raleway,Arial,sans-serif;letter-spacing:.6px;padding:5px 8px;border-radius:5px}
+.ask{font-weight:700;font-size:13px;text-decoration:none}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);font-size:12.5px}
+@media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 1fr;}.rk{width:30px;height:30px;font-size:13px}.pr{grid-column:2;text-align:left}.acts{justify-content:flex-start}select{max-width:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<img src="https://static.wixstatic.com/media/efb2a7_8c7e9991cbd848649d14848d59426fd6~mv2.png" alt="6 Star 4 Less">
+<h1>Cruise leaderboard</h1>
+<p>The best deals this week by brand, by destination and by month. Only on my price index.</p>
+<p id="stamp"></p>
+<div class="links"><a href="https://6star4less.github.io/6s4l-assets/wraps/latest.html">This week's wrap</a><a href="https://6star4less.github.io/6s4l-assets/one-index/">Search every cruise deal</a></div>
+</div></div>
+<main>
+<div class="panel">
+<div class="tabs" id="tabs">
+<button data-v="top" class="on">Top 10</button><button data-v="brand">Best by brand</button><button data-v="region">Best by destination</button><button data-v="month">Best by month</button>
+</div>
+<div class="ctl"><select id="fBrand" aria-label="Brand"></select><select id="fRegion" aria-label="Destination"></select><select id="fMonth" aria-label="Month"></select></div>
+<div class="rank" id="rank"><span>Rank by</span><button data-v="fare" class="on">Lowest fare</button><button data-v="ppn">Lowest per night</button><button data-v="save">Biggest saving</button></div>
+<p class="note" id="note"></p>
+</div>
+<div id="list"><p class="empty">Loading this week's fares&hellip;</p></div>
+</main>
+<footer>Fares are per person, twin share, in US dollars, cruise only, as at the date above. A$ figures are approximate conversions. Fares change daily, so check LIVE prices or ask me before you book. Fleet Captain James, 6 Star 4 Less.</footer>
+<script>
+(function(){
+const BASE='../one-index/data/';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const dn=iso=>{const [y,m,d]=iso.split('-');return (+d)+' '+MN[m-1]+' '+y},ym=s=>{const [y,m]=s.split('-');return LONG[m-1]+' '+y};
+const port=p=>String(p||'').split(',')[0].replace(/ \(.*/,'');
+const route=x=>port(x[4])===port(x[5])?port(x[4])+' round trip':port(x[4])+' to '+port(x[5]);
+let META,ALL=[],S={view:'top',brand:'all',region:'all',month:'all',by:'fare'};
+try{const h=new URLSearchParams(location.hash.slice(1));['view','brand','region','month','by'].forEach(k=>{if(h.get(k))S[k]=h.get(k)})}catch(e){}
+const aud=n=>'A$'+(Math.round(n*META.aud/10)*10).toLocaleString('en-US');
+function live(x){const v=META.vid[x[0]];if(!v)return '';const sid=META.sid[x[1]],[y,m]=x[2].split('-');
+  return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin=1013&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
+const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x[0]),'ship='+encodeURIComponent(x[1]),'depart='+encodeURIComponent(dn(x[2])),'nights='+x[3],'source=leaderboard','intent=ask'].join('&');
+const ppn=x=>x[3]?x[7]/x[3]:1e9;
+/* A brochure figure far above the fare is a bad brochure figure, not a saving. */
+const save=x=>(x[15]&&x[15]>x[7])?Math.round(100*(x[15]-x[7])/x[15]):0;
+const okSave=x=>{const s=save(x);return s>0&&s<90};
+const score=x=>S.by==='ppn'?ppn(x):S.by==='save'?(okSave(x)?-save(x):1e9):x[7];
+function pool(){return ALL.filter(o=>(S.brand==='all'||o.x[0]===S.brand)&&(S.region==='all'||o.slug===S.region)&&(S.month==='all'||o.x[2].slice(0,7)===S.month)&&(S.by!=='save'||okSave(o.x)))}
+function best(list,keyf){const m={};list.forEach(o=>{const k=keyf(o);if(!m[k]||score(o.x)<score(m[k].x))m[k]=o});return Object.entries(m)}
+function rowHTML(o,i,grp){const x=o.x,s=save(x),lv=live(x);
+  const metric=S.by==='ppn'?`<span class="m n">${fmt(ppn(x))} a night</span>`:(okSave(x)?`<span class="m s">save ${s}%</span>`:'');
+  return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div><div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div></div>
+  <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">LIVE</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div></div>`}
+function render(){
+  const P=pool();let out='',n=0;
+  const lbl={fare:'lowest fare',ppn:'lowest price per night',save:'biggest saving off the brochure fare'}[S.by];
+  if(S.view==='top'){const seen={},L=[];P.slice().sort((a,b)=>score(a.x)-score(b.x)).forEach(o=>{const k=o.x[1]+'|'+o.x[2]+'|'+o.x[7];if(!seen[k]){seen[k]=1;L.push(o)}});
+    out=L.slice(0,10).map((o,i)=>rowHTML(o,i)).join('');n=Math.min(10,L.length);$('note').textContent='The top 10 by '+lbl+'.';}
+  else{const kf=S.view==='brand'?o=>o.x[0]:S.view==='region'?o=>o.region:o=>o.x[2].slice(0,7);
+    let E=best(P,kf);E.sort(S.view==='month'?(a,b)=>a[0]<b[0]?-1:1:(a,b)=>score(a[1].x)-score(b[1].x));
+    out=E.map(([k,o],i)=>rowHTML(o,i,S.view==='month'?ym(k):k)).join('');n=E.length;
+    $('note').textContent='The single best deal '+({brand:'for each brand',region:'in each destination',month:'in each month'}[S.view])+', by '+lbl+'.';}
+  $('list').innerHTML=out||'<p class="empty">Nothing matches. Try another brand, destination or month.</p>';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  document.querySelectorAll('#rank button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.by));
+  try{history.replaceState(null,'','#'+new URLSearchParams(S).toString())}catch(e){}
+}
+function selects(){
+  const brands=[...new Set(ALL.map(o=>o.x[0]))].sort(),mons=[...new Set(ALL.map(o=>o.x[2].slice(0,7)))].sort();
+  $('fBrand').innerHTML='<option value="all">Every brand</option>'+brands.map(b=>`<option${S.brand===b?' selected':''} value="${esc(b)}">${esc(b)}</option>`).join('');
+  $('fRegion').innerHTML='<option value="all">Every destination</option>'+META.regions.map(r=>`<option${S.region===r.slug?' selected':''} value="${r.slug}">${esc(r.name)}</option>`).join('');
+  $('fMonth').innerHTML='<option value="all">Every month</option>'+mons.map(m=>`<option${S.month===m?' selected':''} value="${m}">${ym(m)}</option>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;render()}});
+$('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.by=b.dataset.v;render()}});
+$('fBrand').addEventListener('change',e=>{S.brand=e.target.value;render()});
+$('fRegion').addEventListener('change',e=>{S.region=e.target.value;render()});
+$('fMonth').addEventListener('change',e=>{S.month=e.target.value;render()});
+fetch(BASE+'summary.json').then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
+  $('stamp').textContent='Fares as at '+m.built+'.';
+  const NS=new Set(m.notsold||[]),today=new Date().toISOString().slice(0,10);
+  return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json').then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0)ALL.push({x,slug:r.slug,region:r.name})}))))
+}).then(()=>{selects();render()}).catch(()=>{$('list').innerHTML='<p class="empty">The leaderboard could not load. Please try again shortly.</p>'});
+})();
+</script>
+</body>
+</html>
