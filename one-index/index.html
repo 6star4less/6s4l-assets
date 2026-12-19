@@ -174,7 +174,10 @@ const GUIDE={antarctica:['https://www.6star4less.com/post/antarctic_ultimate_dis
 /* S6-GUIDEICON, 19 Dec 2026. James: "an icon for guide book ... when searching generally and regions are mixed up, that guide icon should be on line items." Inside a destination the guide link sits at the top, so the rows there carry no book. Tahiti: South Pacific sailings that start or end in French Polynesia only. */
 const TAHITI=/papeete|tahiti|bora bora|moorea|raiatea|huahine|taha|fakarava|rangiroa|nuku hiva|marquesas|tuamotu|french polynesia/i;
 const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10.3 4.9 7.7 4.3 3.5 4.5v13.6c4.2-.2 6.8.4 8.5 1.7 1.7-1.3 4.3-1.9 8.5-1.7V4.5c-4.2-.2-6.8.4-8.5 1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.2v13.6" stroke="currentColor" stroke-width="1.6"/></svg>';
-function guideFor(slug,x){const g=GUIDE[slug];if(!g)return null;if(slug==='south-pacific-australia'&&!TAHITI.test((x[4]||'')+' '+(x[5]||'')))return null;return g}
+/* Antarctica: the destination also holds South American coastal sailings, so the book only goes on expedition ships leaving the usual gateways in the Antarctic season (October to March). */
+const EXPED=/^(HX|Seabourn|Silversea|Scenic|Ponant|Quark|Lindblad|Atlas|Viking|Aurora|Swan Hellenic)/,ANTGATE=/ushuaia|buenos aires|punta arenas|puerto williams|santiago|montevideo|valparaiso|puerto madryn/i;
+function guideFor(slug,x){const g=GUIDE[slug];if(!g)return null;if(slug==='south-pacific-australia'&&!TAHITI.test((x[4]||'')+' '+(x[5]||'')))return null;
+  if(slug==='antarctica'){const m=+x[2].slice(5,7);if(!EXPED.test(x[0])||!ANTGATE.test(x[4]||'')||!(m>=10||m<=3))return null}return g}
 function guideIcon(slug,x){const g=guideFor(slug,x);if(!g)return '';const place=g[1].replace(/^Read my /,'').replace(/ guide$/,'');
   return `<span class="ib guide" tabindex="0" data-k="ib" aria-label="${esc(g[1])}">${BOOK}<span class="pop"><b>My ${esc(place)} guide</b>I have written a guide to cruising ${esc(place)}. Worth a read before you book.<br><a href="${g[0]}" target="_top">${esc(g[1])} &rarr;</a></span></span>`}
 
