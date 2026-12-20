@@ -30,7 +30,8 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 .rank{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .rank span{font-weight:700;font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
 .note{color:var(--mute);font-size:13.5px;margin:8px 2px 0}
-.row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(27,46,107,.06)}
+/* S6-LBMAPS, 20 Dec 2026. James: "can we have clickable maps for all on leader board". Thumbnail in the row; a tap opens the map full width under it (inline, never position:fixed). */
+.row{display:grid;grid-template-columns:46px 104px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(27,46,107,.06)}
 .rk{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
 .rk.t{background:var(--ink);color:#fff}
 .grp{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
@@ -45,8 +46,10 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 .live{background:var(--red);color:#fff;text-decoration:none;font:800 10.5px/1 Raleway,Arial,sans-serif;letter-spacing:.6px;padding:5px 8px;border-radius:5px}
 .ask{font-weight:700;font-size:13px;text-decoration:none}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
+.mp{display:block;width:104px;height:66px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);padding:0;cursor:pointer}.mp img{width:100%;height:100%;object-fit:cover;display:block}.mp.no{cursor:default;border:0;background:transparent}
+.big{grid-column:1/-1;display:none;margin-top:4px}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
 footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);font-size:12.5px}
-@media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 1fr;}.rk{width:30px;height:30px;font-size:13px}.pr{grid-column:2;text-align:left}.acts{justify-content:flex-start}select{max-width:none}}
+@media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 84px 1fr;}.mp{width:84px;height:56px}.pr{grid-column:3;text-align:left}.rk{width:30px;height:30px;font-size:13px}.acts{justify-content:flex-start}select{max-width:none}}
 </style>
 </head>
 <body>
@@ -79,12 +82,14 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 const dn=iso=>{const [y,m,d]=iso.split('-');return (+d)+' '+MN[m-1]+' '+y},ym=s=>{const [y,m]=s.split('-');return LONG[m-1]+' '+y};
 const port=p=>String(p||'').split(',')[0].replace(/ \(.*/,'');
 const route=x=>port(x[4])===port(x[5])?port(x[4])+' round trip':port(x[4])+' to '+port(x[5]);
-let META,ALL=[],S={view:'top',brand:'all',region:'all',month:'all',by:'fare'};
+let META,MAPS={},ALL=[],S={view:'top',brand:'all',region:'all',month:'all',by:'fare'};
 try{const h=new URLSearchParams(location.hash.slice(1));['view','brand','region','month','by'].forEach(k=>{if(h.get(k))S[k]=h.get(k)})}catch(e){}
 const aud=n=>'A$'+(Math.round(n*META.aud/10)*10).toLocaleString('en-US');
 function live(x){const v=META.vid[x[0]];if(!v)return '';const sid=META.sid[x[1]],[y,m]=x[2].split('-');
   return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin=1013&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
 const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x[0]),'ship='+encodeURIComponent(x[1]),'depart='+encodeURIComponent(dn(x[2])),'nights='+x[3],'source=leaderboard','intent=ask'].join('&');
+/* S6-LBMIN5, 20 Dec 2026. James: "Remove 3/4 day. These should never be in leader board or weekly wrap." */
+const MINN=5;
 const ppn=x=>x[3]?x[7]/x[3]:1e9;
 /* A brochure figure far above the fare is a bad brochure figure, not a saving. */
 const save=x=>(x[15]&&x[15]>x[7])?Math.round(100*(x[15]-x[7])/x[15]):0;
@@ -94,8 +99,10 @@ function pool(){return ALL.filter(o=>(S.brand==='all'||o.x[0]===S.brand)&&(S.reg
 function best(list,keyf){const m={};list.forEach(o=>{const k=keyf(o);if(!m[k]||score(o.x)<score(m[k].x))m[k]=o});return Object.entries(m)}
 function rowHTML(o,i,grp){const x=o.x,s=save(x),lv=live(x);
   const metric=S.by==='ppn'?`<span class="m n">${fmt(ppn(x))} a night</span>`:(okSave(x)?`<span class="m s">save ${s}%</span>`:'');
-  return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div><div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div></div>
-  <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">LIVE</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div></div>`}
+  const mu=MAPS[x[1]+'|'+x[2]]||'';
+  const mp=mu?`<button class="mp" type="button" data-m="${esc(mu)}" aria-label="Show the route map"><img src="${esc(mu)}" alt="Route map" loading="lazy"></button>`:'<span class="mp no"></span>';
+  return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div>${mp}<div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div></div>
+  <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">LIVE</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div>${mu?`<div class="big"><a href="${esc(mu)}" target="_blank" rel="noopener"><img alt="Route map, ${esc(route(x))}" loading="lazy"></a><div class="cap">${esc(route(x))}. Tap the map to open it full size.</div></div>`:''}</div>`}
 function render(){
   const P=pool();let out='',n=0;
   const lbl={fare:'lowest fare',ppn:'lowest price per night',save:'biggest saving off the brochure fare'}[S.by];
@@ -112,19 +119,20 @@ function render(){
 }
 function selects(){
   const brands=[...new Set(ALL.map(o=>o.x[0]))].sort(),mons=[...new Set(ALL.map(o=>o.x[2].slice(0,7)))].sort();
-  $('fBrand').innerHTML='<option value="all">Every brand</option>'+brands.map(b=>`<option${S.brand===b?' selected':''} value="${esc(b)}">${esc(b)}</option>`).join('');
+  $('fBrand').innerHTML='<option value="all">Our preferred brands</option>'+brands.map(b=>`<option${S.brand===b?' selected':''} value="${esc(b)}">${esc(b)}</option>`).join('');
   $('fRegion').innerHTML='<option value="all">Every destination</option>'+META.regions.map(r=>`<option${S.region===r.slug?' selected':''} value="${r.slug}">${esc(r.name)}</option>`).join('');
   $('fMonth').innerHTML='<option value="all">Every month</option>'+mons.map(m=>`<option${S.month===m?' selected':''} value="${m}">${ym(m)}</option>`).join('');
 }
+$('list').addEventListener('click',e=>{const b=e.target.closest('.mp[data-m]');if(!b)return;const big=b.parentNode.querySelector('.big');if(!big)return;const im=big.querySelector('img');if(!im.src)im.src=b.dataset.m;big.classList.toggle('on')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;render()}});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.by=b.dataset.v;render()}});
 $('fBrand').addEventListener('change',e=>{S.brand=e.target.value;render()});
 $('fRegion').addEventListener('change',e=>{S.region=e.target.value;render()});
 $('fMonth').addEventListener('change',e=>{S.month=e.target.value;render()});
-fetch(BASE+'summary.json').then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
+fetch(BASE+'maps.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(mp=>{MAPS=mp||{};return fetch(BASE+'summary.json')}).then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
   $('stamp').textContent='Fares as at '+m.built+'.';
-  const NS=new Set(m.notsold||[]),today=new Date().toISOString().slice(0,10);
-  return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json').then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0)ALL.push({x,slug:r.slug,region:r.name})}))))
+  const NS=new Set([...(m.notsold||[]),...(m.midrange||[])])/* S6-MIDRANGE2: mid range lines never on the leaderboard */,today=new Date().toISOString().slice(0,10);
+  return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json').then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0&&x[3]>=MINN)ALL.push({x,slug:r.slug,region:r.name})}))))
 }).then(()=>{selects();render()}).catch(()=>{$('list').innerHTML='<p class="empty">The leaderboard could not load. Please try again shortly.</p>'});
 })();
 </script>
