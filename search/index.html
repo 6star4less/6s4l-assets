@@ -12,6 +12,7 @@
 body{margin:0}
 :root{color-scheme:light;--navy:#1B2E6B;--blue:#4A78D4;--ink:#1F2A44;--mute:#6B7489;--faint:#98A0B3;--line:#E7EAF1;--soft:#F5F7FB;--tint:#EEF2FB;--dn:#2E8B57;--up:#B5473F}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{background:#E9ECF2}
 body{margin:0;color:var(--ink);font:14px/1.45 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
@@ -130,6 +131,16 @@ a{color:var(--blue);text-decoration:none}
 .mapx{position:relative;padding:8px 4px 14px;border-bottom:1px solid var(--line)}.mapx img{display:block;width:100%;max-width:760px;border-radius:8px}.mapx .x{all:unset;cursor:pointer;position:absolute;top:14px;right:10px;background:#fff;border:1px solid #CFD7E8;border-radius:6px;padding:3px 9px;font-size:12.5px;color:var(--navy)}
 .wf{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.wf input{flex:1 1 200px;max-width:280px;border:1px solid #CFD7E8;border-radius:7px;padding:6px 10px;font-size:14px}.wf .w{border:0;cursor:pointer;background:var(--navy);color:#fff;border-radius:7px;padding:7px 14px;font-size:12.5px}
 .fmsg{font-size:12.5px}.fmsg.ok{color:var(--navy)}.fmsg.bad{color:var(--up)}
+.ilw{border:1px solid #CFD7E8;border-radius:10px;padding:12px 16px;margin:10px 0;background:#FAFBFE}
+.ilw .k{font-size:12px;color:var(--blue);display:flex}.ilw .x{all:unset;cursor:pointer;color:var(--faint);font-size:12px;margin-left:auto}
+.ilw .wt{display:block;font-size:17px;font-weight:600;margin:2px 0 8px}
+.wn{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute)}.wn b{color:var(--navy);font-size:16px;font-weight:600;margin-right:4px}
+.ilw h4{margin:16px 0 4px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.wr{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.wr b{font-weight:600}
+.wl{color:var(--mute);font-size:12.5px}.wd{color:var(--mute);font-size:12.5px}
+.wp{text-align:right;white-space:nowrap}.wp b{color:var(--navy);font-size:14.5px}.wp .ws{display:block;font-size:11.5px;color:var(--faint)}.wp a{font-size:12px;margin-left:8px}
+.wo{margin:2px 0;padding-left:18px;font-size:13px}.wf2{font-size:12px;color:var(--faint);margin:12px 0 0}
+.wrapb[role=button],.sidewrap[role=button]{cursor:pointer}
 .wlp ul{margin:6px 0 0;padding-left:18px;font-size:13px}.wlp li{margin:2px 0}
 .feat{display:grid;gap:10px;margin:10px 0 6px}
 .fc{border:1px solid #CFD7E8;border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:#FAFBFE}
@@ -152,6 +163,9 @@ a{color:var(--blue);text-decoration:none}
 .lnd{all:unset;cursor:pointer;display:block;padding:2px 0;font-size:12.5px;color:var(--ink)}.lnd:hover,.lnd.on{color:var(--blue)}.lnd:focus-visible{outline:2px solid var(--blue)}
 @media(max-width:640px){.fc{grid-template-columns:minmax(0,1fr)}.fc .bt{grid-row:auto;grid-column:1;flex-direction:row}}
 .ilb{all:unset;cursor:pointer;display:inline-flex;border-radius:3px}.ilb:focus-visible{outline:2px solid var(--blue)}
+.tag.ilt{background:var(--navy);color:#fff;border-color:var(--navy)}
+.br .pr small s{color:var(--faint)}
+.sh2{display:none}
 .tag{display:inline-block;font-size:11px;line-height:17px;padding:0 6px;border:1px solid #CFD7E8;border-radius:4px;color:var(--navy);margin-left:6px;vertical-align:1px;font-weight:500}
 .ab{all:unset;cursor:pointer;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#7C869B}
 .ab:hover{background:var(--soft);color:var(--navy)}
@@ -163,6 +177,7 @@ a{color:var(--blue);text-decoration:none}
 .showmore{display:block;margin:16px auto 0;border:1px solid #CFD7E8;background:#fff;color:var(--navy);border-radius:8px;padding:9px 18px;cursor:pointer}
 .empty{padding:30px 4px;color:var(--mute)}
 .fbt{display:none}
+.sortm{display:none}
 #pop{position:absolute;z-index:20;width:280px;background:#fff;border:1px solid #DCE1EA;border-radius:10px;box-shadow:0 10px 28px rgba(20,30,60,.16);padding:12px 14px;font-size:13px;line-height:1.45;display:none}
 #pop .pp{font-size:15px;font-weight:600;color:var(--navy)}
 #pop .au{color:var(--mute)}
@@ -181,8 +196,12 @@ a{color:var(--blue);text-decoration:none}
 }
 @media(max-width:640px){
  .htop{flex-direction:column-reverse;align-items:flex-start;gap:10px}.me{flex-direction:row;margin:0}
- .br{grid-template-columns:minmax(0,1fr) auto}.br .t1,.br .t2{grid-column:1/-1}.br .pr{grid-row:3;grid-column:1;text-align:left;align-self:center}.br .t3{grid-row:3;grid-column:2}
- .go{flex:1 1 100%}.rh>div:last-child{width:100%}.sorts{flex:1}.sorts button{flex:1;padding:7px 4px;font-size:12px}.big{font-size:19px}
+ .br{grid-template-columns:minmax(0,1fr) auto}.br .t1,.br .t2{grid-column:1/-1}.br .pr{grid-row:3;grid-column:1;text-align:left;align-self:center;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}.br .pr small{display:inline;white-space:nowrap}.br .pr{flex-wrap:nowrap!important}.br .t3 .live{padding:4px 8px;margin:0 2px}.br .t3 .ab{width:28px}.br .t3{grid-row:3;grid-column:2}
+ .lg2{display:none}.sh2{display:inline}
+ .go{flex:1 1 100%}.rh>div:last-child{width:100%;flex-wrap:wrap}.sorts{display:none!important}.big{font-size:19px}
+ .fbt{background:var(--navy);color:#fff;border-color:var(--navy);font-size:14px;padding:8px 16px}
+ #wlb{font-size:14px;padding:8px 14px}
+ .sortm{display:block;flex:1 1 100%;margin-top:2px;appearance:none;border:1px solid #CFD7E8;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B7489' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;padding:9px 32px 9px 12px;font-size:16px;color:var(--navy)}
  .dd{width:100%}.dd .lcol{columns:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -214,7 +233,8 @@ a{color:var(--blue);text-decoration:none}
    </aside>
    <main>
     <div class="rh"><div class="big"><span class="n" id="cnt">0</span> <span id="cntT">cruises match</span></div>
-     <div style="display:flex;gap:8px;align-items:center"><button class="pill fbt" id="fbt">Filters</button><button class="pill" id="wlb">Wish list</button><div class="sorts" id="sorts"><button data-s="soon">Soonest</button><button data-s="low" class="on">Lowest fare</button><button data-s="pn">Per night</button><button data-s="drop">Biggest drop</button></div></div></div>
+     <div style="display:flex;gap:8px;align-items:center"><button class="pill fbt" id="fbt">Filters</button><button class="pill" id="wlb">Wish list</button><select class="sortm" id="sortm" aria-label="Sort"><option value="low">Sort: lowest fare</option><option value="soon">Sort: soonest</option><option value="pn">Sort: lowest per night</option><option value="drop">Sort: biggest drop</option></select><div class="sorts" id="sorts"><button data-s="soon">Soonest</button><button data-s="low" class="on">Lowest fare</button><button data-s="pn">Per night</button><button data-s="drop">Biggest drop</button></div></div></div>
+    <div class="ilw" id="ilw" hidden></div>
     <div class="act" id="act"></div>
     <div class="fc wlp" id="wlp" hidden></div>
     <div class="feat" id="feat"></div>
@@ -228,6 +248,8 @@ a{color:var(--blue);text-decoration:none}
 
 <script>
 {
+/* S6-SEARCHIL: the interline page sets window.S6IL and embeds window.S6DATA. Never host interline data publicly. */
+const IL=!!window.S6IL;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString('en-US');
@@ -264,7 +286,7 @@ const PN_MAX=1500,PN_STEP=50,NB=PN_MAX/PN_STEP+1; /* last bin is 1,500 and up */
 const GROUPS=[
  {k:'pn',t:'Your budget, per night',type:'budget'},
  {k:'mov',t:'Price movement this week',type:'list',opts:[['dn','Fares falling'],['up','Fares rising']]},
- {k:'lb',t:'Leaderboard',type:'list',opts:[['on','Leaderboard sailings only','Top 10 for its cruise line, destination or month']]},
+ ...(IL?[{k:'ft',t:'Fare type',type:'list',opts:[['I','Interline fares only','Airline staff fares. Untick to see retail fares too']]}]:[{k:'lb',t:'Leaderboard',type:'list',opts:[['on','Leaderboard sailings only','Top 10 for its cruise line, destination or month']]}]),
  {k:'host',t:'Hosted voyages',type:'list',opts:[['h','Sail with Fleet Captain James','I&rsquo;m on board with you, plus trips with dates to come']]},
  {k:'who',t:'Best for',type:'list',opts:[['pref','Preferred by Captain James','Windstar and Azamara level and above'],['fam','Families','Royal Caribbean and Celebrity'],['ret','Retirees','Everything except Royal Caribbean and Celebrity']]},
  {k:'reg',t:'Destination',type:'list'},
@@ -273,7 +295,7 @@ const GROUPS=[
  {k:'when',t:'Special dates',type:'list',opts:[['xmas','Christmas at sea'],['nye','New Year&rsquo;s Eve at sea'],['home','Close to home','Australia, New Zealand and the Pacific']]},
  {k:'sea',t:'Season',type:'list',opts:[['P','Peak season'],['S','Shoulder season'],['O','Off season'],['dry','Avoid the wet season']]},
  {k:'solo',t:'Travelling solo',type:'list',opts:[['o','No single supplement','One person pays one fare']]},
- {k:'int',t:'Your interests',type:'list',opts:[['p','Captain&rsquo;s Picks'],['i','Interline available','Airline staff rates on the interline page'],['f','Golf cruises'],['t','Sport events'],['g','Group departures']]},
+ {k:'int',t:'Your interests',type:'list',opts:[['p','Captain&rsquo;s Picks'],...(IL?[]:[['i','Interline available','Airline staff rates on the interline page']]),['f','Golf cruises'],['t','Sport events'],['g','Group departures']]},
  {k:'deal',t:'Deals and specials',type:'list',opts:[['s','On sale'],['b','Black Friday, Ponant Festif Superlatif'],['m','Mini Group, 5th cabin free'],['x','Exclusive rates']]},
  {k:'inc',t:'Inclusions',type:'list',and:1,opts:INCDEF.map(d=>[d[0],d[1]])},
  {k:'nts',t:'Nights',type:'list',opts:[['a','Up to 6'],['b','7 to 10'],['c','11 to 14'],['d','15 to 21'],['e','22 or more']]},
@@ -281,7 +303,7 @@ const GROUPS=[
  {k:'size',t:'Ship size',type:'list',opts:[['s','Small, up to 300 guests'],['m','Mid size, 300 to 1,000'],['l','Large, over 1,000']]},
  {k:'age',t:'Ship age',type:'list',opts:[['n','Built 2020 or later'],['m','Built 2010 to 2019'],['o','Built before 2010']]}
 ];
-const blank=()=>({host:new Set(),co:new Set(),who:new Set(),lb:new Set(),mov:new Set(),solo:new Set(),reg:new Set(),mon:new Set(),line:new Set(),pn:[0,NB-1],when:new Set(),sea:new Set(),int:new Set(),deal:new Set(),inc:new Set(),nts:new Set(),cab:new Set(),size:new Set(),age:new Set()});
+const blank=()=>({ft:new Set(IL?['I']:[]),host:new Set(),co:new Set(),who:new Set(),lb:new Set(),mov:new Set(),solo:new Set(),reg:new Set(),mon:new Set(),line:new Set(),pn:[0,NB-1],when:new Set(),sea:new Set(),int:new Set(),deal:new Set(),inc:new Set(),nts:new Set(),cab:new Set(),size:new Set(),age:new Set()});
 let P=blank(),A=blank(),SORT='low',SHOWN=30,CUR=[],OPEN=new Set(),FAV=new Set();
 const clone=s=>{const o={};for(const k in s)o[k]=s[k] instanceof Set?new Set(s[k]):s[k].slice();return o};
 const same=(a,b)=>Object.keys(a).every(k=>a[k] instanceof Set?(a[k].size===b[k].size&&[...a[k]].every(v=>b[k].has(v))):a[k][0]===b[k][0]&&a[k][1]===b[k][1]);
@@ -293,20 +315,20 @@ function prep(){
   const onNight=(mm,dd)=>{for(const yy of [y,y+1]){const t=new Date(yy,mm,dd);if(st<=t&&en>t)return true}return false};
   const nb=Math.min(NB-1,Math.floor(r[7]/r[3]/PN_STEP));
   const from=D.ports[r[4]],to=D.ports[r[5]];
-  return {line,ship,iso:r[2],ym:r[2].slice(0,7),m,n:r[3],from,to,cab:D.cabins[r[6]],fare:r[7],mv:r[8],f:r[9],was:r[10],reg,pn:Math.round(r[7]/r[3]),nb,
+  return {texts:r[13]?String(r[13]).split('|'):[],ilf:r[9].includes('I'),retail:r[12]||0,line,ship,iso:r[2],ym:r[2].slice(0,7),m,n:r[3],from,to,cab:D.cabins[r[6]],fare:r[7],mv:r[8],f:r[9],was:r[10],reg,pn:Math.round(r[7]/r[3]),nb,
    inc:LINEINC[line]||new Set(),size:si[0]==null?'':si[0]<=300?'s':si[0]<=1000?'m':'l',age:si[1]==null?'':si[1]>=2020?'n':si[1]>=2010?'m':'o',
    hosted:HOSTED.has(ship+'|'+r[2])||r[9].includes('h'),xmas:onNight(11,25),nye:onNight(11,31),home:HOME.has(from)||HOME.has(to),sea:(SEASON[reg]||'')[m-1]||'',wet:(WET[reg]||[]).includes(m),
    nts:r[3]<=6?'a':r[3]<=10?'b':r[3]<=14?'c':r[3]<=21?'d':'e'}});
  MID=new Set(D.mid||[]);
  /* S6-LBFLAG: same rules as the leaderboard page. Min 5 nights, no mid range or not sold lines, no past sailings, top 10 by lowest fare */
  const NS=new Set([...(D.mid||[]),'Lindblad','Quark']);const td=new Date(),today=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
- ROWS.forEach(x=>x.lb=[]);const pool=ROWS.filter(x=>!NS.has(x.line)&&x.n>=5&&x.iso>=today).sort((a,b)=>a.fare-b.fare);
+ ROWS.forEach(x=>x.lb=[]);const pool=IL?[]:ROWS.filter(x=>!NS.has(x.line)&&x.n>=5&&x.iso>=today).sort((a,b)=>a.fare-b.fare);
  [['line','for'],['reg','in'],['ym','in']].forEach(([k,w])=>{const seen={},cnt={};pool.forEach(x=>{const g=x[k],d=g+'|'+x.ship+'|'+x.iso+'|'+x.fare;if(seen[d])return;seen[d]=1;cnt[g]=(cnt[g]||0)+1;if(cnt[g]<=10)x.lb.push([k,g,cnt[g],w])})});
 }
 const has=(x,c)=>x.f.includes(c);
 const T={
  reg:(x,v)=>x.reg===v, mon:(x,v)=>x.ym===v, line:(x,v)=>x.line===v, nts:(x,v)=>x.nts===v, cab:(x,v)=>x.cab===v, size:(x,v)=>x.size===v, age:(x,v)=>x.age===v,
- when:(x,v)=>x[v], sea:(x,v)=>v==='dry'?!x.wet:x.sea===v, int:(x,v)=>has(x,v), solo:(x,v)=>has(x,v), deal:(x,v)=>has(x,v), mov:(x,v)=>v==='dn'?x.mv<0:x.mv>0, lb:(x,v)=>x.lb.length>0, host:(x,v)=>x.hosted, who:(x,v)=>v==='pref'?!MID.has(x.line):v==='fam'?FAMILY.has(x.line):!FAMILY.has(x.line), inc:(x,v)=>x.inc.has(v)
+ when:(x,v)=>x[v], sea:(x,v)=>v==='dry'?!x.wet:x.sea===v, int:(x,v)=>has(x,v), solo:(x,v)=>has(x,v), deal:(x,v)=>has(x,v), mov:(x,v)=>v==='dn'?x.mv<0:x.mv>0, lb:(x,v)=>x.lb.length>0, ft:(x,v)=>x.ilf, host:(x,v)=>x.hosted, who:(x,v)=>v==='pref'?!MID.has(x.line):v==='fam'?FAMILY.has(x.line):!FAMILY.has(x.line), inc:(x,v)=>x.inc.has(v)
 };
 function ok(x,s,skip){
  if(skip!=='line'&&MID.has(x.line)&&!s.co.has('on')&&!s.line.has(x.line))return false;
@@ -379,17 +401,17 @@ function dirty(){const d=!same(P,A);['goTop','goSide'].forEach(id=>$(id).classLi
 /* results */
 function sorted(r){const f={soon:(a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:a.fare-b.fare,low:(a,b)=>a.fare-b.fare,pn:(a,b)=>a.pn-b.pn,drop:(a,b)=>a.mv-b.mv}[SORT];return r.slice().sort(f)}
 const mv=x=>x.mv<0?`<span class="mv dn"><i>&#9660;</i>${usd(-x.mv)}</span>`:x.mv>0?`<span class="mv up"><i>&#9650;</i>${usd(x.mv)}</span>`:'';
-const icons=x=>{let s='';if(x.hosted)s+=`<span class="ho" title="Hosted by Fleet Captain James. I&rsquo;m on board with you">${I.hosted}</span>`;if(x.lb.length)s+=`<button class="lbb" data-lb="${CUR.indexOf(x)}" aria-label="On the leaderboard">${I.medal}</button>`;if(has(x,'p')){const mu=D.maps&&D.maps[x.ship+'|'+x.iso];s+=mu?`<button class="hatb" data-map="${esc(mu)}" aria-label="Captain&rsquo;s Pick, show the route map" title="Captain&rsquo;s Pick. Tap for the route map">${I.hat}</button>`:`<span title="Captain&rsquo;s Pick">${I.hat}</span>`}if(has(x,'i'))s+=`<button class="pl ilb" aria-label="Interline rates available">${I.plane}</button>`;if(has(x,'f'))s+=`<span title="Golf cruise">${I.golf}</span>`;if(has(x,'t'))s+=`<span title="Sport event">${I.sport}</span>`;if(has(x,'o'))s+=`<span title="Solo, no single supplement">${I.solo}</span>`;if(has(x,'g'))s+=`<span title="Group departure">${I.group}</span>`;return s?`<span class="ic">${s}</span>`:''};
-const tags=x=>(has(x,'s')?'<span class="tag">Sale</span>':'')+(has(x,'b')?'<span class="tag">Black Friday</span>':'')+(has(x,'x')?'<span class="tag" title="Exclusive rates we can&rsquo;t disclose here. Ask me how low">Exclusive</span>':'');
+const icons=x=>{let s='';if(x.hosted)s+=`<span class="ho" title="Hosted by Fleet Captain James. I&rsquo;m on board with you">${I.hosted}</span>`;if(x.lb.length)s+=`<button class="lbb" data-lb="${CUR.indexOf(x)}" aria-label="On the leaderboard">${I.medal}</button>`;if(has(x,'p')){const mu=D.maps&&D.maps[x.ship+'|'+x.iso];s+=mu?`<button class="hatb" data-map="${esc(mu)}" aria-label="Captain&rsquo;s Pick, show the route map" title="Captain&rsquo;s Pick. Tap for the route map">${I.hat}</button>`:`<span title="Captain&rsquo;s Pick">${I.hat}</span>`}if(has(x,'i')&&!IL)s+=`<button class="pl ilb" aria-label="Interline rates available">${I.plane}</button>`;if(has(x,'f'))s+=`<span title="Golf cruise">${I.golf}</span>`;if(has(x,'t'))s+=`<span title="Sport event">${I.sport}</span>`;if(has(x,'o'))s+=`<span title="Solo, no single supplement">${I.solo}</span>`;if(has(x,'g'))s+=`<span title="Group departure">${I.group}</span>`;return s?`<span class="ic">${s}</span>`:''};
+const tags=x=>(IL&&x.ilf?'<span class="tag ilt">Interline</span>':'')+(has(x,'s')?'<span class="tag">Sale</span>':'')+(has(x,'b')?'<span class="tag">Black Friday</span>':'')+(has(x,'x')?'<span class="tag" title="Exclusive rates we can&rsquo;t disclose here. Ask me how low">Exclusive</span>':'');
 const route=x=>x.from===x.to?esc(x.from)+' round trip':esc(x.from)+' to '+esc(x.to);
 const dl=iso=>{const [y,m,d]=iso.split('-');return +d+' '+MON[+m-1]+' '+y};
-function rowHTML(x,i){const k=x.ship+x.iso+x.n+x.cab;return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${usd(x.fare)}</button><small>per person, US$ &middot; ${usd(x.pn)} a night</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Cruise prices now move like airfares. Check the live price.">See live price</a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
-function live(x){const v=D.vid[x.line];if(!v)return '';const sid=D.sid[x.ship],[y,m]=x.iso.split('-');return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin=1013&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
-const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x.line),'ship='+encodeURIComponent(x.ship),'depart='+encodeURIComponent(dl(x.iso)),'nights='+x.n,'source=cruise-search','intent=ask'].join('&');
+function rowHTML(x,i){const k=x.ship+x.iso+x.n+x.cab;return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${usd(x.fare)}</button><small><span class="lg2">per person, US$</span><span class="sh2">US$ pp</span> &middot; ${IL&&x.ilf&&x.retail>x.fare?`retail <s>${usd(x.retail)}</s>`:`${usd(x.pn)}<span class="lg2"> a night</span><span class="sh2"> pn</span>`}</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Cruise prices now move like airfares. Check the live price."><span class="lg2">See live price</span><span class="sh2">Live price</span></a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
+function live(x){const v=D.vid[x.line];if(!v)return '';const sid=D.sid[x.ship],[y,m]=x.iso.split('-');return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin='+(IL?'910':'1013')+'&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
+const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x.line),'ship='+encodeURIComponent(x.ship),'depart='+encodeURIComponent(dl(x.iso)),'nights='+x.n,'source='+(IL?'cruise-search-interline':'cruise-search'),'intent=ask'].join('&');
 const EXEC='https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec';
 function send(body,msg,okText){const bad='That did not go through. Please text me on +61 430 200 535 instead.';try{fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(()=>{msg.className='fmsg ok';msg.textContent=okText}).catch(()=>{msg.className='fmsg bad';msg.textContent=bad})}catch(e){msg.className='fmsg bad';msg.textContent=bad}}
-let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem('s6wl2')||'[]'))}catch(e){}
-function saveWL(){try{localStorage.setItem('s6wl2',JSON.stringify([...WL]))}catch(e){}$('wlb').textContent='Wish list'+(WL.size?' ('+WL.size+')':'')}
+let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem(IL?'s6wl2il':'s6wl2')||'[]'))}catch(e){}
+function saveWL(){try{localStorage.setItem(IL?'s6wl2il':'s6wl2',JSON.stringify([...WL]))}catch(e){}$('wlb').textContent='Wish list'+(WL.size?' ('+WL.size+')':'')}
 const wform=(id,trip,btn)=>`<form class="wf" data-trip="${esc(trip)}"><input type="email" required placeholder="Your email" aria-label="Your email" id="wf-${id}"><button class="w" type="submit">${btn}</button><span class="fmsg"></span></form>`;
 function drawRes(){const r=CUR;$('res').innerHTML=r.length?r.slice(0,SHOWN).map(rowHTML).join('')+(r.length>SHOWN?`<button class="showmore" id="more">Show ${Math.min(30,r.length-SHOWN)} more of ${num(r.length-SHOWN)}</button>`:''):'<div class="empty">Nothing matches all of those. Try removing a filter.</div>'}
 function activePills(){const out=[];
@@ -412,7 +434,7 @@ function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));ac
  anim=requestAnimationFrame(step)}
 
 /* events */
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.co){if(t.checked)P.co.add('on');else{P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}changed();return}if(t.dataset.g){const g=t.dataset.g,s=P[g];t.checked?s.add(t.value):s.delete(t.value);if(t.checked&&((g==='line'&&MID.has(t.value))||(g==='who'&&t.value!=='pref')))P.co.add('on');changed()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='sortm'){SORT=t.value;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b.dataset.s===SORT));CUR=sorted(CUR);SHOWN=30;drawRes();return}if(t.dataset.co){if(t.checked)P.co.add('on');else{P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}changed();return}if(t.dataset.g){const g=t.dataset.g,s=P[g];t.checked?s.add(t.value):s.delete(t.value);if(t.checked&&((g==='line'&&MID.has(t.value))||(g==='who'&&t.value!=='pref')))P.co.add('on');changed()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='pn0'||t.id==='pn1'){let a=+$('pn0').value,b=+$('pn1').value;if(a>b){if(t.id==='pn0')a=b;else b=a;$('pn0').value=a;$('pn1').value=b}P.pn=[a,b];pnUI();dirty()}});
 document.addEventListener('change',e=>{if(e.target.id==='pn0'||e.target.id==='pn1'){const y=window.scrollY;drawSide();window.scrollTo(0,y)}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');
@@ -428,7 +450,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.more){OPEN.has(t.dataset.more)?OPEN.delete(t.dataset.more):OPEN.add(t.dataset.more);drawSide();return}
  if(t.dataset.rm){const k=t.dataset.rm;if(k==='pn')P.pn=[0,NB-1];else if(k==='co'){P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}else P[k].delete(t.dataset.v);changed();search(true);return}
  if(t.dataset.clrall){P=blank();changed();search(true);return}
- if(t.dataset.s){SORT=t.dataset.s;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b===t));CUR=sorted(CUR);SHOWN=30;drawRes();return}
+ if(t.dataset.s){SORT=t.dataset.s;$('sortm').value=SORT;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b===t));CUR=sorted(CUR);SHOWN=30;drawRes();return}
  if(t.id==='more'){SHOWN+=30;drawRes();return}
  if(t.id==='fbt'){$('side').classList.toggle('open');return}
  if(t.dataset.h){const k=t.dataset.h;WL.has(k)?WL.delete(k):WL.add(k);t.classList.toggle('on',WL.has(k));saveWL();if(!$('wlp').hidden)drawWL();return}
@@ -442,14 +464,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
 function drawWL(){const items=ROWS.filter(x=>WL.has(x.ship+x.iso+x.n+x.cab));$('wlp').innerHTML=`<div class="k">Your wish list<button class="x" id="wlx">Close &times;</button></div>${items.length?`<p>${items.length} saved. Send me your list and I will let you know when these fares move.</p><ul>${items.map(x=>`<li>${esc(x.ship)}, ${dl(x.iso)}, ${x.n} nights, ${usd(x.fare)}</li>`).join('')}</ul>${wform('wl','Wish list','Send me my list')}`:'<p>Tap the heart on any sailing to save it here.</p>'}`}
 document.addEventListener('submit',e=>{const f=e.target.closest('.wf');if(!f)return;e.preventDefault();const em=f.querySelector('input').value,msg=f.querySelector('.fmsg'),trip=f.dataset.trip;
  const note=trip==='Wish list'?ROWS.filter(x=>WL.has(x.ship+x.iso+x.n+x.cab)).map(x=>x.line+', '+x.ship+', '+dl(x.iso)+', '+x.n+' nights, '+usd(x.fare)).join('\n'):trip;
- send({action:'feedback',kind:trip==='Wish list'?'Wish list alerts':'Waitlist: '+trip,note,email:em,page:'Cruise search',where:'',clicks:'',device:navigator.userAgent.slice(0,140)},msg,trip==='Wish list'?'Thanks. Your list has come straight to me, and I will be in touch when these fares move.':'Thanks, you are on the waitlist. You will hear the details first.');f.querySelector('button').disabled=true});
-document.addEventListener('click',e=>{if(e.target.id==='wlx')$('wlp').hidden=true});
+ send({action:'feedback',kind:trip==='Wish list'?'Wish list alerts':'Waitlist: '+trip,note,email:em,page:IL?'Cruise search interline':'Cruise search',where:'',clicks:'',device:navigator.userAgent.slice(0,140)},msg,trip==='Wish list'?'Thanks. Your list has come straight to me, and I will be in touch when these fares move.':'Thanks, you are on the waitlist. You will hear the details first.');f.querySelector('button').disabled=true});
+document.addEventListener('click',e=>{if(e.target.id==='wlx')$('wlp').hidden=true;const w=e.target.closest('[data-ilw]');if(w){e.preventDefault();const open=w.dataset.ilw==='1'&&$('ilw').hidden;if(open){ilWrap();$('ilw').hidden=false;$('ilw').scrollIntoView({block:'start'})}else $('ilw').hidden=true}});
+document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('[data-ilw]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();w.click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDD();hidePop()}});
 
 /* rollover */
 const pop=$('pop');let POPI=null,hideT=0;
 function showPop(el){clearTimeout(hideT);const x=CUR[+el.dataset.i];if(!x)return;POPI=el.dataset.i;const L=D.inc[x.line]||{};
- pop.innerHTML=`<div class="pp">${MID.has(x.line)?'From ':''}${usd(x.fare)} per person${x.was>x.fare?`<span class="wa">${usd(x.was)}</span>`:''}</div><div class="au">About A$${num(Math.round(x.fare*D.aud))}, or ${usd(x.pn)} a night</div>${L.tag?`<div class="tg">${esc(L.tag.charAt(0)+L.tag.slice(1).toLowerCase())}</div>`:''}<div>${esc(L.inc||'')}${L.extra?', plus '+esc(L.extra.toLowerCase()):''}</div>${L.faq?`<a href="${esc(L.faq)}" target="_blank" rel="noopener">Read my ${esc(x.line)} FAQs &rarr;</a>`:''}${has(x,'x')?'<div class="ex">Exclusive rates we can&rsquo;t disclose here.<br><a>Ask me how low &rarr;</a></div>':''}`;
+ pop.innerHTML=`${IL&&x.ilf?`<div class="tg" style="margin:0 0 2px">Interline fare</div>`:''}<div class="pp">${MID.has(x.line)?'From ':''}${usd(x.fare)} per person${x.was>x.fare?`<span class="wa">${usd(x.was)}</span>`:''}</div><div class="au">About A$${num(Math.round(x.fare*D.aud))}, or ${usd(x.pn)} a night</div>${IL&&x.ilf&&x.retail>x.fare?`<div class="au">Retail ${usd(x.retail)}, you save ${usd(x.retail-x.fare)} per person</div>`:''}${L.tag?`<div class="tg">${esc(L.tag.charAt(0)+L.tag.slice(1).toLowerCase())}</div>`:''}<div>${esc(L.inc||'')}${L.extra?', plus '+esc(L.extra.toLowerCase()):''}</div>${L.faq?`<a href="${esc(L.faq)}" target="_blank" rel="noopener">Read my ${esc(x.line)} FAQs &rarr;</a>`:''}${has(x,'x')?'<div class="ex">Exclusive rates we can&rsquo;t disclose here.<br><a>Ask me how low &rarr;</a></div>':''}`;
  pop.style.display='block';const b=el.getBoundingClientRect(),w=pop.offsetWidth;let left=b.right+window.scrollX-w;left=Math.max(8,Math.min(left,document.documentElement.clientWidth-w-8));pop.style.left=left+'px';pop.style.top=(b.bottom+window.scrollY+6)+'px'}
 const IL_URL='https://www.6star4less.com/interline-1';
 function showIL(el){clearTimeout(hideT);POPI='il';pop.innerHTML=`<div class="pp">Interline rates available</div><div>Airline staff and crew get special rates on this sailing. Switch to the interline page to see them.</div><a href="${IL_URL}" target="_top">Go to the interline page &rarr;</a>`;pop.style.display='block';const b=el.getBoundingClientRect(),w=pop.offsetWidth;let left=b.left+window.scrollX-12;left=Math.max(8,Math.min(left,document.documentElement.clientWidth-w-8));pop.style.left=left+'px';pop.style.top=(b.bottom+window.scrollY+6)+'px'}
@@ -464,10 +487,32 @@ if(matchMedia('(hover:hover)').matches){$('res').addEventListener('mouseover',e=
 /* boot */
 $('res').innerHTML='<div class="empty">Loading this week&rsquo;s fares&hellip;</div>';
 const DATA_ABS='https://6star4less.github.io/6s4l-assets/search/data.json';
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch(DATA_ABS).then(r=>r.json())).then(d=>{D=d;prep();
+/* S6-ILWRAP, 21 Dec 2026: the interline weekly wrap, built in the page from the embedded data. No personal message. */
+function ilWrap(){const td=new Date(),today=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+ const I=ROWS.filter(x=>x.ilf&&x.iso>=today&&x.n>=5),S=I.filter(x=>x.retail>x.fare);
+ const pc=x=>Math.round(100*(x.retail-x.fare)/x.retail),avg=S.length?Math.round(S.reduce((a,x)=>a+pc(x),0)/S.length):0;
+ const best=(k)=>{const m={};I.forEach(x=>{if(!m[x[k]]||x.fare<m[x[k]].fare)m[x[k]]=x});return Object.values(m).sort((a,b)=>a.fare-b.fare)};
+ const row=(x,lab)=>`<div class="wr"><div><b>${esc(x.ship)}</b> <span class="wl">${esc(x.line)}${lab?' &middot; '+esc(lab):''}</span><div class="wd">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div></div><div class="wp">${mv(x)}<b>${usd(x.fare)}</b>${x.retail>x.fare?`<span class="ws"><s>${usd(x.retail)}</s> save ${pc(x)}%</span>`:''}${live(x)?`<a href="${esc(live(x))}" target="_blank" rel="noopener">Live</a>`:''}</div></div>`;
+ const sec=(h,list,lab)=>list.length?`<h4>${h}</h4>${list.map(x=>row(x,lab?lab(x):'')).join('')}`:'';
+ const offers={};ROWS.forEach(x=>(x.texts||[]).forEach(o=>{if(/interline|Aero/i.test(o))offers[o]=(offers[o]||0)+1}));
+ const dn=I.filter(x=>x.mv<0).length;
+ $('ilw').innerHTML=`<div class="k">This week&rsquo;s interline wrap<button class="x" data-ilw="0">Close &times;</button></div><b class="wt">Interline fares, ${esc(D.built)}</b>
+ <div class="wn"><span><b>${num(I.length)}</b> sailings with interline fares</span><span><b>${avg}%</b> average saving on retail</span><span><b>${num(dn)}</b> interline fares down this week</span></div>
+ ${Object.keys(offers).length?`<h4>Interline offers running now</h4><ul class="wo">${Object.entries(offers).map(([o,n])=>`<li>${esc(o)} <span class="wl">(${n} sailings)</span></li>`).join('')}</ul>`:''}
+ ${sec('Biggest savings on retail',S.slice().sort((a,b)=>(b.retail-b.fare)-(a.retail-a.fare)).slice(0,10))}
+ ${sec('Lowest interline fare on each cruise line',best('line'))}
+ ${sec('Lowest interline fare in each destination',best('reg'),x=>x.reg)}
+ ${sec('Interline fares that came down this week',I.filter(x=>x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,10))}
+ ${sec('Golf cruises with interline fares',I.filter(x=>has(x,'f')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
+ ${sec('Sport events with interline fares',I.filter(x=>has(x,'t')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
+ ${sec('Captain&rsquo;s Picks with interline fares',I.filter(x=>has(x,'p')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
+ <p class="wf2">Sailings of 5 nights or more, still to sail. US$ per person, twin share. For airline staff only, please keep these fares off social media.</p>`}
+function start(d){D=d;prep();
+ if(IL){document.querySelector('.hero h1').textContent='Interline cruise fares';document.querySelectorAll('.wrapb,.sidewrap').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('role','button');a.tabIndex=0;a.dataset.ilw='1';a.textContent=a.classList.contains('wrapb')?'This week\u2019s interline wrap \u2192':'This week\u2019s interline wrap: best fares and savings \u2192'});$('sub').textContent=`${num(ROWS.filter(x=>x.ilf).length)} sailings with interline fares for airline staff, plus retail fares on ${num(ROWS.length-ROWS.filter(x=>x.ilf).length)} more. Checked every week.`;$('note').textContent=`Interline fares checked ${d.built}, in US$ per person, twin share. For airline staff only, please keep these fares off social media.`;saveWL();P.reg.add('Mediterranean');summ();drawSide();search(true);return}
  $('sub').textContent=`Fares on ${num(ROWS.filter(x=>!MID.has(x.line)).length)} sailings from my preferred brands, checked every week`;
  $('note').textContent=`Fares checked ${d.built}, in US$ per person, lowest cabin, twin share. Cruise prices now move like airfares, so check the live price before you decide.`;saveWL();
- P.reg.add('Mediterranean');summ();drawSide();search(true)}).catch(()=>{$('res').innerHTML='<div class="empty">The fares did not load. Refresh to try again.</div>'});
+ P.reg.add('Mediterranean');summ();drawSide();search(true)}
+if(window.S6DATA)start(window.S6DATA);else fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch(DATA_ABS).then(r=>r.json())).then(start).catch(()=>{$('res').innerHTML='<div class="empty">The fares did not load. Refresh to try again.</div>'});
 }
 </script>
 
