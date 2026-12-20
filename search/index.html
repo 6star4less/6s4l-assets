@@ -214,7 +214,7 @@ a{color:var(--blue);text-decoration:none}
    </aside>
    <main>
     <div class="rh"><div class="big"><span class="n" id="cnt">0</span> <span id="cntT">cruises match</span></div>
-     <div style="display:flex;gap:8px;align-items:center"><button class="pill fbt" id="fbt">Filters</button><button class="pill" id="wlb">Wish list</button><div class="sorts" id="sorts"><button data-s="soon" class="on">Soonest</button><button data-s="low">Lowest fare</button><button data-s="pn">Per night</button><button data-s="drop">Biggest drop</button></div></div></div>
+     <div style="display:flex;gap:8px;align-items:center"><button class="pill fbt" id="fbt">Filters</button><button class="pill" id="wlb">Wish list</button><div class="sorts" id="sorts"><button data-s="soon">Soonest</button><button data-s="low" class="on">Lowest fare</button><button data-s="pn">Per night</button><button data-s="drop">Biggest drop</button></div></div></div>
     <div class="act" id="act"></div>
     <div class="fc wlp" id="wlp" hidden></div>
     <div class="feat" id="feat"></div>
@@ -282,7 +282,7 @@ const GROUPS=[
  {k:'age',t:'Ship age',type:'list',opts:[['n','Built 2020 or later'],['m','Built 2010 to 2019'],['o','Built before 2010']]}
 ];
 const blank=()=>({host:new Set(),co:new Set(),who:new Set(),lb:new Set(),mov:new Set(),solo:new Set(),reg:new Set(),mon:new Set(),line:new Set(),pn:[0,NB-1],when:new Set(),sea:new Set(),int:new Set(),deal:new Set(),inc:new Set(),nts:new Set(),cab:new Set(),size:new Set(),age:new Set()});
-let P=blank(),A=blank(),SORT='soon',SHOWN=30,CUR=[],OPEN=new Set(),FAV=new Set();
+let P=blank(),A=blank(),SORT='low',SHOWN=30,CUR=[],OPEN=new Set(),FAV=new Set();
 const clone=s=>{const o={};for(const k in s)o[k]=s[k] instanceof Set?new Set(s[k]):s[k].slice();return o};
 const same=(a,b)=>Object.keys(a).every(k=>a[k] instanceof Set?(a[k].size===b[k].size&&[...a[k]].every(v=>b[k].has(v))):a[k][0]===b[k][0]&&a[k][1]===b[k][1]);
 
