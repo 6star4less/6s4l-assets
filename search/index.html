@@ -142,6 +142,8 @@ a{color:var(--blue);text-decoration:none}
 .wo{margin:2px 0;padding-left:18px;font-size:13px}.wf2{font-size:12px;color:var(--faint);margin:12px 0 0}
 .wrapb[role=button],.sidewrap[role=button]{cursor:pointer}
 .wlp{grid-template-columns:minmax(0,1fr)!important}
+.wdev{font-size:12px;color:var(--faint);margin:2px 0 6px}
+.wsn{font-size:12px;color:var(--mute);margin-left:4px}.wsn.dn{color:var(--dn)}.wsn.up{color:var(--up)}
 .wrm{all:unset;cursor:pointer;font-size:12px;color:var(--blue);margin-left:8px}.wrm:hover{text-decoration:underline}.wrm:focus-visible{outline:2px solid var(--blue)}
 .wlp ul{margin:6px 0 0;padding-left:18px;font-size:13px}.wlp li{margin:2px 0}
 .feat{display:grid;gap:10px;margin:10px 0 6px}
@@ -168,6 +170,21 @@ a{color:var(--blue);text-decoration:none}
 .solob.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .solonote{font-size:12.5px;color:var(--mute);background:#F5F7FB;border-radius:8px;padding:8px 12px;margin:8px 0 2px}.solonote b{color:var(--navy);font-weight:600}
 .zs{color:var(--navy);font-weight:500}
+.pi{border:1px solid #CFD7E8;border-radius:10px;margin:10px 0;background:#fff}
+.pib{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:11px 14px;background:var(--navy);color:#fff;border-radius:10px}
+.pib:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pit{font-weight:600;font-size:14.5px}.pis{font-size:13px;opacity:.85}.pic{margin-left:auto;font-size:12.5px;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:2px 10px}
+.pibody{padding:12px 16px 4px}.pig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
+.pi h4{margin:4px 0 6px;font-size:13px;font-weight:600;color:var(--navy)}
+.mch{display:grid;gap:2px}.mr{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:12px;padding:1px 0}.mr:hover .ml{color:var(--blue)}
+.mr .mb{height:9px;background:#EEF1F6;border-radius:3px;overflow:hidden}.mr .mb i{display:block;height:100%;background:#9DB6E8;border-radius:3px}
+.mr.lo .mb i{background:var(--navy)}.mr.lo .mv2,.mr.lo .ml{color:var(--navy);font-weight:600}.mr .mv2{text-align:right;color:var(--mute)}.mr .ml{color:var(--mute)}
+.pbl{width:100%;border-collapse:collapse;font-size:12.5px}.pbl th{font-weight:400;color:var(--faint);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}.pbl td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pc{all:unset;cursor:pointer;display:grid}.pc b{color:var(--navy);font-weight:600}.pc span{color:var(--faint);font-size:11.5px}.pc:hover b{color:var(--blue)}.pn0{color:#C5CAD6}
+.wg1{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}.wg1 i{display:flex;align-items:center;justify-content:center;height:20px;border-radius:3px;font-style:normal}.wg1 b{font-size:10px;font-weight:500;color:var(--mute)}.wg1 .sP b{color:#fff}
+.lgd{display:inline-block;width:12px;height:9px;border-radius:2px;margin:0 3px 0 8px;vertical-align:0}
+.pinote{font-size:12px;color:var(--mute);margin:6px 0}.pinote b{color:var(--ink);font-weight:600}.pig2{display:inline-block;font-size:13px;margin:4px 0 8px}
+@media(max-width:820px){.pig{grid-template-columns:minmax(0,1fr)}}
 .tag.ilt{background:var(--navy);color:#fff;border-color:var(--navy)}
 .br .pr small s{color:var(--faint)}
 .sh2{display:none}
@@ -251,6 +268,7 @@ a{color:var(--blue);text-decoration:none}
     <p class="solonote" id="solonote" hidden><b>Solo prices:</b> what one person pays, in a cabin to yourself. Zero single supplement sailings are at the twin fare. The rest are estimated at double the twin fare. Most lines are close to that, some are better. Ask me and I will get you the actual supplement before you book.</p>
     <div class="act" id="act"></div>
     <div class="fc wlp" id="wlp" hidden></div>
+    <div class="pi" id="pi" hidden></div>
     <div class="feat" id="feat"></div>
     <div class="res" id="res"></div>
    </main>
@@ -329,7 +347,7 @@ function prep(){
   const onNight=(mm,dd)=>{for(const yy of [y,y+1]){const t=new Date(yy,mm,dd);if(st<=t&&en>t)return true}return false};
   const nb=Math.min(NB-1,Math.floor(r[7]/r[3]/PN_STEP));
   const from=D.ports[r[4]],to=D.ports[r[5]];
-  return {texts:r[13]?String(r[13]).split('|'):[],ilf:r[9].includes('I'),retail:r[12]||0,line,ship,iso:r[2],ym:r[2].slice(0,7),m,n:r[3],from,to,cab:D.cabins[r[6]],fare:r[7],mv:r[8],f:r[9],was:r[10],reg,pn:Math.round(r[7]/r[3]),nb,
+  return {ref:r[14]||'',texts:r[13]?String(r[13]).split('|'):[],ilf:r[9].includes('I'),retail:r[12]||0,line,ship,iso:r[2],ym:r[2].slice(0,7),m,n:r[3],from,to,cab:D.cabins[r[6]],fare:r[7],mv:r[8],f:r[9],was:r[10],reg,pn:Math.round(r[7]/r[3]),nb,
    inc:LINEINC[line]||new Set(),size:si[0]==null?'':si[0]<=300?'s':si[0]<=1000?'m':'l',age:si[1]==null?'':si[1]>=2020?'n':si[1]>=2010?'m':'o',
    hosted:HOSTED.has(ship+'|'+r[2])||r[9].includes('h'),xmas:onNight(11,25),nye:onNight(11,31),home:HOME.has(from)||HOME.has(to),sea:(SEASON[reg]||'')[m-1]||'',wet:(WET[reg]||[]).includes(m),
    nts:r[3]<=6?'a':r[3]<=10?'b':r[3]<=14?'c':r[3]<=21?'d':'e'}});
@@ -428,13 +446,27 @@ const sv=x=>SOLO()?sp(x):x.fare;
 const fF=x=>SOLO()?(x.afx?'A$'+num(2*x.aud):usd(sp(x))):x.afx?'A$'+num(x.aud):usd(x.fare);
 const route=x=>x.from===x.to?esc(x.from)+' round trip':esc(x.from)+' to '+esc(x.to);
 const dl=iso=>{const [y,m,d]=iso.split('-');return +d+' '+MON[+m-1]+' '+y};
-function rowHTML(x,i){const k=x.ship+x.iso+x.n+x.cab;return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${fF(x)}</button><small>${SOLO()?(has(x,'o')?`<span class="zs">for one &middot; zero supplement</span>`:`for one &middot; estimated`):x.afx?`<span class="lg2">per person, AUD</span><span class="sh2">AUD pp</span> &middot; A$${num(Math.round(x.aud/x.n))}<span class="lg2"> a night</span><span class="sh2"> pn</span>`:`<span class="lg2">per person, US$</span><span class="sh2">US$ pp</span> &middot; ${IL&&x.ilf&&x.retail>x.fare?`retail <s>${usd(x.retail)}</s>`:`${usd(x.pn)}<span class="lg2"> a night</span><span class="sh2"> pn</span>`}`}</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Cruise prices now move like airfares. Check the live price."><span class="lg2">See live price</span><span class="sh2">Live price</span></a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
+function rowHTML(x,i){const k=WLK(x);return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${fF(x)}</button><small>${SOLO()?(has(x,'o')?`<span class="zs">for one &middot; zero supplement</span>`:`for one &middot; estimated`):x.afx?`<span class="lg2">per person, AUD</span><span class="sh2">AUD pp</span> &middot; A$${num(Math.round(x.aud/x.n))}<span class="lg2"> a night</span><span class="sh2"> pn</span>`:`<span class="lg2">per person, US$</span><span class="sh2">US$ pp</span> &middot; ${IL&&x.ilf&&x.retail>x.fare?`retail <s>${usd(x.retail)}</s>`:`${usd(x.pn)}<span class="lg2"> a night</span><span class="sh2"> pn</span>`}`}</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Cruise prices now move like airfares. Check the live price."><span class="lg2">See live price</span><span class="sh2">Live price</span></a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
 function live(x){const v=D.vid[x.line];if(!v)return '';const sid=D.sid[x.ship],[y,m]=x.iso.split('-');return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin='+(IL?'910':'1013')+'&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
 const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x.line),'ship='+encodeURIComponent(x.ship),'depart='+encodeURIComponent(dl(x.iso)),'nights='+x.n,'source='+(IL?'cruise-search-interline':'cruise-search'),'intent=ask'].join('&');
 const EXEC='https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec';
 function send(body,msg,okText){const bad='That did not go through. Please text me on +61 430 200 535 instead.';try{fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(()=>{msg.className='fmsg ok';msg.textContent=okText}).catch(()=>{msg.className='fmsg bad';msg.textContent=bad})}catch(e){msg.className='fmsg bad';msg.textContent=bad}}
-let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem(IL?'s6wl2il':'s6wl2')||'[]'))}catch(e){}
-function saveWL(){try{localStorage.setItem(IL?'s6wl2il':'s6wl2',JSON.stringify([...WL]))}catch(e){}$('wlb').textContent='Wish list'+(WL.size?' ('+WL.size+')':'')}
+/* S6-WL3, 21 Dec 2026: the wish list keeps the fare each sailing was saved at, so the page shows how it has moved since.
+   Key is ship|date|nights, so it survives the lowest cabin changing. Older lists (s6wl2, the old index iv_wishlist_v1, the
+   simplified index s6wl) are carried over once, never deleted. */
+const WLK=x=>x.ship+'|'+x.iso+'|'+x.n;
+const WLS=IL?'s6wl3il':'s6wl3';
+let WL=new Map();try{const o=JSON.parse(localStorage.getItem(WLS)||'null');if(o)WL=new Map(Object.entries(o))}catch(e){}
+const wv=x=>x.afx?x.aud:x.fare;
+function migrateWL(){let had=false;try{had=localStorage.getItem(WLS)!==null}catch(e){}if(had)return;
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
+ const a2=new Set(get(IL?'s6wl2il':'s6wl2')),old=get('iv_wishlist_v1'),oi=new Set(get('s6wl'));
+ const refs=new Set(ROWS.map(x=>x.ref)),add=x=>WL.set(WLK(x),{p:wv(x),d:D.built});
+ const oldRef=new Set(),oldSD=[];old.forEach(s=>{const p=String(s).split('|');if(refs.has(p[0]))oldRef.add(p[0]);else if(p.length>4){const d=parseInt(String(p[3]).replace(/\D/g,''),10);oldSD.push(String(p[4]).replace(/_/g,' ').toLowerCase()+'|'+p[1]+'-'+String(p[2]).padStart(2,'0')+'-'+String(d).padStart(2,'0'))}});
+ ROWS.forEach(x=>{if(a2.has(x.ship+x.iso+x.n+x.cab)||(x.ref&&oldRef.has(x.ref))||(x.ref&&oi.has(x.ref+'|'+x.iso)))add(x)});
+ oldSD.forEach(k=>{const x=ROWS.find(r=>r.ship.toLowerCase()+'|'+r.iso===k);if(x)add(x)});
+ if(WL.size)saveWL()}
+function saveWL(){try{localStorage.setItem(WLS,JSON.stringify(Object.fromEntries(WL)))}catch(e){}$('wlb').textContent='Wish list'+(WL.size?' ('+WL.size+')':'')}
 const wform=(id,trip,btn)=>`<form class="wf" data-trip="${esc(trip)}"><input type="email" required placeholder="Your email" aria-label="Your email" id="wf-${id}"><button class="w" type="submit">${btn}</button><span class="fmsg"></span></form>`;
 function drawRes(){const r=CUR;$('res').innerHTML=r.length?r.slice(0,SHOWN).map(rowHTML).join('')+(r.length>SHOWN?`<button class="showmore" id="more">Show ${Math.min(30,r.length-SHOWN)} more of ${num(r.length-SHOWN)}</button>`:''):'<div class="empty">Nothing matches all of those. Try removing a filter.</div>'}
 function activePills(){const out=[];
@@ -443,12 +475,47 @@ function activePills(){const out=[];
  if(A.co.has('on'))out.push(['co','on','Cruise only brands shown']);
  $('act').innerHTML=out.map(([k,v,t])=>`<button class="pill" data-rm="${k}" data-v="${esc(v)}">${t}<i>&times;</i></button>`).join('')+(out.length>1?'<button class="lnk" data-clrall="1">Clear all</button>':'')}
 let anim=0;
+/* S6-PRICEINTEL, 21 Dec 2026: the regional price analysis, built in the page from the weekly data whenever one destination is picked. */
+const GUIDE={'Antarctica':'https://www.6star4less.com/post/antarctic_ultimate_discount_guide','Galapagos':'https://www.6star4less.com/post/galapagos-guide-best-discounts','Alaska':'https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know','South Pacific & Australia':'https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide','Kimberley':'https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises'};
+const SPLIT={'Antarctica':[15,'7 to 15 nights','16 nights or more'],'Galapagos':[8,'Up to 8 nights','9 nights or more'],'Kimberley':[10,'Up to 10 nights','11 nights or more']};
+let PIOPEN=false;
+function priceIntel(){const el=$('pi');if(A.reg.size!==1){el.hidden=true;return}const R=[...A.reg][0];
+ const td=new Date(),today=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+ const NS=new Set(D.notsold||['Lindblad','Quark']);
+ const base=ROWS.filter(x=>x.reg===R&&x.iso>=today&&!NS.has(x.line)&&(!MID.has(x.line)||A.co.has('on'))&&(!IL||!A.ft.has('I')||x.ilf));
+ if(!base.length){el.hidden=true;return}
+ const sp=SPLIT[R]||[14,'Up to 14 nights','15 nights or more'];
+ const pn=x=>x.fare/x.n;
+ /* lowest fare per night by month, next 24 months */
+ const months={};base.forEach(x=>{const m=x.ym;if(!months[m]||pn(x)<pn(months[m]))months[m]=x});
+ const ms=Object.keys(months).sort().slice(0,24);const vals=ms.map(m=>pn(months[m]));const mx=Math.max(...vals),mn=Math.min(...vals);
+ const cheapM=ms[vals.indexOf(mn)],dearM=ms[vals.indexOf(mx)];
+ const ml=m=>MON[+m.slice(5)-1]+' '+m.slice(2,4);
+ const low=base.reduce((a,x)=>x.fare<a.fare?x:a,base[0]);
+ const dn=base.filter(x=>x.mv<0).length,up=base.filter(x=>x.mv>0).length;
+ /* best fare per line, standard and longer */
+ const lines=[...new Set(base.map(x=>x.line))].sort();
+ const best=(l,f)=>{let b=null;base.forEach(x=>{if(x.line===l&&f(x)&&(!b||x.fare<b.fare))b=x});return b};
+ const cell=x=>x?`<button class="pc" data-pl="${esc(x.line)}"><b>${fF(x)}</b><span>${dl(x.iso)} &middot; ${x.n}n</span></button>`:'<span class="pn0">none</span>';
+ const ports={};base.forEach(x=>{ports[x.from]=(ports[x.from]||0)+1;ports[x.to]=(ports[x.to]||0)+1});const kp=Object.entries(ports).sort((a,b)=>b[1]-a[1]).slice(0,5).map(p=>esc(p[0])).join(', ');
+ const lbs=ROWS.filter(x=>x.reg===R&&x.lb.some(l=>l[0]==='reg')).sort((a,b)=>a.fare-b.fare).slice(0,3);
+ const ss=SEASON[R];const nm={P:'Peak',S:'Shoulder',O:'Off'};
+ el.innerHTML=`<button class="pib" data-pi="1" aria-expanded="${PIOPEN}"><span class="pit">Price intelligence: ${esc(R)}</span><span class="pis">From ${fF(low)} &middot; cheapest month ${ml(cheapM)} &middot; ${num(dn)} down, ${num(up)} up this week</span><span class="pic">${PIOPEN?'Close':'Open'}</span></button>
+ <div class="pibody"${PIOPEN?'':' hidden'}>
+ <div class="pig"><div><h4>Lowest fare per night, by month</h4><div class="mch">${ms.map((m,i)=>`<button class="mr${m===cheapM?' lo':''}${m===dearM?' hi':''}" data-pm="${m}" title="${MONL[+m.slice(5)-1]} ${m.slice(0,4)}"><span class="ml">${ml(m)}</span><span class="mb"><i style="width:${Math.max(4,Math.round(vals[i]/mx*100))}%"></i></span><span class="mv2">${usd(Math.round(vals[i]))}</span></button>`).join('')}</div><p class="pinote">Cheapest: ${MONL[+cheapM.slice(5)-1]} ${cheapM.slice(0,4)}. Dearest: ${MONL[+dearM.slice(5)-1]} ${dearM.slice(0,4)}. Tap a month to see its sailings.</p></div>
+ <div><h4>Best fare on each line</h4><table class="pbl"><thead><tr><th>Line</th><th>${sp[1]}</th><th>${sp[2]}</th></tr></thead><tbody>${lines.map(l=>`<tr><td>${esc(l)}</td><td>${cell(best(l,x=>x.n<=sp[0]))}</td><td>${cell(best(l,x=>x.n>sp[0]))}</td></tr>`).join('')}</tbody></table>
+ ${ss?`<h4>When to go</h4><div class="wg1">${[...ss].map((s,i)=>`<i class="s${s}${(WET[R]||[]).includes(i+1)?' wet':''}" title="${MONL[i]}: ${nm[s]} season"><b>${MON[i][0]}</b></i>`).join('')}</div><p class="pinote"><i class="lgd sP"></i>Peak <i class="lgd sS"></i>Shoulder <i class="lgd sO"></i>Off</p>`:''}
+ <p class="pinote"><b>Key ports:</b> ${kp}</p>
+ ${lbs.length?`<p class="pinote"><b>On the leaderboard:</b> ${lbs.map(x=>`${esc(x.ship)} ${dl(x.iso)}, ${fF(x)}`).join('; ')}</p>`:''}
+ ${GUIDE[R]?`<a class="pig2" href="${GUIDE[R]}" target="_top">Read my ${esc(R==='South Pacific & Australia'?'Tahiti':R)} guide &rarr;</a>`:''}</div></div>
+ <p class="pinote">Based on ${num(base.length)} sailings still to sail${MID.size&&!A.co.has('on')?', preferred brands':''}. Tap any fare to see that line&rsquo;s sailings.</p></div>`;
+ el.hidden=false}
 function feat(){const out=[];
  if(WTG){const regs=D.regions.filter(r=>SEASON[r]);const nm={P:'Peak',S:'Shoulder',O:'Off'};out.push(`<div class="fc wtg"><div class="k">When to go<button class="x" data-wtg="0">Close &times;</button></div><b>Best destinations by month</b><div class="wg"><span></span>${MON.map(m=>`<span class="mh">${m}</span>`).join('')}${regs.map(r=>`<button class="rn" data-pick="${esc(r)}">${esc(r)}</button>`+[...SEASON[r]].map((s,i)=>`<i class="s${s}${(WET[r]||[]).includes(i+1)?' wet':''}" title="${esc(r)}, ${MONL[i]}: ${nm[s]} season${(WET[r]||[]).includes(i+1)?', wet season':''}"></i>`).join('')).join('')}</div><p class="lg"><i class="sP"></i>Peak <i class="sS"></i>Shoulder <i class="sO"></i>Off <i class="sO wet"></i>Wet season &middot; Tap a destination to see its sailings</p></div>`)}const link=(trip)=>WAIT_URL+'?source=waitlist&trip='+encodeURIComponent(trip);
  if(LANDSEL){const [k,n,b]=LAND.find(l=>l[0]===LANDSEL);out.push(`<div class="fc"><div class="k">Beyond Cruise: once in a lifetime adventures<button class="x" data-land="">Close &times;</button></div><b>${n}</b><p>${b}</p><div class="bt"><a class="a2" href="https://www.6star4less.com/form-specific-enquiry?source=cruise-search&amp;intent=ask&amp;trip=${encodeURIComponent(n)}" target="_top">Ask me about it</a></div>${wform('l'+k,n,'Join the waitlist')}</div>`)}
  WAIT.forEach(w=>{const regOk=!A.reg.size||A.reg.has(w.reg),monOk=!A.mon.size||w.mons.some(m=>A.mon.has(m));if((A.host.has('h')&&regOk&&monOk)||(A.reg.has(w.reg)&&monOk))out.push(`<div class="fc"><div class="k">${I.hosted} Hosted by Fleet Captain James &middot; dates to come</div><b>${w.title}, ${w.when}</b><p>${w.line}. ${w.blurb}</p>${wform('w'+w.reg.length,w.title+', '+w.when,'Join the waitlist')}</div>`)});
  $('feat').innerHTML=out.join('')}
-function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();dirty();feat();const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
+function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();dirty();feat();priceIntel();const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
  const n=CUR.length,el=$('cnt');$('cntT').textContent=(n===1?'cruise matches':'cruises match')+(A.reg.size===1?' in '+[...A.reg][0]:'');
  cancelAnimationFrame(anim);
  if(!roll||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=num(n);drawRes();return}
@@ -477,7 +544,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.id==='more'){SHOWN+=30;drawRes();return}
  if(t.id==='fbt'){const o=$('side').classList.toggle('open');if(o){mcount();$('side').scrollIntoView({block:'start'})}return}
  if(t.dataset.mdone){$('side').classList.remove('open');closeDD();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
- if(t.dataset.h){const k=t.dataset.h;WL.has(k)?WL.delete(k):WL.add(k);t.classList.toggle('on',WL.has(k));saveWL();if(!$('wlp').hidden)drawWL();return}
+ if(t.dataset.h){const k=t.dataset.h;if(WL.has(k))WL.delete(k);else{const x=ROWS.find(r=>WLK(r)===k);WL.set(k,{p:x?wv(x):0,d:D.built})}t.classList.toggle('on',WL.has(k));saveWL();if(!$('wlp').hidden)drawWL();return}
+ if(t.dataset.pi){PIOPEN=!PIOPEN;priceIntel();return}
+ if(t.dataset.pl){P.line=new Set([t.dataset.pl]);if(MID.has(t.dataset.pl))P.co.add('on');changed();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
+ if(t.dataset.pm){P.mon=new Set([t.dataset.pm]);changed();search(true);return}
  if(t.id==='solob'){if(P.solo.has('sm')){P.solo.delete('sm')}else{P.solo.add('sm')}changed();search(true);return}
  if(t.dataset.wlrm||t.dataset.wlclear){if(t.dataset.wlclear)WL.clear();else WL.delete(t.dataset.wlrm);saveWL();drawWL();drawRes();return}
  if(t.id==='wlb'){$('wlp').hidden=!$('wlp').hidden;if(!$('wlp').hidden)drawWL();return}
@@ -487,9 +557,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.classList.contains('lbb')){POPI==='lb'&&pop.style.display==='block'?hidePop():showLB(t);return}
  if(t.classList.contains('ilb')){POPI==='il'&&pop.style.display==='block'?hidePop():showIL(t);return}
  if(!t.closest('#dd,.fld'))closeDD()});
-function drawWL(){const items=ROWS.filter(x=>WL.has(x.ship+x.iso+x.n+x.cab));$('wlp').innerHTML=`<div class="k">Your wish list<button class="x" id="wlx">Close &times;</button></div>${items.length?`<p>${items.length} saved. Send me your list and I will let you know when these fares move.</p><ul>${items.map(x=>`<li>${esc(x.ship)}, ${dl(x.iso)}, ${x.n} nights, ${fF(x)} <button class="wrm" data-wlrm="${esc(x.ship+x.iso+x.n+x.cab)}" aria-label="Remove from wish list">Remove</button></li>`).join('')}</ul><button class="wrm" data-wlclear="1">Clear my list</button>${wform('wl','Wish list','Send me my list')}`:'<p>Tap the heart on any sailing to save it here.</p>'}`}
+function since(x){const s=WL.get(WLK(x));if(!s||!s.p)return '';const df=wv(x)-s.p,cur=x.afx?'A$':'$';if(!df)return `<span class="wsn">same as when saved</span>`;return `<span class="wsn ${df<0?'dn':'up'}">${df<0?'down':'up'} ${cur}${num(Math.abs(df))} since you saved it</span>`}
+function drawWL(){const items=ROWS.filter(x=>WL.has(WLK(x)));const gone=WL.size-items.length;$('wlp').innerHTML=`<div class="k">Your wish list<button class="x" id="wlx">Close &times;</button></div><p class="wdev">Saved on this device only. What you save on your phone won&rsquo;t show on your laptop, and the other way round.</p>${items.length?`<p>${items.length} saved. Fares update every week. Send me your list and I will let you know when they move.</p><ul>${items.map(x=>`<li>${esc(x.ship)}, ${dl(x.iso)}, ${x.n} nights, ${fF(x)} ${since(x)} ${live(x)?`<a class="wrm" href="${esc(live(x))}" target="_blank" rel="noopener">Live price</a>`:''}<button class="wrm" data-wlrm="${esc(WLK(x))}" aria-label="Remove from wish list">Remove</button></li>`).join('')}</ul>${gone>0?`<p class="pinote">${gone} saved sailing${gone>1?'s are':' is'} no longer listed. It may have sailed or sold out.</p>`:''}<button class="wrm" data-wlclear="1">Clear my list</button>${wform('wl','Wish list','Send me my list')}`:'<p>Tap the heart on any sailing to save it here.</p>'}`}
 document.addEventListener('submit',e=>{const f=e.target.closest('.wf');if(!f)return;e.preventDefault();const em=f.querySelector('input').value,msg=f.querySelector('.fmsg'),trip=f.dataset.trip;
- const note=trip==='Wish list'?ROWS.filter(x=>WL.has(x.ship+x.iso+x.n+x.cab)).map(x=>x.line+', '+x.ship+', '+dl(x.iso)+', '+x.n+' nights, '+fF(x)).join('\n'):trip;
+ const note=trip==='Wish list'?ROWS.filter(x=>WL.has(WLK(x))).map(x=>x.line+', '+x.ship+', '+dl(x.iso)+', '+x.n+' nights, '+fF(x)).join('\n'):trip;
  send({action:'feedback',kind:trip==='Wish list'?'Wish list alerts':'Waitlist: '+trip,note,email:em,page:IL?'Cruise search interline':'Cruise search',where:'',clicks:'',device:navigator.userAgent.slice(0,140)},msg,trip==='Wish list'?'Thanks. Your list has come straight to me, and I will be in touch when these fares move.':'Thanks, you are on the waitlist. You will hear the details first.');f.querySelector('button').disabled=true});
 document.addEventListener('click',e=>{if(e.target.id==='wlx')$('wlp').hidden=true;const w=e.target.closest('[data-ilw]');if(w){e.preventDefault();const open=w.dataset.ilw==='1'&&$('ilw').hidden;if(open){ilWrap();$('ilw').hidden=false;$('ilw').scrollIntoView({block:'start'})}else $('ilw').hidden=true}});
 document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('[data-ilw]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();w.click()}});
@@ -533,11 +604,12 @@ function ilWrap(){const td=new Date(),today=td.getFullYear()+'-'+String(td.getMo
  ${sec('Sport events with interline fares',I.filter(x=>has(x,'t')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
  ${sec('Captain&rsquo;s Picks with interline fares',I.filter(x=>has(x,'p')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
  <p class="wf2">Sailings of 5 nights or more, still to sail. US$ per person, twin share. For airline staff only, please keep these fares off social media.</p>`}
-function start(d){D=d;prep();
- if(IL){document.querySelector('.hero h1').textContent='Interline cruise fares';document.querySelectorAll('.wrapb,.sidewrap').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('role','button');a.tabIndex=0;a.dataset.ilw='1';a.textContent=a.classList.contains('wrapb')?'This week\u2019s interline wrap \u2192':'This week\u2019s interline wrap: best fares and savings \u2192'});$('sub').textContent=`${num(ROWS.filter(x=>x.ilf).length)} sailings with interline fares for airline staff, plus retail fares on ${num(ROWS.length-ROWS.filter(x=>x.ilf).length)} more. Checked every week.`;$('note').textContent=`Interline fares checked ${d.built}, in US$ per person, twin share. For airline staff only, please keep these fares off social media.`;saveWL();P.reg.add('Mediterranean');summ();drawSide();search(true);return}
+function start(d){D=d;prep();migrateWL();
+ if(IL){document.querySelector('.hero h1').textContent='Interline cruise fares';document.querySelectorAll('.wrapb,.sidewrap').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('role','button');a.tabIndex=0;a.dataset.ilw='1';a.textContent=a.classList.contains('wrapb')?'This week\u2019s interline wrap \u2192':'This week\u2019s interline wrap: best fares and savings \u2192'});$('sub').textContent=`${num(ROWS.filter(x=>x.ilf).length)} sailings with interline fares for airline staff, plus retail fares on ${num(ROWS.length-ROWS.filter(x=>x.ilf).length)} more. Checked every week.`;$('note').textContent=`Interline fares checked ${d.built}, in US$ per person, twin share. For airline staff only, please keep these fares off social media.`;saveWL();P.reg.add(window.S6REG||'Mediterranean');summ();drawSide();search(true);return}
  $('sub').textContent=`Fares on ${num(ROWS.filter(x=>!MID.has(x.line)).length)} sailings from my preferred brands, checked every week`;
+ if(window.S6REG){document.querySelector('.hero h1').textContent=window.S6REG+' cruise fares';$('sub').textContent=`Fares on ${num(ROWS.filter(x=>x.reg===window.S6REG&&!MID.has(x.line)).length)} ${window.S6REG} sailings from my preferred brands, plus every other destination. Checked every week.`}
  $('note').textContent=`Fares checked ${d.built}, in US$ per person, lowest cabin, twin share. Cruise prices now move like airfares, so check the live price before you decide.`;saveWL();
- P.reg.add('Mediterranean');summ();drawSide();search(true)}
+ P.reg.add(window.S6REG||'Mediterranean');summ();drawSide();search(true)}
 if(window.S6DATA)start(window.S6DATA);else fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch(DATA_ABS).then(r=>r.json())).then(start).catch(()=>{$('res').innerHTML='<div class="empty">The fares did not load. Refresh to try again.</div>'});
 }
 </script>
