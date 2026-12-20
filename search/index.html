@@ -177,6 +177,7 @@ a{color:var(--blue);text-decoration:none}
 .showmore{display:block;margin:16px auto 0;border:1px solid #CFD7E8;background:#fff;color:var(--navy);border-radius:8px;padding:9px 18px;cursor:pointer}
 .empty{padding:30px 4px;color:var(--mute)}
 .fbt{display:none}
+.mhead,.mshow{display:none}
 .sortm{display:none}
 #pop{position:absolute;z-index:20;width:280px;background:#fff;border:1px solid #DCE1EA;border-radius:10px;box-shadow:0 10px 28px rgba(20,30,60,.16);padding:12px 14px;font-size:13px;line-height:1.45;display:none}
 #pop .pp{font-size:15px;font-weight:600;color:var(--navy)}
@@ -189,6 +190,10 @@ a{color:var(--blue);text-decoration:none}
 @media(max-width:900px){
  .lay{grid-template-columns:minmax(0,1fr);padding:40px 16px 20px}
  .side{display:none}.side.open{display:block}
+ .side .gob,.side .hint,.side .box h3 .gol{display:none}
+ .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 6px}.mhead b{font-size:18px;font-weight:600}
+ .mdone,.mshow{border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:10px 16px}
+ .mshow{display:block;width:100%;margin-top:14px;padding:14px}
  .fbt{display:inline-block}
  .hero{padding:24px 16px 0}.hero h1{font-size:26px}
  .me .hs{width:64px;height:64px}.me .sg{width:170px}.hero .pref{font-size:14.5px}
@@ -198,6 +203,7 @@ a{color:var(--blue);text-decoration:none}
  .htop{flex-direction:column-reverse;align-items:flex-start;gap:10px}.me{flex-direction:row;margin:0}
  .br{grid-template-columns:minmax(0,1fr) auto}.br .t1,.br .t2{grid-column:1/-1}.br .pr{grid-row:3;grid-column:1;text-align:left;align-self:center;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}.br .pr small{display:inline;white-space:nowrap}.br .t3 .live{padding:4px 8px;margin:0 2px}.br .t3 .ab{width:28px}.br .t3{grid-row:3;grid-column:2}
  .lg2{display:none}.sh2{display:inline}
+ .br{position:relative;padding:14px 4px;row-gap:6px}.br .t1{padding-right:38px}.br .t3 .ab[data-h]{position:absolute;top:10px;right:0}.br .pr{row-gap:2px}.br .t3{gap:6px}
  .go{flex:1 1 100%}.rh>div:last-child{width:100%;flex-wrap:wrap}.sorts{display:none!important}.big{font-size:19px}
  .fbt{background:var(--navy);color:#fff;border-color:var(--navy);font-size:14px;padding:8px 16px}
  #wlb{font-size:14px;padding:8px 14px}
@@ -225,11 +231,13 @@ a{color:var(--blue);text-decoration:none}
   </div>
   <div class="lay">
    <aside class="side" id="side">
+    <div class="mhead"><b>Filters</b><button class="mdone" data-mdone="1" id="mtop">Show results</button></div>
     <button class="gob" data-go="1" id="goSide">Search</button>
     <div class="hint" id="hint"></div>
     <a class="sidewrap" href="https://6star4less.github.io/6s4l-assets/wraps/latest.html" target="_blank" rel="noopener">This week&rsquo;s wrap: my picks and what moved &rarr;</a>
     <div id="secs"></div>
     <button class="gob" data-go="1" style="margin-top:14px">Search</button>
+    <button class="mshow" data-mdone="1" id="mshow">Show results</button>
    </aside>
    <main>
     <div class="rh"><div class="big"><span class="n" id="cnt">0</span> <span id="cntT">cruises match</span></div>
@@ -397,7 +405,9 @@ function drawDD(){const dd=$('dd');if(!DD)return;const g=GROUPS.find(x=>x.k===DD
  dd.innerHTML=body+`<div class="ddf"><button class="lnk" data-clr="${DD}">Clear</button><button class="btn" data-done="1">Done</button></div>`}
 function closeDD(){DD=null;$('dd').hidden=true;document.querySelectorAll('.fbtn').forEach(b=>b.setAttribute('aria-expanded','false'))}
 
-function changed(){summ();drawSide();if(DD)drawDD()}
+function changed(){summ();drawSide();if(DD)drawDD();mcount()}
+/* S6-MFILTER: on phones the filter panel shows a live count and a Show results button at top and bottom */
+function mcount(){if(!$('side').classList.contains('open'))return;const n=ROWS.filter(x=>ok(x,P)).length,s='Show '+num(n)+(n===1?' cruise':' cruises');$('mtop').textContent=s;$('mshow').textContent=s}
 function dirty(){const d=!same(P,A);['goTop','goSide'].forEach(id=>$(id).classList.toggle('dirty',d));document.querySelectorAll('.side .gob').forEach(b=>b.classList.toggle('dirty',d));$('side').classList.toggle('dirty',d);$('hint').textContent=d?'Your choices have changed. Press Search.':''}
 
 /* results */
@@ -439,7 +449,7 @@ function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));ac
 /* events */
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='sortm'){SORT=t.value;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b.dataset.s===SORT));CUR=sorted(CUR);SHOWN=30;drawRes();return}if(t.dataset.co){if(t.checked)P.co.add('on');else{P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}changed();return}if(t.dataset.g){const g=t.dataset.g,s=P[g];t.checked?s.add(t.value):s.delete(t.value);if(t.checked&&((g==='line'&&MID.has(t.value))||(g==='who'&&t.value!=='pref')))P.co.add('on');changed()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='pn0'||t.id==='pn1'){let a=+$('pn0').value,b=+$('pn1').value;if(a>b){if(t.id==='pn0')a=b;else b=a;$('pn0').value=a;$('pn1').value=b}P.pn=[a,b];pnUI();dirty()}});
-document.addEventListener('change',e=>{if(e.target.id==='pn0'||e.target.id==='pn1'){const y=window.scrollY;drawSide();window.scrollTo(0,y)}});
+document.addEventListener('change',e=>{if(e.target.id==='pn0'||e.target.id==='pn1'){const y=window.scrollY;drawSide();window.scrollTo(0,y);mcount()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(!t){if(!e.target.closest('#dd,.fld'))closeDD();if(!e.target.closest('#pop'))hidePop();return}
  if(t.dataset.dd){openDD(t.dataset.dd,t);return}
@@ -455,7 +465,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.clrall){P=blank();changed();search(true);return}
  if(t.dataset.s){SORT=t.dataset.s;$('sortm').value=SORT;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b===t));CUR=sorted(CUR);SHOWN=30;drawRes();return}
  if(t.id==='more'){SHOWN+=30;drawRes();return}
- if(t.id==='fbt'){$('side').classList.toggle('open');return}
+ if(t.id==='fbt'){const o=$('side').classList.toggle('open');if(o){mcount();$('side').scrollIntoView({block:'start'})}return}
+ if(t.dataset.mdone){$('side').classList.remove('open');closeDD();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.h){const k=t.dataset.h;WL.has(k)?WL.delete(k):WL.add(k);t.classList.toggle('on',WL.has(k));saveWL();if(!$('wlp').hidden)drawWL();return}
  if(t.id==='wlb'){$('wlp').hidden=!$('wlp').hidden;if(!$('wlp').hidden)drawWL();return}
  if(t.dataset.map){const br=t.closest('.br'),nx=br.nextElementSibling;if(nx&&nx.classList.contains('mapx')){nx.remove();return}const d=document.createElement('div');d.className='mapx';d.innerHTML=`<img src="${esc(t.dataset.map)}" alt="Route map" loading="lazy"><button class="x" data-mapclose="1">Close &times;</button>`;br.after(d);return}
