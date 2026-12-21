@@ -130,10 +130,10 @@ $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('fBrand').addEventListener('change',e=>{S.brand=e.target.value;render()});
 $('fRegion').addEventListener('change',e=>{S.region=e.target.value;render()});
 $('fMonth').addEventListener('change',e=>{S.month=e.target.value;render()});
-fetch(BASE+'maps.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(mp=>{MAPS=mp||{};return fetch(BASE+'summary.json')}).then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
+fetch(BASE+'maps.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(mp=>{MAPS=mp||{};return fetch(BASE+'summary.json?v='+Date.now())}).then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
   $('stamp').textContent='Fares as at '+m.built+'.';
   const NS=new Set([...(m.notsold||[]),...(m.midrange||[])])/* S6-MIDRANGE2: mid range lines never on the leaderboard */,today=new Date().toISOString().slice(0,10);
-  return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json').then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0&&x[3]>=MINN)ALL.push({x,slug:r.slug,region:r.name})}))))
+  return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json?v='+Date.now()).then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0&&x[3]>=MINN)ALL.push({x,slug:r.slug,region:r.name})}))))
 }).then(()=>{selects();render()}).catch(()=>{$('list').innerHTML='<p class="empty">The leaderboard could not load. Please try again shortly.</p>'});
 })();
 </script>
