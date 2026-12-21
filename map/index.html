@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Route map, 6 Star 4 Less</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* S6-MAPVIEW, 21 Dec 2026. James: "maps open but no way to close". Map links from the wrap and the browse pages open here, with a Close button, instead of the bare image. */
+body{margin:0;background:#EAECF0;font-family:Raleway,Arial,sans-serif;color:#1B2E6B}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1B2E6B;color:#fff;padding:10px 16px}
+.bar b{font-size:15px}
+.x{font:700 14px Raleway,Arial,sans-serif;color:#1B2E6B;background:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;flex:none}
+main{max-width:1100px;margin:0 auto;padding:16px}
+img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+p{font-size:13.5px;color:#5d6578}
+a{color:#4A78D4;font-weight:700}
+</style></head><body>
+<div class="bar"><b id="t">Route map</b><button class="x" id="x" type="button">Close &times;</button></div>
+<main><img id="m" alt="Route map"><p><a href="https://6star4less.github.io/6s4l-assets/leaderboard/">See the cruise leaderboard</a> &middot; <a href="https://www.6star4less.com/" target="_top">Search every cruise deal</a></p></main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),m=q.get('m')||'',t=q.get('t')||'';
+ if(/^https:\/\/6star4less\.github\.io\//.test(m)){document.getElementById('m').src=m}
+ if(t){document.getElementById('t').textContent=t;document.title=t+', 6 Star 4 Less'}
+ document.getElementById('x').addEventListener('click',function(){
+  if(history.length>1){history.back()}else{window.close();setTimeout(function(){location.href='https://6star4less.github.io/6s4l-assets/leaderboard/'},300)}
+ });
+})();
+</script>
+</body></html>
