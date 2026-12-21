@@ -33,7 +33,7 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 /* S6-LBMAPS, 20 Dec 2026. James: "can we have clickable maps for all on leader board". Thumbnail in the row; a tap opens the map full width under it (inline, never position:fixed). */
 .row{display:grid;grid-template-columns:46px 104px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(27,46,107,.06)}
 .rk{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-.rk.t{background:var(--ink);color:#fff}
+.rk.t{background:var(--soft);color:var(--ink)}
 .grp{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
 .ship{font-weight:800;color:var(--ink);font-size:16px}
 .sub{color:var(--mute);font-size:13.5px}
@@ -43,11 +43,11 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 .pr .m{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;border-radius:12px;padding:2px 8px}
 .m.s{background:#E6F4EC;color:var(--green)}.m.n{background:var(--soft);color:var(--ink)}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.live{background:var(--red);color:#fff;text-decoration:none;font:800 10.5px/1 Raleway,Arial,sans-serif;letter-spacing:.6px;padding:5px 8px;border-radius:5px}
-.ask{font-weight:700;font-size:13px;text-decoration:none}
+.live{background:#fff;color:var(--ink);text-decoration:none;font:600 12.5px/1 Raleway,Arial,sans-serif;border:1px solid #CFD7E8;padding:6px 10px;border-radius:6px;white-space:nowrap}.live:hover{border-color:var(--ink)}
+.ask{font-weight:600;font-size:12.5px;text-decoration:none;color:var(--blue);padding:6px 2px}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
 .mp{display:block;width:104px;height:66px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);padding:0;cursor:pointer}.mp img{width:100%;height:100%;object-fit:cover;display:block}.mp.no{cursor:default;border:0;background:transparent}
-.big{grid-column:1/-1;display:none;margin-top:4px}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
+.pic p{margin:6px 0 0}.pic{font-size:13.5px;line-height:1.5;background:rgba(255,255,255,.12);border-left:3px solid #fff;border-radius:6px;padding:8px 12px;margin:8px 0 0}.big{grid-column:1/-1;display:none;margin-top:4px}.big{position:relative}.mclose{position:absolute;top:8px;right:8px;z-index:2;font:700 13px Raleway,Arial,sans-serif;color:#1B2E6B;background:#fff;border:1px solid #dde3ed;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
 footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);font-size:12.5px}
 @media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 84px 1fr;}.mp{width:84px;height:56px}.pr{grid-column:3;text-align:left}.rk{width:30px;height:30px;font-size:13px}.acts{justify-content:flex-start}select{max-width:none}}
 </style>
@@ -58,6 +58,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fo
 <h1>Cruise leaderboard</h1>
 <p>The best deals this week by brand, by destination and by month. Only on my price index.</p>
 <p id="stamp"></p>
+<div class="pic"><b>Price Integrity Check, run 21 December</b><p>This is a new landscape. Prices across most cruise lines are now dynamic and move the way airfares do, sometimes in the time it takes to refresh your screen. We checked every one of these by hand to make sure it was available at the time of publication. Many may be out of date within 24 hours.</p><p>As a result, we&rsquo;re now seeing a huge number of discrepancies reported to us from vendors such as VTG, with stale pricing that hasn&rsquo;t been adjusted, or even available, for weeks. That&rsquo;s where our LIVE price check button is a game changer. It shows you the lowest current price and all unsold cabins, something you&rsquo;ll only find here.</p></div>
 <div class="links"><a href="https://6star4less.github.io/6s4l-assets/wraps/latest.html">This week's wrap</a><a href="https://www.6star4less.com/" target="_top">Search every cruise deal</a></div>
 </div></div>
 <main>
@@ -66,7 +67,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fo
 <button data-v="top" class="on">Top 10</button><button data-v="brand">Best by brand</button><button data-v="region">Best by destination</button><button data-v="month">Best by month</button>
 </div>
 <div class="ctl"><select id="fBrand" aria-label="Brand"></select><select id="fRegion" aria-label="Destination"></select><select id="fMonth" aria-label="Month"></select></div>
-<div class="rank" id="rank"><span>Rank by</span><button data-v="fare" class="on">Lowest fare</button><button data-v="ppn">Lowest per night</button><button data-v="save">Biggest saving</button></div>
+<div class="rank" id="rank"><span>Rank by</span><button data-v="fare" class="on">Lowest fare</button><button data-v="ppn">Lowest per night</button></div>
 <p class="note" id="note"></p>
 </div>
 <div id="list"><p class="empty">Loading this week's fares&hellip;</p></div>
@@ -98,11 +99,11 @@ const score=x=>S.by==='ppn'?ppn(x):S.by==='save'?(okSave(x)?-save(x):1e9):x[7];
 function pool(){return ALL.filter(o=>(S.brand==='all'||o.x[0]===S.brand)&&(S.region==='all'||o.slug===S.region)&&(S.month==='all'||o.x[2].slice(0,7)===S.month)&&(S.by!=='save'||okSave(o.x)))}
 function best(list,keyf){const m={};list.forEach(o=>{const k=keyf(o);if(!m[k]||score(o.x)<score(m[k].x))m[k]=o});return Object.entries(m)}
 function rowHTML(o,i,grp){const x=o.x,s=save(x),lv=live(x);
-  const metric=S.by==='ppn'?`<span class="m n">${fmt(ppn(x))} a night</span>`:(okSave(x)?`<span class="m s">save ${s}%</span>`:'');
+  const metric=S.by==='ppn'?`<span class="m n">${fmt(ppn(x))} a night</span>`:''; /* S6-NOSAVE 21 Dec 2026: James, save % does not make much sense */
   const mu=MAPS[x[1]+'|'+x[2]]||'';
   const mp=mu?`<button class="mp" type="button" data-m="${esc(mu)}" aria-label="Show the route map"><img src="${esc(mu)}" alt="Route map" loading="lazy"></button>`:'<span class="mp no"></span>';
   return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div>${mp}<div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div></div>
-  <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">LIVE</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div>${mu?`<div class="big"><a href="${esc(mu)}" target="_blank" rel="noopener"><img alt="Route map, ${esc(route(x))}" loading="lazy"></a><div class="cap">${esc(route(x))}. Tap the map to open it full size.</div></div>`:''}</div>`}
+  <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">Live price</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div>${mu?`<div class="big"><button class="mclose" type="button" aria-label="Close the map">Close &times;</button><a href="${esc(mu)}" target="_blank" rel="noopener"><img alt="Route map, ${esc(route(x))}" loading="lazy"></a><div class="cap">${esc(route(x))}. Tap the map to open it full size.</div></div>`:''}</div>`}
 function render(){
   const P=pool();let out='',n=0;
   const lbl={fare:'lowest fare',ppn:'lowest price per night',save:'biggest saving off the brochure fare'}[S.by];
@@ -123,7 +124,7 @@ function selects(){
   $('fRegion').innerHTML='<option value="all">Every destination</option>'+META.regions.map(r=>`<option${S.region===r.slug?' selected':''} value="${r.slug}">${esc(r.name)}</option>`).join('');
   $('fMonth').innerHTML='<option value="all">Every month</option>'+mons.map(m=>`<option${S.month===m?' selected':''} value="${m}">${ym(m)}</option>`).join('');
 }
-$('list').addEventListener('click',e=>{const b=e.target.closest('.mp[data-m]');if(!b)return;const big=b.parentNode.querySelector('.big');if(!big)return;const im=big.querySelector('img');if(!im.src)im.src=b.dataset.m;big.classList.toggle('on')});
+$('list').addEventListener('click',e=>{const cx=e.target.closest('.mclose');if(cx){cx.parentNode.classList.remove('on');return}const b=e.target.closest('.mp[data-m]');if(!b)return;const big=b.parentNode.querySelector('.big');if(!big)return;const im=big.querySelector('img');if(!im.src)im.src=b.dataset.m;big.classList.toggle('on')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;render()}});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.by=b.dataset.v;render()}});
 $('fBrand').addEventListener('change',e=>{S.brand=e.target.value;render()});
