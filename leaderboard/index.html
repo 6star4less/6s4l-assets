@@ -47,7 +47,7 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 .ask{font-weight:600;font-size:12.5px;text-decoration:none;color:var(--blue);padding:6px 2px}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
 .mp{display:block;width:104px;height:66px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);padding:0;cursor:pointer}.mp img{width:100%;height:100%;object-fit:cover;display:block}.mp.no{cursor:default;border:0;background:transparent}
-.pic p{margin:6px 0 0}.pic{font-size:13.5px;line-height:1.5;background:rgba(255,255,255,.12);border-left:3px solid #fff;border-radius:6px;padding:8px 12px;margin:8px 0 0}.big{grid-column:1/-1;display:none;margin-top:4px}.big{position:relative}.mclose{position:absolute;top:8px;right:8px;z-index:2;font:700 13px Raleway,Arial,sans-serif;color:#1B2E6B;background:#fff;border:1px solid #dde3ed;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
+.pic{font-size:12.5px;line-height:1.45;color:var(--mute);margin:8px 2px 0;padding-top:8px;border-top:1px solid var(--line)}.pic summary{cursor:pointer;list-style:none}.pic b{color:var(--ink)}.uns{font-size:12px;color:var(--red);margin-top:3px}.pic summary::-webkit-details-marker{display:none}.pic .more{text-decoration:underline;margin-left:4px}.pic[open] .more{display:none}.pic p{margin:6px 0 0}.big{grid-column:1/-1;display:none;margin-top:4px}.big{position:relative}.mclose{position:absolute;top:8px;right:8px;z-index:2;font:700 13px Raleway,Arial,sans-serif;color:#1B2E6B;background:#fff;border:1px solid #dde3ed;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
 footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);font-size:12.5px}
 @media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 84px 1fr;}.mp{width:84px;height:56px}.pr{grid-column:3;text-align:left}.rk{width:30px;height:30px;font-size:13px}.acts{justify-content:flex-start}select{max-width:none}}
 </style>
@@ -58,7 +58,6 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fo
 <h1>Cruise leaderboard</h1>
 <p>The best deals this week by brand, by destination and by month. Only on my price index.</p>
 <p id="stamp"></p>
-<div class="pic"><b>Price Integrity Check, run 21 December</b><p>This is a new landscape. Prices across most cruise lines are now dynamic and move the way airfares do, sometimes in the time it takes to refresh your screen. We checked every one of these by hand to make sure it was available at the time of publication. Many may be out of date within 24 hours.</p><p>As a result, we&rsquo;re now seeing a huge number of discrepancies reported to us from vendors such as VTG, with stale pricing that hasn&rsquo;t been adjusted, or even available, for weeks. That&rsquo;s where our LIVE price check button is a game changer. It shows you the lowest current price and all unsold cabins, something you&rsquo;ll only find here.</p></div>
 <div class="links"><a href="https://6star4less.github.io/6s4l-assets/wraps/latest.html">This week's wrap</a><a href="https://www.6star4less.com/" target="_top">Search every cruise deal</a></div>
 </div></div>
 <main>
@@ -69,13 +68,14 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);fo
 <div class="ctl"><select id="fBrand" aria-label="Brand"></select><select id="fRegion" aria-label="Destination"></select><select id="fMonth" aria-label="Month"></select></div>
 <div class="rank" id="rank"><span>Rank by</span><button data-v="fare" class="on">Lowest fare</button><button data-v="ppn">Lowest per night</button></div>
 <p class="note" id="note"></p>
+<details class="pic"><summary><b>Price Integrity Check, 21 December.</b> Every fare in the Top 10 was checked by hand at publication. Windstar is the one to watch this week: its cabin pages are running $900 to $1,300 above the listed fares. <span class="more">More</span></summary><p>Prices across most cruise lines are now dynamic and move the way airfares do, sometimes in the time it takes to refresh your screen. Many may be out of date within 24 hours.</p><p>We&rsquo;re now seeing a huge number of discrepancies reported to us from vendors such as VTG, with stale pricing that hasn&rsquo;t been adjusted, or even available, for weeks. That&rsquo;s where our Live price button is a game changer. It shows you the lowest current price and all unsold cabins, something you&rsquo;ll only find here.</p></details>
 </div>
 <div id="list"><p class="empty">Loading this week's fares&hellip;</p></div>
 </main>
 <footer>Fares are per person, twin share, in US dollars, cruise only, as at the date above. A$ figures are approximate conversions. Fares change daily, so check LIVE prices or ask me before you book. Fleet Captain James, 6 Star 4 Less.</footer>
 <script>
 (function(){
-const BASE='../one-index/data/';
+const BASE='../one-index/data/';let UNS={};
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -102,7 +102,7 @@ function rowHTML(o,i,grp){const x=o.x,s=save(x),lv=live(x);
   const metric=S.by==='ppn'?`<span class="m n">${fmt(ppn(x))} a night</span>`:''; /* S6-NOSAVE 21 Dec 2026: James, save % does not make much sense */
   const mu=MAPS[x[1]+'|'+x[2]]||'';
   const mp=mu?`<button class="mp" type="button" data-m="${esc(mu)}" aria-label="Show the route map"><img src="${esc(mu)}" alt="Route map" loading="lazy"></button>`:'<span class="mp no"></span>';
-  return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div>${mp}<div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div></div>
+  return `<div class="row"><div class="rk${i<3?' t':''}">${i+1}</div>${mp}<div>${grp?`<div class="grp">${esc(grp)}</div>`:''}<div class="ship">${esc(x[1])}</div><div class="sub">${esc(x[0])} &middot; ${dn(x[2])} &middot; ${x[3]} nights &middot; ${esc(o.region)}</div><div class="sub">${esc(route(x))}${x[6]?' &middot; '+esc(x[6]):''}</div>${(x[10]||[]).includes('us')&&UNS[x[0]]?`<div class="uns">${esc(UNS[x[0]])}</div>`:''}</div>
   <div class="pr"><b>${fmt(x[7])}</b><span class="a">&asymp; ${aud(x[7])}</span>${metric}<div class="acts">${lv?`<a class="live" href="${lv}" target="_blank" rel="noopener" title="Cruise prices now fluctuate like airfares. Check LIVE prices.">Live price</a>`:''}<a class="ask" href="${ask(x)}" target="_top">Ask me</a></div></div>${mu?`<div class="big"><button class="mclose" type="button" aria-label="Close the map">Close &times;</button><a href="${esc(mu)}" target="_blank" rel="noopener"><img alt="Route map, ${esc(route(x))}" loading="lazy"></a><div class="cap">${esc(route(x))}. Tap the map to open it full size.</div></div>`:''}</div>`}
 function render(){
   const P=pool();let out='',n=0;
@@ -130,7 +130,7 @@ $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('fBrand').addEventListener('change',e=>{S.brand=e.target.value;render()});
 $('fRegion').addEventListener('change',e=>{S.region=e.target.value;render()});
 $('fMonth').addEventListener('change',e=>{S.month=e.target.value;render()});
-fetch(BASE+'maps.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(mp=>{MAPS=mp||{};return fetch(BASE+'summary.json?v='+Date.now())}).then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;
+fetch(BASE+'maps.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(mp=>{MAPS=mp||{};return fetch(BASE+'summary.json?v='+Date.now())}).then(r=>r.json()).then(m=>{META=m;META.aud=META.aud||1.4996;UNS=m.unstable||{};
   $('stamp').textContent='Fares as at '+m.built+'.';
   const NS=new Set([...(m.notsold||[]),...(m.midrange||[])])/* S6-MIDRANGE2: mid range lines never on the leaderboard */,today=new Date().toISOString().slice(0,10);
   return Promise.all(m.regions.map(r=>fetch(BASE+r.slug+'.json?v='+Date.now()).then(x=>x.json()).then(rows=>rows.forEach(x=>{if(!NS.has(x[0])&&x[2]>=today&&x[7]>0&&x[3]>=MINN)ALL.push({x,slug:r.slug,region:r.name})}))))
