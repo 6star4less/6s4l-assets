@@ -183,6 +183,10 @@ a{color:var(--blue);text-decoration:none}
 .pc{all:unset;cursor:pointer;display:grid}.pc b{color:var(--navy);font-weight:600}.pc span{color:var(--faint);font-size:11.5px}.pc:hover b{color:var(--blue)}.pn0{color:#C5CAD6}
 .wg1{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}.wg1 i{display:flex;align-items:center;justify-content:center;height:20px;border-radius:3px;font-style:normal}.wg1 b{font-size:10px;font-weight:500;color:var(--mute)}.wg1 .sP b{color:#fff}
 .lgd{display:inline-block;width:12px;height:9px;border-radius:2px;margin:0 3px 0 8px;vertical-align:0}
+.pbt{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}.pbt button{border:1px solid #CFD7E8;background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer;color:var(--navy)}.pbt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pi .tw{overflow-x:auto;max-width:100%}
+.pgrid{border-collapse:collapse;font-size:12px;min-width:100%}.pgrid th{font-weight:400;color:var(--faint);padding:3px 5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.pgrid th:first-child,.pgrid td:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:#fff}.pgrid td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:center}
+.pgc{all:unset;cursor:pointer;color:var(--ink);white-space:nowrap}.pgc:hover{color:var(--blue)}.pgc.best{color:#fff;background:var(--navy);border-radius:4px;padding:1px 5px}
 .pinote{font-size:12px;color:var(--mute);margin:6px 0}.pinote b{color:var(--ink);font-weight:600}.pig2{display:inline-block;font-size:13px;margin:4px 0 8px}
 @media(max-width:820px){.pig{grid-template-columns:minmax(0,1fr)}}
 .tag.ilt{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -282,6 +286,8 @@ a{color:var(--blue);text-decoration:none}
 {
 /* S6-SEARCHIL: the interline page sets window.S6IL and embeds window.S6DATA. Never host interline data publicly. */
 const IL=!!window.S6IL;
+/* S6-REGEARLY: regional pages show their name straight away, before the fares arrive */
+try{if(window.S6REG){document.querySelector('.hero h1').textContent=window.S6REG+' cruise fares';document.getElementById('sReg').textContent=window.S6REG;const G0={'Antarctica':'https://www.6star4less.com/post/antarctic_ultimate_discount_guide','Galapagos':'https://www.6star4less.com/post/galapagos-guide-best-discounts','Kimberley':'https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises'}[window.S6REG];const w=document.querySelector('.wrapb');if(G0&&w){const a=document.createElement('a');a.className='wrapb';a.href=G0;a.target='_top';a.style.marginLeft='8px';a.textContent='Read my '+window.S6REG+' guide \u2192';w.after(a)}}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString('en-US');
@@ -456,10 +462,10 @@ function send(body,msg,okText){const bad='That did not go through. Please text m
    simplified index s6wl) are carried over once, never deleted. */
 const WLK=x=>x.ship+'|'+x.iso+'|'+x.n;
 const WLS=IL?'s6wl3il':'s6wl3';
-let WL=new Map();try{const o=JSON.parse(localStorage.getItem(WLS)||'null');if(o)WL=new Map(Object.entries(o))}catch(e){}
+let WL=new Map();try{const o=JSON.parse(localStorage.getItem(WLS)||'null');if(o&&typeof o==='object'&&!Array.isArray(o))WL=new Map(Object.entries(o))}catch(e){}
 const wv=x=>x.afx?x.aud:x.fare;
 function migrateWL(){let had=false;try{had=localStorage.getItem(WLS)!==null}catch(e){}if(had)return;
- const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
+ const get=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v):[])}catch(e){return []}};
  const a2=new Set(get(IL?'s6wl2il':'s6wl2')),old=get('iv_wishlist_v1'),oi=new Set(get('s6wl'));
  const refs=new Set(ROWS.map(x=>x.ref)),add=x=>WL.set(WLK(x),{p:wv(x),d:D.built});
  const oldRef=new Set(),oldSD=[];old.forEach(s=>{const p=String(s).split('|');if(refs.has(p[0]))oldRef.add(p[0]);else if(p.length>4){const d=parseInt(String(p[3]).replace(/\D/g,''),10);oldSD.push(String(p[4]).replace(/_/g,' ').toLowerCase()+'|'+p[1]+'-'+String(p[2]).padStart(2,'0')+'-'+String(d).padStart(2,'0'))}});
@@ -478,7 +484,9 @@ let anim=0;
 /* S6-PRICEINTEL, 21 Dec 2026: the regional price analysis, built in the page from the weekly data whenever one destination is picked. */
 const GUIDE={'Antarctica':'https://www.6star4less.com/post/antarctic_ultimate_discount_guide','Galapagos':'https://www.6star4less.com/post/galapagos-guide-best-discounts','Alaska':'https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know','South Pacific & Australia':'https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide','Kimberley':'https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises'};
 const SPLIT={'Antarctica':[15,'7 to 15 nights','16 nights or more'],'Galapagos':[8,'Up to 8 nights','9 nights or more'],'Kimberley':[10,'Up to 10 nights','11 nights or more']};
-let PIOPEN=false;
+let PIOPEN=!!window.S6REG,PIL='std';
+const BANDS={'Antarctica':[['std','Standard, 7 to 15 nights',x=>x.n>=7&&x.n<=15],['ext','Extended, 16 to 25 nights',x=>x.n>=16&&x.n<=25],['epic','Epic, 26 nights or more',x=>x.n>=26],['all','All sailings',x=>true]]};
+function bandsFor(R){if(BANDS[R])return BANDS[R];const s=SPLIT[R]||[14,'Up to 14 nights','15 nights or more'];return [['std',s[1],x=>x.n<=s[0]],['ext',s[2],x=>x.n>s[0]],['all','All sailings',x=>true]]}
 function priceIntel(){const el=$('pi');if(A.reg.size!==1){el.hidden=true;return}const R=[...A.reg][0];
  const td=new Date(),today=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
  const NS=new Set(D.notsold||['Lindblad','Quark']);
@@ -508,6 +516,9 @@ function priceIntel(){const el=$('pi');if(A.reg.size!==1){el.hidden=true;return}
  <p class="pinote"><b>Key ports:</b> ${kp}</p>
  ${lbs.length?`<p class="pinote"><b>On the leaderboard:</b> ${lbs.map(x=>`${esc(x.ship)} ${dl(x.iso)}, ${fF(x)}`).join('; ')}</p>`:''}
  ${GUIDE[R]?`<a class="pig2" href="${GUIDE[R]}" target="_top">Read my ${esc(R==='South Pacific & Australia'?'Tahiti':R)} guide &rarr;</a>`:''}</div></div>
+ ${(()=>{const bs=bandsFor(R);let bd=bs.find(b=>b[0]===PIL)||bs[0];const rows=base.filter(bd[2]);const mos=[...new Set(rows.map(x=>x.ym))].sort().slice(0,18);const ls=[...new Set(rows.map(x=>x.line))].sort();
+  const g={};rows.forEach(x=>{const k=x.line+'|'+x.ym;if(!g[k]||x.fare<g[k].fare)g[k]=x});const colMin={};mos.forEach(m=>{let b=null;ls.forEach(l=>{const x=g[l+'|'+m];if(x&&(!b||x.fare<b))b=x.fare});colMin[m]=b});
+  return `<h4 style="margin-top:14px">Best fare by line and month</h4><div class="pbt">${bs.map(b=>`<button class="${b[0]===bd[0]?'on':''}" data-pband="${b[0]}">${b[1]}</button>`).join('')}</div>${rows.length?`<div class="tw"><table class="pgrid"><thead><tr><th>Line</th>${mos.map(m=>`<th>${MON[+m.slice(5)-1]}<br>${m.slice(0,4)}</th>`).join('')}</tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(l)}</td>${mos.map(m=>{const x=g[l+'|'+m];return x?`<td><button class="pgc${x.fare===colMin[m]?' best':''}" data-pl="${esc(l)}" data-pm2="${m}" title="${esc(x.ship)}, ${dl(x.iso)}, ${x.n} nights">${fF(x)}</button></td>`:'<td class="pn0">&middot;</td>'}).join('')}</tr>`).join('')}</tbody></table></div><p class="pinote">Navy marks the lowest fare that month. Tap a fare to see those sailings.</p>`:'<p class="pinote">No sailings of that length.</p>'}`})()}
  <p class="pinote">Based on ${num(base.length)} sailings still to sail${MID.size&&!A.co.has('on')?', preferred brands':''}. Tap any fare to see that line&rsquo;s sailings.</p></div>`;
  el.hidden=false}
 function feat(){const out=[];
@@ -515,7 +526,7 @@ function feat(){const out=[];
  if(LANDSEL){const [k,n,b]=LAND.find(l=>l[0]===LANDSEL);out.push(`<div class="fc"><div class="k">Beyond Cruise: once in a lifetime adventures<button class="x" data-land="">Close &times;</button></div><b>${n}</b><p>${b}</p><div class="bt"><a class="a2" href="https://www.6star4less.com/form-specific-enquiry?source=cruise-search&amp;intent=ask&amp;trip=${encodeURIComponent(n)}" target="_top">Ask me about it</a></div>${wform('l'+k,n,'Join the waitlist')}</div>`)}
  WAIT.forEach(w=>{const regOk=!A.reg.size||A.reg.has(w.reg),monOk=!A.mon.size||w.mons.some(m=>A.mon.has(m));if((A.host.has('h')&&regOk&&monOk)||(A.reg.has(w.reg)&&monOk))out.push(`<div class="fc"><div class="k">${I.hosted} Hosted by Fleet Captain James &middot; dates to come</div><b>${w.title}, ${w.when}</b><p>${w.line}. ${w.blurb}</p>${wform('w'+w.reg.length,w.title+', '+w.when,'Join the waitlist')}</div>`)});
  $('feat').innerHTML=out.join('')}
-function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();dirty();feat();priceIntel();const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
+function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();dirty();try{feat()}catch(e){console.log('S6 feat',e)}try{priceIntel()}catch(e){console.log('S6 price intelligence',e);$('pi').hidden=true}const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
  const n=CUR.length,el=$('cnt');$('cntT').textContent=(n===1?'cruise matches':'cruises match')+(A.reg.size===1?' in '+[...A.reg][0]:'');
  cancelAnimationFrame(anim);
  if(!roll||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=num(n);drawRes();return}
@@ -546,6 +557,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.mdone){$('side').classList.remove('open');closeDD();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.h){const k=t.dataset.h;if(WL.has(k))WL.delete(k);else{const x=ROWS.find(r=>WLK(r)===k);WL.set(k,{p:x?wv(x):0,d:D.built})}t.classList.toggle('on',WL.has(k));saveWL();if(!$('wlp').hidden)drawWL();return}
  if(t.dataset.pi){PIOPEN=!PIOPEN;priceIntel();return}
+ if(t.dataset.pband){PIL=t.dataset.pband;priceIntel();return}
+ if(t.dataset.pm2){P.line=new Set([t.dataset.pl]);P.mon=new Set([t.dataset.pm2]);if(MID.has(t.dataset.pl))P.co.add('on');changed();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.pl){P.line=new Set([t.dataset.pl]);if(MID.has(t.dataset.pl))P.co.add('on');changed();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.pm){P.mon=new Set([t.dataset.pm]);changed();search(true);return}
  if(t.id==='solob'){if(P.solo.has('sm')){P.solo.delete('sm')}else{P.solo.add('sm')}changed();search(true);return}
@@ -604,13 +617,20 @@ function ilWrap(){const td=new Date(),today=td.getFullYear()+'-'+String(td.getMo
  ${sec('Sport events with interline fares',I.filter(x=>has(x,'t')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
  ${sec('Captain&rsquo;s Picks with interline fares',I.filter(x=>has(x,'p')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
  <p class="wf2">Sailings of 5 nights or more, still to sail. US$ per person, twin share. For airline staff only, please keep these fares off social media.</p>`}
-function start(d){D=d;prep();migrateWL();
+function start(d){D=d;prep();try{migrateWL()}catch(e){console.log('S6 wish list carry-over skipped',e)}
  if(IL){document.querySelector('.hero h1').textContent='Interline cruise fares';document.querySelectorAll('.wrapb,.sidewrap').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('role','button');a.tabIndex=0;a.dataset.ilw='1';a.textContent=a.classList.contains('wrapb')?'This week\u2019s interline wrap \u2192':'This week\u2019s interline wrap: best fares and savings \u2192'});$('sub').textContent=`${num(ROWS.filter(x=>x.ilf).length)} sailings with interline fares for airline staff, plus retail fares on ${num(ROWS.length-ROWS.filter(x=>x.ilf).length)} more. Checked every week.`;$('note').textContent=`Interline fares checked ${d.built}, in US$ per person, twin share. For airline staff only, please keep these fares off social media.`;saveWL();P.reg.add(window.S6REG||'Mediterranean');summ();drawSide();search(true);return}
  $('sub').textContent=`Fares on ${num(ROWS.filter(x=>!MID.has(x.line)).length)} sailings from my preferred brands, checked every week`;
  if(window.S6REG){document.querySelector('.hero h1').textContent=window.S6REG+' cruise fares';$('sub').textContent=`Fares on ${num(ROWS.filter(x=>x.reg===window.S6REG&&!MID.has(x.line)).length)} ${window.S6REG} sailings from my preferred brands, plus every other destination. Checked every week.`}
  $('note').textContent=`Fares checked ${d.built}, in US$ per person, lowest cabin, twin share. Cruise prices now move like airfares, so check the live price before you decide.`;saveWL();
  P.reg.add(window.S6REG||'Mediterranean');summ();drawSide();search(true)}
-if(window.S6DATA)start(window.S6DATA);else fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch(DATA_ABS).then(r=>r.json())).then(start).catch(()=>{$('res').innerHTML='<div class="empty">The fares did not load. Refresh to try again.</div>'});
+/* S6-LOADER, 21 Dec 2026: try each source in turn, so a Wix embed that cannot reach one still loads. */
+function loadData(){const errs=[];const srcs=[];const h=location.hostname||'';
+ if(/github\.io$|claudeusercontent|claude\.ai/.test(h))srcs.push('data.json');
+ srcs.push(DATA_ABS+'?v='+Date.now(),'https://cdn.jsdelivr.net/gh/6star4less/6s4l-assets@main/search/data.json');
+ const tryOne=i=>{if(i>=srcs.length)return Promise.reject(errs.join('; '));
+  return fetch(srcs[i],{cache:'no-store'}).then(r=>{if(!r.ok)throw 'HTTP '+r.status;return r.json()}).then(d=>{if(!d||!d.rows)throw 'empty';return d}).catch(e=>{errs.push((i+1)+': '+(e&&e.message||e));return tryOne(i+1)})};
+ return tryOne(0)}
+if(window.S6DATA)start(window.S6DATA);else loadData().then(start).catch(e=>{console.log('S6 load failed',e);$('res').innerHTML='<div class="empty">The fares did not load. Refresh to try again.<br><small style="color:#98A0B3">'+esc(String(e).slice(0,200))+'</small></div>'});
 }
 </script>
 
