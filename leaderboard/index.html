@@ -141,7 +141,7 @@ fetch(BASE+'maps.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).
 /* S6-UWARN, 21 Dec 2026. James: a warning on Windstar live checks, shown only when someone is about to click one voyage. Links carrying data-uns get a short note under their row first. No apostrophes in strings (Wix rule). */
 (function(){
  if(window.S6UWARN)return;window.S6UWARN=1;
- var css=document.createElement('style');css.textContent='.uwarn{width:100%;box-sizing:border-box;margin:-4px 0 12px;padding:10px 12px;border:1px solid #E8C9C6;background:#FFF8F7;border-radius:8px;font:13px/1.5 Raleway,Arial,sans-serif;color:#2a3352;text-align:left}.uwarn b{color:#1B2E6B}.uwarn .ua{display:inline-block;margin:6px 10px 0 0;font-weight:700;color:#1B2E6B;text-decoration:underline;cursor:pointer}';document.head.appendChild(css);
+ var css=document.createElement('style');css.textContent='.uwarn{width:100%;box-sizing:border-box;margin:-4px 0 12px;padding:10px 12px;border:1px solid #E8C9C6;background:#FFF8F7;border-radius:8px;font:13px/1.5 Raleway,Arial,sans-serif;color:#2a3352;text-align:left}.uwarn b{color:#1B2E6B}.uwarn .ua{display:inline-block;margin:8px 14px 0 0;font-weight:700;color:#1B2E6B;text-decoration:underline;cursor:pointer}.uwarn a.ua{background:#1B2E6B;color:#fff;text-decoration:none;border-radius:8px;padding:9px 18px;font-size:14px}';document.head.appendChild(css);
  document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[data-uns]');
   if(!a||a.getAttribute('data-ok')==='1')return;
@@ -149,7 +149,7 @@ fetch(BASE+'maps.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).
   var row=a.closest('.row,.br,li,tr')||a.parentNode;
   var nx=row.nextElementSibling;if(nx&&nx.classList.contains('uwarn')){nx.remove();return}
   var w=document.createElement('div');w.className='uwarn';
-  w.innerHTML='<b>Heads up.</b> '+a.getAttribute('data-uns')+'<br><a class="ua" target="_blank" rel="noopener">Continue</a><span class="ua" role="button">Close</span>';
+  w.innerHTML='<b>Heads up.</b> '+a.getAttribute('data-uns')+'<br><a class="ua" target="_blank" rel="noopener">Continue to live price</a><span class="ua" role="button">Close</span>';
   var go=w.querySelector('a.ua');go.href=a.href;go.target=a.target||'_blank';
   go.addEventListener('click',function(){w.remove()});
   w.querySelector('span.ua').addEventListener('click',function(){w.remove()});
