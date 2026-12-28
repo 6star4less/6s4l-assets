@@ -56,14 +56,20 @@ a.btn.solid{background:var(--navy);color:#fff}
 .empty b,.err b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
 .foot{font-size:12px;color:var(--mute);margin-top:18px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+/* S6-WISHES, 28 Dec 2026: the trips and lines from the new wish list, above the cabin counts */
+h2{font-size:18px;color:var(--navy);margin:22px 0 10px}
+.tr{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tr:first-child{border-top:0;padding-top:0}
+.tr i{flex:none;width:28px;height:28px;border:2px solid var(--navy);border-radius:50%;display:grid;place-items:center;font:800 13px/1 Raleway,Arial;color:var(--navy)}
+.tr b{display:block;color:var(--navy);font-size:15.5px}.tr small{display:block;font-size:13px;color:var(--mute)}.tr small.q{font-style:italic}
 @media(max-width:480px){h1{font-size:21px}.ship{font-size:16.5px}}
 </style>
 </head>
 <body>
 <div class="top"><img src="https://static.wixstatic.com/media/efb2a7_8c7e9991cbd848649d14848d59426fd6~mv2.png" alt="6 Star 4 Less"><b>MY WISH LIST</b></div>
 <main>
-  <h1>Your cruises, and what is left on them</h1>
-  <p class="lead">Every cabin check you run lands here. Each time anyone checks the same sailing, the count updates, so you can see which way it is moving.</p>
+  <h1 id="h1">Your cruises, and what is left on them</h1>
+  <div id="wish" hidden></div>
+  <p class="lead" id="lead">Every cabin check you run lands here. Each time anyone checks the same sailing, the count updates, so you can see which way it is moving.</p>
   <div class="legend"><span><b>Fewer cabins left</b> fares likely to rise</span><span><b>More cabins left</b> more likely to fall</span></div>
   <div id="app"><div class="empty"><b>Loading your list</b></div></div>
   <div class="cta">
@@ -79,16 +85,17 @@ var API="https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4
 var BIDS_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSo9AXidIEphQNC9K7OS8VqxrG2zZYnBJDMPHOyz0CwCCck-o2Vodmwl-xTYj8jut-PXsIqg0bXL6KG/pub?gid=1552331441&single=true&output=csv";
 var TYPES=[["Inside","Inside"],["OceanView","Ocean view"],["Balcony","Balcony"],["Suite","Suite"]];
 var app=document.getElementById("app");
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function money(n){return "$"+Math.round(Number(n)||0).toLocaleString("en-AU");}
 function day(iso){var M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");var p=String(iso||"").split("-");return p.length===3?(+p[2])+" "+M[+p[1]-1]:"";}
 /* The key arrives in the # once, from the email or the Cabin Counter, and is
    kept on this device after that. */
 function creds(){
-  var h=new URLSearchParams(location.hash.replace(/^#/,"")),e=h.get("e")||"",k=h.get("k")||"";
-  try{ if(e&&k){localStorage.setItem("s6wl",JSON.stringify({e:e,k:k}));history.replaceState(null,"",location.pathname);}
-       else{var o=JSON.parse(localStorage.getItem("s6wl")||"{}");e=o.e||"";k=o.k||"";} }catch(x){}
-  return {e:e,k:k};
+  var h=new URLSearchParams(location.hash.replace(/^#/,"")),e=h.get("e")||"",k=h.get("k")||"",w=h.get("w")||"";
+  try{ if(e&&k){localStorage.setItem("s6wl",JSON.stringify({e:e,k:k}));if(w)localStorage.setItem("s6wlw",JSON.stringify({e:e,w:w}));history.replaceState(null,"",location.pathname);}
+       else{var o=JSON.parse(localStorage.getItem("s6wl")||"{}");e=o.e||"";k=o.k||"";}
+       if(!w){var o2=JSON.parse(localStorage.getItem("s6wlw")||"{}");if(o2.e===e)w=o2.w||"";} }catch(x){}
+  return {e:e,k:k,w:w};
 }
 var C=creds();
 function jsonp(params,cb){
@@ -200,6 +207,21 @@ function card(it){
     bidLine(it.line)+'</div>';
 }
 
+/* S6-WISHES. Only comes back when the link carried the second key, which goes out by email only. */
+function wishes(o){
+  var el=document.getElementById("wish"),p=o.wish; if(!p&&!(o.hearts||[]).length)return; var h="";
+  p=p||{}; function join(a,s){return a.filter(Boolean).join(s||". ");}
+  if((p.wishes||[]).length)h+='<h2>Trips I want</h2><div class="card">'+p.wishes.map(function(x){
+    var who=x.party?(Number(x.party)===1?"Just me":x.party+" of us"):"";if(x.others)who=join([who,"maybe "+x.others+(who?" more":" others")],", ");
+    return '<div class="tr"><i>'+esc(x.rank)+'</i><span><b>'+esc(x.name)+'</b><small>'+esc(join([join([(x.months||[]).join(", "),(x.years||[]).join(" or ")]," "),who,x.budget_aud?"Budget "+x.budget_aud+" each":""]))+'</small>'+(x.note?'<small class="q">'+esc(x.note)+'</small>':'')+'</span></div>';}).join("")+'</div>';
+  if((o.hearts||[]).length)h+='<h2>Cruises I have saved</h2><div class="card">'+o.hearts.map(function(x){return '<div class="tr"><span><b>'+esc(x.ship)+'</b><small>'+esc(join([x.line,day(x.iso)+" "+String(x.iso).slice(0,4),x.nights?x.nights+" nights":""],", "))+'</small></span></div>';}).join("")+'</div>';
+  if((p.dream_lines||[]).length)h+='<h2>Lines I want to sail</h2><div class="card">'+p.dream_lines.map(function(x){return '<div class="tr"><i>'+esc(x.rank)+'</i><span><b>'+esc(x.line)+'</b><small>'+esc(join([x.where,join([(x.months||[]).join(", "),(x.years||[]).join(" or ")]," ")]))+'</small></span></div>';}).join("")+'</div>';
+  var n=(p.sailed||[]).reduce(function(a,x){return a+(Number(x.n)||0);},0);
+  if(n)h+='<h2>My sailing record</h2><div class="card"><b>'+n+(n===1?' sailing':' sailings')+'</b><div class="meta">'+esc(p.sailed.map(function(x){return x.line+" "+x.n;}).join(", "))+'</div></div>';
+  if(!h)return;
+  document.getElementById("h1").textContent="My wish list";
+  el.innerHTML=h+'<p><a class="btn" href="../where-next/">Make a new list</a></p><h2>Cabin counts</h2>'; el.hidden=false;
+}
 function render(items){
   if(!items.length){
     app.innerHTML='<div class="empty"><b>Nothing on your list yet</b><p>Run a cabin check and it will appear here, with every count that follows.</p></div>';return;}
@@ -225,10 +247,10 @@ if(!C.e||!C.k){
 var got=null,bidsDone=false;
 function go(){ if(got&&bidsDone) render(got); }
 loadBids(function(){bidsDone=true;go();});
-jsonp({wl:1,e:C.e,k:C.k},function(o){
+jsonp(C.w?{wl:1,e:C.e,k:C.k,w:C.w}:{wl:1,e:C.e,k:C.k},function(o){
   if(!o){app.innerHTML='<div class="err"><b>Your list could not load just now</b><p>Please try again in a minute.</p></div>';return;}
   if(!o.ok){app.innerHTML='<div class="err"><b>That link has expired or is incomplete</b><p>Open your list from your most recent cabin check email.</p></div>';try{localStorage.removeItem("s6wl");}catch(x){}return;}
-  got=o.items||[];go();
+  wishes(o);got=o.items||[];go();
 });
 })();
 </script>
