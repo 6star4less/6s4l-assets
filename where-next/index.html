@@ -105,6 +105,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .ln>button small{display:block;font:700 12.5px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:1px}
 .ln>button i{flex:none;font:700 19px/1 Raleway,sans-serif;font-style:normal;color:var(--muted)}
 .ln .body{padding:0 4px 16px}
+.ln>button i.cl{font:700 12.5px/1 Raleway,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .keen input{display:block;width:100%;height:36px;margin:0;accent-color:var(--blue);touch-action:pan-y}
 .keen .ends{position:relative;height:34px}
 /* the scale starts blank, so the four words sit under the stops at 25, 50, 75 and 100 per cent */
@@ -216,6 +217,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .opt .bx{width:22px;height:22px;border-radius:6px;border:2px solid var(--rule);flex:none;display:grid;place-items:center}
 .opt .bx svg{width:12px;height:12px;stroke:var(--blue);stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .opt[aria-pressed=true] .bx{border-color:var(--blue)} .opt[aria-pressed=true] .bx svg{opacity:1}
+.riv{padding:0 4px 14px 38px} .riv .lb{margin-top:0}
 .opt b{display:block;font:700 14.5px/1.3 Raleway,sans-serif}
 .opt small{display:block;font:600 12.5px/1.35 Raleway,sans-serif;color:var(--muted);margin-top:1px}
 .field select{appearance:auto}
@@ -402,16 +404,18 @@ const DECK=ORDER.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
 
 /* sell:0 means asked about on the sailed screen, never offered as a dream line. */
 const LINES = [
- ["seabourn","Seabourn","Six star"],["silversea","Silversea","Six star"],["regent","Regent Seven Seas","Six star"],["scenic","Scenic ocean","Six star"],
- ["ponant","Ponant","Six star"],["explora","Explora Journeys","Six star"],["crystal","Crystal","Six star"],["oceania","Oceania","Premium plus"],
- ["azamara","Azamara","Premium plus"],["windstar","Windstar","Small ship"],["hx","HX","Expedition"],["ritz","Ritz-Carlton","Six star plus"],
- ["oe","Orient Express","Six star plus"],["emerald","Emerald ocean","Small ship"],["seadream","SeaDream","Small ship"],["atlas","Atlas","Expedition"],
+ ["seabourn","Seabourn ocean","Six star"],["silversea","Silversea ocean","Six star"],["regent","Regent Seven Seas","Six star"],["scenic","Scenic ocean","Six star"],
+ ["ponant","Ponant ocean","Six star"],["explora","Explora Journeys","Six star"],["crystal","Crystal","Six star"],["oceania","Oceania","Premium plus"],
+ ["azamara","Azamara","Premium plus"],["windstar","Windstar","Small ship"],["ritz","Ritz-Carlton","Six star plus"],
+ ["oe","Orient Express","Six star plus"],["emerald","Emerald ocean","Small ship"],["seadream","SeaDream","Small ship"],
+ ["seabournexp","Seabourn expedition","Expedition"],["silverseaexp","Silversea expedition","Expedition"],["ponantexp","Ponant expedition","Expedition"],
+ ["emeraldexp","Emerald expedition","Expedition"],["scenicexp","Scenic expedition","Expedition"],["hx","HX","Expedition"],["atlas","Atlas","Expedition"],
  ["ama","AmaWaterways","River"],["scenicriver","Scenic river","River"],["emeraldriver","Emerald river","River"],["uniworld","Uniworld","River"],["celebrity","Celebrity","Premium"],["princess","Princess","Premium"],
  ["cunard","Cunard","Premium"],["holland","Holland America","Premium"],["royal","Royal Caribbean","Mainstream"],
  ["viking","Viking","Ocean and river",0],["quark","Quark","Expedition",0],["lindblad","Lindblad","Expedition",0],
  ["pando","P&O Australia","Mainstream",0],["carnival","Carnival","Mainstream",0],["ncl","Norwegian","Mainstream",0],["msc","MSC","Mainstream",0]
 ].map(l=>({id:l[0],name:l[1],tier:l[2],sell:l[3]!==0}));
-const GROUPS=[["six","Six star",["Six star","Six star plus"]],["small","Small ship and expedition",["Small ship","Expedition"]],["river","River",["River","Ocean and river"]],["prem","Premium",["Premium plus","Premium"]],["big","Big ship",["Mainstream"]]];
+const GROUPS=[["six","Six star",["Six star","Six star plus"]],["exp","Expedition",["Expedition"]],["small","Small ship",["Small ship"]],["river","River",["River","Ocean and river"]],["prem","Premium",["Premium plus","Premium"]],["big","Bigger ships",["Mainstream"],"Mid range to budget brands. "]];
 /* 0 means they never touched the scale, which is not the same as "Not for me" */
 const KEEN=["","Not for me","Maybe","I wish","My dream"], WANT=3;
 const LINE = Object.fromEntries(LINES.map(l=>[l.id,l]));
@@ -451,7 +455,7 @@ function toggle(id){ const i=S.picks.indexOf(id); if(i<0) S.picks.push(id); else
 function drawAcc(){
   $("#acc").innerHTML=CAT.map(c=>{
     const n=c.k==="other"?(S.other.trim()?1:0)+(S.solo?1:0):S.picks.filter(p=>ITEM[p]&&ITEM[p].cat===c.k).length, open=S.open.includes(c.k);
-    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>`;
+    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;
     const inner=c.k==="other"
       ? `<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
          <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" value="${esc(S.line)}"></div>
@@ -467,9 +471,10 @@ function drawAcc(){
   $("#q-next").textContent=t?`Next, with ${t} picked`:"Next";
 }
 $("#acc").addEventListener("click",e=>{
-  const s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"),o=e.target.closest("[data-solo]");
+  const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"),o=e.target.closest("[data-solo]");
   let f="";
-  if(s){const k=s.dataset.sec,i=S.open.indexOf(k); if(i<0)S.open.push(k); else S.open.splice(i,1); f=`[data-sec="${k}"]`;}
+  if(mm){const d=mm.dataset,m=S.meta[d.mm]||(S.meta[d.mm]=blank());touch(d.mm);pickMulti(m.rivers,d.v,ANYR);f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
+  else if(s){const k=s.dataset.sec,i=S.open.indexOf(k); if(i<0)S.open.push(k); else S.open.splice(i,1); f=`[data-sec="${k}"]`;}
   else if(p){toggle(p.dataset.pick); f=`[data-pick="${p.dataset.pick}"]`;}
   else if(o){S.solo=!S.solo; f="[data-solo]";}
   else return;
@@ -484,11 +489,16 @@ function afterPicks(){
 }
 
 /* ---------- order, dates and price ---------- */
-const wname=id=>id==="other"?S.other.trim():ITEM[id].name;
-const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:""});
+const ANYR="Any river", RIVERS={euroriver:["Danube","Rhine","Moselle","Main","Rhône and Saône","Seine","Douro","Garonne, Bordeaux","Elbe",ANYR],xmas:["Danube","Rhine","Moselle","Main",ANYR]};
+const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOrder(p,RIVERS[id]):[]; };
+/* the rivers travel in the trip name, so the sheet, the email page and the summary all carry them */
+const wname=id=>{ if(id==="other")return S.other.trim(); const v=riversOf(id); return ITEM[id].name+(v.length?": "+v.map(x=>x.replace(",","")).join(", "):""); };
+const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),"Which rivers? Pick all that suit"):"";
+const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[]});
 /* Tick as many as you like. "Any month" and "No date yet" stand alone, so they clear the rest. */
 function pickMulti(list,v,solo){ const i=list.indexOf(v); if(i>-1){list.splice(i,1);return;} if(v===solo)list.length=0; else {const s=list.indexOf(solo);if(s>-1)list.splice(s,1);} list.push(v); }
 const inOrder=(list,all)=>all.filter(v=>list.includes(v));
+const soloOf=f=>f==="years"?"No date yet":f==="rivers"?ANYR:ANY;
 function whenText(y,m){ const ys=inOrder(y,YEARS),ms=m.includes(ANY)?["any month"]:inOrder(m,MONTHS); if(ys.includes("No date yet"))return "No date yet"; return [ms.join(", "),ys.join(" or ")].filter(Boolean).join(" ")||"No date yet"; }
 function whoText(m){ return [m.party?(m.party===1?"Just me":m.party+" of us"):"",m.others?`maybe ${m.others} ${m.party?"more":"others"}`:""].filter(Boolean).join(", "); }
 const multi=(id,f,all,sel,lab)=>`<div class="lb">${lab}</div><div class="chips">${all.map(v=>`<button type="button" class="chip${sel.includes(v)?" on":""}" data-mm="${id}" data-f="${f}" data-v="${v}" aria-pressed="${sel.includes(v)}">${v}</button>`).join("")}</div>`;
@@ -498,7 +508,7 @@ function drawWhen(){
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
     const line=[it.year?it.sub:whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
-    const body=open?`<div class="more">${it.year?"":multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}
+    const body=open?`<div class="more">${riverPick(id)}${it.year?"":multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
       <label class="lb" for="nt-${id}">My notes</label><textarea id="nt-${id}" data-m="${id}" data-f="note" placeholder="Our 40th anniversary, balcony only, must be back by the 20th">${esc(m.note)}</textarea></div>`:"";
@@ -510,7 +520,7 @@ $("#whenlist").addEventListener("click",e=>{
   const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"); let f="";
   if(mv){const a=+mv.dataset.mv,c=a+(+mv.dataset.by);[S.picks[a],S.picks[c]]=[S.picks[c],S.picks[a]];}
   else if(ow){S.openWish=S.openWish===ow.dataset.ow?"":ow.dataset.ow;f=`[data-ow="${ow.dataset.ow}"]`;}
-  else if(mm){const d=mm.dataset;touch(d.mm);pickMulti(S.meta[d.mm][d.f],d.v,d.f==="years"?"No date yet":ANY);f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
+  else if(mm){const d=mm.dataset;touch(d.mm);pickMulti(S.meta[d.mm][d.f],d.v,soloOf(d.f));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
   else if(bd){const d=bd.dataset,m=S.meta[d.bd];touch(d.bd);m.budget=m.budget===d.v?"":d.v;f=`[data-bd="${d.bd}"][data-v="${d.v}"]`;}
   else if(ct){const d=ct.dataset,m=S.meta[d.ct];touch(d.ct);m[d.f]=Math.min(d.f==="party"?20:50,Math.max(0,m[d.f]+(+d.by)));f=`[data-ct="${d.ct}"][data-f="${d.f}"][data-by="${d.by}"]`;}
   else return;
@@ -562,6 +572,9 @@ function drawPlaces(){
 $("#enough").onclick=toList;
 $$("[data-sw]").forEach(b=>b.onclick=()=>placePick(b.dataset.sw==="1"));
 
+/* Lines with an ocean and an expedition row are asked about twice. In expedition country the expedition answer counts first. */
+const EXP_REG=new Set(["Antarctica","Arctic & Norway","Galapagos","Kimberley"]);
+const keenFor=(line,region)=>{ const id=lineId(line); return (EXP_REG.has(region)&&S.keen[id+"exp"])||S.keen[id]||0; };
 /* ---------- cruise lines: history and how keen, one row a line ---------- */
 function lineText(id){ const n=S.sailed[id]||0,k=S.keen[id]||0; return [n?`Sailed ${n===1?"once":n===2?"twice":n+" times"}`:"",KEEN[k]].filter(Boolean).join(". "); }
 function lineBody(l){
@@ -572,7 +585,7 @@ const groupCount=g=>LINES.filter(l=>g[2].includes(l.tier)&&lineText(l.id)).lengt
 function paintSail(){
   $("#linelist").innerHTML=GROUPS.map(g=>{
     const open=S.lineGroups.includes(g[0]), ls=LINES.filter(l=>g[2].includes(l.tier)), n=groupCount(g);
-    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small>${lineText(l.id)}</small></span><i aria-hidden="true">${o?"−":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small>${lineText(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
   }).join("");
   $("#f-otherline").value=S.otherLine; sailCount();
 }
@@ -676,7 +689,7 @@ const COUNTS=new Set(["Windstar","Oceania","Explora Journeys","Azamara","Cunard"
 const QUEUE_NAME={Regent:"Regent Seven Seas"};
 const TOP={"Under $3,000":3000,"$3,000 to $5,000":5000,"$5,000 to $10,000":10000,"$10,000 to $20,000":20000,"Over $20,000":Infinity};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const lineId=n=>({Regent:"regent","Explora Journeys":"explora","Ritz-Carlton":"ritz",Scenic:"scenic",Emerald:"emerald"}[n]||(LINES.find(l=>l.name===n)||{}).id||"");
+const lineId=n=>({Seabourn:"seabourn",Silversea:"silversea",Ponant:"ponant",Regent:"regent","Explora Journeys":"explora","Ritz-Carlton":"ritz",Scenic:"scenic",Emerald:"emerald"}[n]||(LINES.find(l=>l.name===n)||{}).id||"");
 /* Every sailing for one trip, each marked match or close with the reason. */
 function sailings(w){
   const W=WHERE[w.id], D=SAIL; if(!W||!D||!D.rows) return [];
@@ -688,7 +701,7 @@ function sailings(w){
     if(x[2]<=today||!W.r.includes(D.regions[x[11]])) continue;
     const line=D.lines[x[0]], from=D.ports[x[4]], to=D.ports[x[5]], ship=D.ships[x[1]][1];
     if((D.notsold||[]).includes(line)||(W.p&&!W.p.includes(from)&&!W.p.includes(to))) continue;
-    const keen=S.keen[lineId(line)]||0;
+    const keen=keenFor(line,D.regions[x[11]]);
     if(keen===1||((D.mid||[]).includes(line)&&keen<WANT)) continue;   /* not for me, or a cruise only line they did not ask for */
     const fix=(D.afix||{})[ship+"|"+x[2]], aud=fix?fix[0]:Math.round(x[7]*D.aud); if(!aud) continue;
     const mi=(+x[2].slice(0,4))*12+(+x[2].slice(5,7))-1, onDate=want.has(mi), near=!onDate&&(want.has(mi-1)||want.has(mi+1));
