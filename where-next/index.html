@@ -93,6 +93,12 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .pic .bx svg{width:14px;height:14px;stroke:#fff;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .pic[aria-pressed=true] .bx{background:#4A78D4} .pic[aria-pressed=true] .bx svg{opacity:1}
 .pic[aria-pressed=true] .ph2{outline-color:var(--blue)}
+.pics.sq{grid-auto-flow:dense} .pics.sq .ph2{aspect-ratio:4/5} .pics.wide{grid-auto-flow:dense} .pics.wide .ph2{aspect-ratio:4/3}
+.pics .riv,.pics .pan{grid-column:1/-1;padding:0 0 4px}
+.pan .top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--rule)} .pan .top b{font:800 15px/1.3 Raleway,sans-serif}
+.pan .top button{border:0;background:none;min-height:44px;padding:0 4px;font:700 13px/1 Raleway,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.pic.has .ph2,.pic[aria-expanded=true] .ph2{outline-color:var(--blue)} .pic.has .bx{background:#4A78D4} .pic.has .bx svg{opacity:1}
+.pic small.lt{color:var(--blue);font-weight:700}
 .pic b{display:block;font:800 14.5px/1.3 Raleway,sans-serif;margin-top:10px}
 .pic small{display:block;font:600 12.5px/1.42 Raleway,sans-serif;color:var(--muted);margin-top:3px}
 
@@ -332,7 +338,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 </div>
 
 <script>
-const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg"};
+const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg", "alaska": "img/alaska.jpg", "jet": "img/jet.jpg", "ski": "img/ski.jpg", "sport": "img/sport.jpg", "golf": "img/golf.jpg", "balloon": "img/balloon.jpg", "maldives": "img/maldives.jpg", "egypt": "img/egypt.jpg", "vicfalls": "img/vicfalls.jpg", "zambezi": "img/zambezi.jpg", "amazon": "img/amazon.jpg", "euroriver": "img/euroriver.jpg", "nlights": "img/nlights.jpg", "southgeorgia": "img/southgeorgia.jpg", "repo": "img/repo.jpg", "caribbean": "img/caribbean.jpg", "ausnz": "img/ausnz.jpg", "greek": "img/greek.jpg"};
 /* Set to the Apps Script /exec address for the live page. Empty means mockup: nothing is sent. */
 const POST_URL = "https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec";
 const LIVE = POST_URL !== "";
@@ -413,7 +419,7 @@ const LINES = [
  ["ama","AmaWaterways","River"],["scenicriver","Scenic river","River"],["emeraldriver","Emerald river","River"],["uniworld","Uniworld","River"],["celebrity","Celebrity","Premium"],["princess","Princess","Premium"],
  ["cunard","Cunard","Premium"],["holland","Holland America","Premium"],["royal","Royal Caribbean","Mainstream"],
  ["viking","Viking","Ocean and river",0],["quark","Quark","Expedition",0],["lindblad","Lindblad","Expedition",0],
- ["pando","P&O Australia","Mainstream",0],["carnival","Carnival","Mainstream",0],["ncl","Norwegian","Mainstream",0],["msc","MSC","Mainstream",0]
+ ["carnival","Carnival","Mainstream",0],["ncl","Norwegian","Mainstream",0],["msc","MSC","Mainstream",0]
 ].map(l=>({id:l[0],name:l[1],tier:l[2],sell:l[3]!==0}));
 const GROUPS=[["six","Six star",["Six star","Six star plus"]],["exp","Expedition",["Expedition"]],["small","Small ship",["Small ship"]],["river","River",["River","Ocean and river"]],["prem","Premium",["Premium plus","Premium"]],["big","Bigger ships",["Mainstream"],"Mid range to budget brands. "]];
 /* 0 means they never touched the scale, which is not the same as "Not for me" */
@@ -462,7 +468,7 @@ function drawAcc(){
          <button class="opt" type="button" data-solo="1" aria-pressed="${S.solo}"><span class="bx">${TICK}</span><span><b>I travel solo</b><small>Send me the best solo fares</small></span></button>`
       : c.k==="hosted"
       ? `<div class="pics">${c.groups[0][1].map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b><small>${i[2]}</small></button>`;}).join("")}</div>`
-      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+g[1].map(opt).join("")).join("");
+      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${g[1].map(i=>{const on=S.picks.includes(i[0]);return `<button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:g[1].map(opt).join(""))).join("");
     return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small>${c.eg}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
@@ -541,6 +547,11 @@ $("#go-browse").onclick=()=>{ S.offered=true; drawPlaces(); go("s-deck"); };
 const PAIR={"h-tahiti":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas"};
 Object.entries(PAIR).forEach(([a,b])=>{PAIR[b]=a;});
 const photo=id=>IMGS[id]||IMGS[PAIR[id]]||"";
+/* On the live page a group turns into pictures once every item in it has a photo. The mockup always shows pictures, with a coloured tile where one is missing. */
+const picsOn=ids=>!LIVE||ids.every(photo);
+const TINT=[["#0e3a52","#4aa3b8"],["#1B2E6B","#4A78D4"],["#5a3a1f","#c98f56"],["#23483a","#6fae8a"],["#4a2747","#b06d97"],["#2b3a4d","#8aa0b8"]];
+const tint=id=>TINT[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%TINT.length];
+const face=id=>{const im=photo(id);return `<span class="ph2" style="${im?"":paint(tint(id))}">${im?`<img src="${im}" alt="" loading="lazy">`:""}<span class="bx">${TICK}</span></span>`;};
 const paint=c=>`background:radial-gradient(120% 85% at 24% 14%,${c[1]} 0%,transparent 58%),linear-gradient(168deg,${c[1]} 0%,${c[0]} 62%,#070c18 100%)`;
 function cardHTML(p){
   const real=photo(p.id);
@@ -585,7 +596,7 @@ const groupCount=g=>LINES.filter(l=>g[2].includes(l.tier)&&lineText(l.id)).lengt
 function paintSail(){
   $("#linelist").innerHTML=GROUPS.map(g=>{
     const open=S.lineGroups.includes(g[0]), ls=LINES.filter(l=>g[2].includes(l.tier)), n=groupCount(g);
-    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small>${lineText(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineText(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineText(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
   }).join("");
   $("#f-otherline").value=S.otherLine; sailCount();
 }
@@ -606,8 +617,8 @@ $("#linelist").addEventListener("click",e=>{
 $("#linelist").addEventListener("input",e=>{
   const id=e.target.dataset.keen; if(!id)return; const k=+e.target.value;
   if(k)S.keen[id]=k;else delete S.keen[id];
-  const row=e.target.closest(".ln"),sec=e.target.closest(".sec"),n=groupCount(GROUPS.find(g=>g[0]===sec.dataset.g));
-  row.querySelectorAll("[data-kv]").forEach(b=>b.classList.toggle("on",+b.dataset.kv===k)); row.querySelector("small").textContent=lineText(id);
+  const row=e.target.closest("[data-line]"),lt=$(`#linelist [data-lt="${id}"]`),sec=e.target.closest(".sec"),n=groupCount(GROUPS.find(g=>g[0]===sec.dataset.g));
+  row.querySelectorAll("[data-kv]").forEach(b=>b.classList.toggle("on",+b.dataset.kv===k)); lt.textContent=lineText(id); if(lt.parentNode.classList.contains("pic"))lt.parentNode.classList.toggle("has",!!lt.textContent);
   e.target.setAttribute("aria-valuetext",KEEN[k]||"Not answered"); sec.classList.toggle("has",n>0); sec.querySelector("em").textContent=n?`${n} added`:""; sailCount();
 });
 $("#f-otherline").addEventListener("input",e=>S.otherLine=e.target.value);
