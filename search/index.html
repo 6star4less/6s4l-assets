@@ -102,6 +102,16 @@ a{color:var(--blue);text-decoration:none}
 .sorts button{border:0;background:#fff;padding:7px 11px;font-size:12.5px;cursor:pointer;color:var(--mute)}
 .sorts button.on{background:var(--tint);color:var(--navy);font-weight:600}
 .act{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+/* S6-LIMIT */
+.lim{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--tint);border:1px solid #D3DCF2;border-radius:10px;padding:10px 14px;margin:8px 0 6px;font-size:14px;color:var(--ink);line-height:1.4}
+.lim[hidden]{display:none}
+.lim .lt{flex:1 1 260px}
+.lim .lt b{color:var(--navy)}
+.lim .lt span{color:var(--mute)}
+.lim .lb2{all:unset;cursor:pointer;border:1.5px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.lim .lb2:hover{background:var(--navy);color:#fff}
+.lim .lr{all:unset;cursor:pointer;color:var(--blue);font-size:13.5px;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+.lim .lr i{font-style:normal;color:var(--mute);text-decoration:none}
 .pill{all:unset;cursor:pointer;font-size:12.5px;border:1px solid #CFD7E8;color:var(--navy);border-radius:999px;padding:4px 10px}
 .pill:hover{border-color:var(--navy)}
 .pill:focus-visible{outline:2px solid var(--blue)}
@@ -124,7 +134,7 @@ a{color:var(--blue);text-decoration:none}
 .mv.dn{color:var(--dn)}.mv.up{color:var(--up)}
 .mv i{font-style:normal;font-size:8px;vertical-align:1px;margin-right:2px}
 .ic{display:inline-flex;gap:5px;vertical-align:-3px;margin-left:7px;color:var(--navy)}
-.ic svg{width:15px;height:15px}.ic .pl{color:var(--blue)}
+.ic svg{width:15px;height:15px}.ic [data-tip]{position:relative}.ic [data-tip]:hover::after,.ic [data-tip]:focus::after{content:attr(data-tip);position:absolute;bottom:135%;left:50%;transform:translateX(-50%);background:#1B2E6B;color:#fff;font:600 12px/1.3 Raleway,Arial,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:20;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}.ic .pl{color:var(--blue)}
 .lbb{all:unset;cursor:pointer;display:inline-flex;border-radius:3px;color:var(--navy)}.lbb:focus-visible{outline:2px solid var(--blue)}
 .ic .ho{color:var(--navy)}
 .hatb{all:unset;cursor:pointer;display:inline-flex;border-radius:3px;color:var(--navy)}.hatb:focus-visible{outline:2px solid var(--blue)}
@@ -237,6 +247,8 @@ a{color:var(--blue);text-decoration:none}
  .dd{width:100%}.dd .lcol{columns:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* S6-ILMOBILE */
+@media(max-width:900px){.br .pr{min-width:0}.br .pr small{white-space:normal;flex-basis:100%;min-width:0}}
 </style>
 
 <div class="wrap">
@@ -272,6 +284,7 @@ a{color:var(--blue);text-decoration:none}
     <p class="solonote" id="solonote" hidden><b>Solo prices:</b> what one person pays, in a cabin to yourself. Zero single supplement sailings are at the twin fare. The rest are estimated at double the twin fare. Most lines are close to that, some are better. Ask me and I will get you the actual supplement before you book.</p>
     <details class="pic" id="pic"><summary>Price Integrity Check, run 21 December: why prices can differ</summary><p>This is a new landscape. Prices across most cruise lines are now dynamic and move the way airfares do, sometimes in the time it takes to refresh your screen. We checked our leaderboard by hand to make sure every sailing was available at the time of publication. Many prices may be out of date within 24 hours.</p><p>As a result, we&rsquo;re now seeing a huge number of discrepancies reported to us from vendors such as VTG, with stale pricing that hasn&rsquo;t been adjusted, or even available, for weeks. That&rsquo;s where our <b>Live price</b> button is a game changer. It shows you the lowest current price and all unsold cabins, something you&rsquo;ll only find here.</p></details> <!-- S6-INTEGRITY 21 Dec 2026 -->
     <div class="act" id="act"></div>
+    <div class="lim" id="lim" hidden></div>
     <div class="fc wlp" id="wlp" hidden></div>
     <div class="pi" id="pi" hidden></div>
     <div class="feat" id="feat"></div>
@@ -308,8 +321,8 @@ const SHIP={'Atlas Adventurer':[null,null],'World Navigator':[196,2021],'World T
 /* Draft seasons by destination, month 1 to 12: P peak, S shoulder, O off. WET marks wet season months. James to check. */
 const SEASON={'Mediterranean':'OOOSSPPPSSOO','Northern Europe':'OOOOSPPPSOOO','Arctic & Norway':'OOOOSPPPSOOO','Alaska':'OOOOSPPPSOOO','Antarctica':'PSSOOOOOOOSP','Galapagos':'PSSSSPPPSSSP','Kimberley':'OOOSPPPPSOOO','Asia':'PPPPSOOOSPPP','South Pacific & Australia':'POOSSSSSSSPP','Africa':'SOOOOSPPPPSS','Canary Islands & Atlantic':'PPPSSOOOSSSP','Middle East':'PPPSOOOOOSPP','North America':'OOOOSSPPPPOO','South America':'PPPSOOOOOSSP'};
 const WET={'Kimberley':[1,2,3,11,12],'Asia':[6,7,8,9,10],'South Pacific & Australia':[1,2,3,12]};
-/* S6-HOSTED: James's hosted sailings. Explora III Asian Intensive legs to be confirmed by James. */
-const HOSTED=new Set(['Emerald Xara|2028-09-15','EXPLORA III|2027-11-05','EXPLORA III|2027-11-09','EXPLORA III|2027-11-16']);
+/* S6-HOSTED: James's hosted sailings. Explora III: Shanghai to Hong Kong and Hong Kong to Singapore only (confirmed 28 Dec 2026). */
+const HOSTED=new Set(['Emerald Xara|2028-09-15','EXPLORA III|2027-11-09','EXPLORA III|2027-11-16']);
 const WAIT=[{reg:'South Pacific & Australia',mons:['2027-03'],title:'Tahiti, hosted by me',when:'March 2027',line:'Ship and dates being finalised',blurb:'One of my favourite places to cruise. Join the waitlist and you hear the details first.'},
  {reg:'Galapagos',mons:['2028-02','2028-03'],title:'Galapagos, hosted by me',when:'February or March 2028',line:'Ship and dates being finalised',blurb:'Small ship, the best season for wildlife. Join the waitlist and you hear the details first.'}];
 const LAND=[['gorillas','Mountain gorillas','Trek to meet a gorilla family in the forests of Rwanda or Uganda. Permits are limited, so plan early.'],['rocky','Rocky Mountaineer','Daylight rail through the Canadian Rockies between Vancouver, Banff and Jasper, in glass dome carriages.'],['orient','Orient Express','Art Deco carriages between Paris, Venice and beyond. A journey in itself.'],['blue','Blue Train, South Africa','Pretoria to Cape Town in suites with butler service, all meals included.'],['samerica','South America','Buenos Aires, Patagonia, the Atacama and more. Easy to pair with an Antarctica voyage.'],['machu','Machu Picchu','The Inca citadel above the Sacred Valley in Peru. Pairs beautifully with the Galapagos.'],['safari','Safari','Kenya, Tanzania, Botswana and South Africa, from the great migration to private conservancies.'],['nile','Egypt and the Nile','The pyramids, Luxor and a river boat between Luxor and Aswan.']];
@@ -445,7 +458,7 @@ function dirty(){const d=!same(P,A);['goTop','goSide'].forEach(id=>$(id).classLi
 /* results */
 function sorted(r){const f={soon:(a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:a.fare-b.fare,low:(a,b)=>sv(a)-sv(b),pn:(a,b)=>sv(a)/a.n-sv(b)/b.n,drop:(a,b)=>a.mv-b.mv,rise:(a,b)=>b.mv-a.mv}[SORT];return r.slice().sort(f)}
 const mv=x=>x.mv<0?`<span class="mv dn"><i>&#9660;</i>${usd(-x.mv)}</span>`:x.mv>0?`<span class="mv up"><i>&#9650;</i>${usd(x.mv)}</span>`:'';
-const icons=x=>{let s='';if(x.hosted)s+=`<span class="ho" title="Hosted by Fleet Captain James. I&rsquo;m on board with you">${I.hosted}</span>`;if(x.lb.length)s+=`<button class="lbb" data-lb="${CUR.indexOf(x)}" aria-label="On the leaderboard">${I.medal}</button>`;if(has(x,'p')){const mu=D.maps&&D.maps[x.ship+'|'+x.iso];s+=mu?`<button class="hatb" data-map="${esc(mu)}" aria-label="Captain&rsquo;s Pick, show the route map" title="Captain&rsquo;s Pick. Tap for the route map">${I.hat}</button>`:`<span title="Captain&rsquo;s Pick">${I.hat}</span>`}if(has(x,'i')&&!IL)s+=`<button class="pl ilb" aria-label="Interline rates available">${I.plane}</button>`;if(has(x,'f'))s+=`<span title="Golf cruise">${I.golf}</span>`;if(has(x,'t'))s+=`<span title="Sport event">${I.sport}</span>`;if(has(x,'o'))s+=`<span title="Solo, no single supplement">${I.solo}</span>`;if(has(x,'g'))s+=`<span title="Group departure">${I.group}</span>`;return s?`<span class="ic">${s}</span>`:''};
+const icons=x=>{let s='';if(x.hosted)s+=`<span class="ho" data-tip="Hosted by Fleet Captain James. I&rsquo;m on board with you">${I.hosted}</span>`;if(x.lb.length)s+=`<button class="lbb" data-lb="${CUR.indexOf(x)}" aria-label="On the leaderboard">${I.medal}</button>`;if(has(x,'p')){const mu=D.maps&&D.maps[x.ship+'|'+x.iso];s+=mu?`<button class="hatb" data-map="${esc(mu)}" aria-label="Captain&rsquo;s Pick, show the route map" data-tip="Captain&rsquo;s Pick. Tap for the route map">${I.hat}</button>`:`<span data-tip="Captain&rsquo;s Pick">${I.hat}</span>`}if(has(x,'i')&&!IL)s+=`<button class="pl ilb" aria-label="Interline rates available">${I.plane}</button>`;if(has(x,'f'))s+=`<span data-tip="Golf cruise">${I.golf}</span>`;if(has(x,'t'))s+=`<span data-tip="Sport event">${I.sport}</span>`;if(has(x,'o'))s+=`<span data-tip="Solo, no single supplement">${I.solo}</span>`;if(has(x,'g'))s+=`<span data-tip="Group departure">${I.group}</span>`;return s?`<span class="ic">${s}</span>`:''};
 const tags=x=>(IL&&x.ilf?'<span class="tag ilt">Interline</span>':'')+(has(x,'s')?'<span class="tag">Sale</span>':'')+(has(x,'b')?'<span class="tag">Black Friday</span>':'')+(has(x,'x')?'<span class="tag" title="Exclusive rates we can&rsquo;t disclose here. Ask me how low">Exclusive</span>':'');
 /* S6-SOLOMODE: what one person pays. Zero supplement sailings at the twin fare, the rest estimated at double. */
 const SOLO=()=>A.solo.has('sm');
@@ -454,7 +467,7 @@ const sv=x=>SOLO()?sp(x):x.fare;
 const fF=x=>SOLO()?(x.afx?'A$'+num(2*x.aud):usd(sp(x))):x.afx?'A$'+num(x.aud):usd(x.fare);
 const route=x=>x.from===x.to?esc(x.from)+' round trip':esc(x.from)+' to '+esc(x.to);
 const dl=iso=>{const [y,m,d]=iso.split('-');return +d+' '+MON[+m-1]+' '+y};
-function rowHTML(x,i){const k=WLK(x);return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${fF(x)}</button><small>${SOLO()?(has(x,'o')?`<span class="zs">for one &middot; zero supplement</span>`:`for one &middot; estimated`):x.afx?`<span class="lg2">per person, AUD</span><span class="sh2">AUD pp</span> &middot; A$${num(Math.round(x.aud/x.n))}<span class="lg2"> a night</span><span class="sh2"> pn</span>`:`<span class="lg2">per person, US$</span><span class="sh2">US$ pp</span> &middot; ${IL&&x.ilf&&x.retail>x.fare?`retail <s>${usd(x.retail)}</s>`:`${usd(x.pn)}<span class="lg2"> a night</span><span class="sh2"> pn</span>`}`}</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Prices now move like airfares. Live price shows the lowest current fare and every unsold cabin."${(D.unstable||{})[x.line]?` data-uns="${esc(D.unstable[x.line])}"`:''}><span class="lg2">See live price</span><span class="sh2">Live price</span></a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
+function rowHTML(x,i){const k=WLK(x);return `<div class="br"><div class="t1"><b>${esc(x.ship)}</b>${icons(x)}${(D.inc[x.line]||{}).faq?`<a class="lf" href="${esc(D.inc[x.line].faq)}" target="_blank" rel="noopener" title="Read my ${esc(x.line)} FAQs">${esc(x.line)}</a>`:`<em>${esc(x.line)}</em>`}${tags(x)}</div><div class="pr">${mv(x)}${MID.has(x.line)?'<span class="fr">from</span>':''}<button class="fare" data-i="${i}">${fF(x)}</button><small>${SOLO()?(has(x,'o')?`<span class="zs">for one &middot; zero supplement</span>`:`for one &middot; estimated`):x.afx?`<span class="lg2">per person, AUD</span><span class="sh2">AUD pp</span> &middot; A$${num(Math.round(x.aud/x.n))}<span class="lg2"> a night</span><span class="sh2"> pn</span>`:`<span class="lg2">per person, US$</span><span class="sh2">US$ pp</span> &middot; ${IL&&x.ilf&&x.retail>x.fare?`retail&nbsp;<s>${usd(x.retail)}</s>`:`${usd(x.pn)}<span class="lg2"> a night</span><span class="sh2"> pn</span>`}`}</small></div><div class="t2">${dl(x.iso)} &middot; ${x.n} nights &middot; ${route(x)} &middot; ${esc(x.cab)}</div><div class="t3"><button class="ab${WL.has(k)?' on':''}" data-h="${esc(k)}" aria-label="Save to wish list">${I.heart}</button>${live(x)?`<a class="live" href="${esc(live(x))}" target="_blank" rel="noopener" title="Prices now move like airfares. Live price shows the lowest current fare and every unsold cabin."${(D.unstable||{})[x.line]?` data-uns="${esc(D.unstable[x.line])}"`:''}><span class="lg2">See live price</span><span class="sh2">Live price</span></a>`:''}<a class="ab" href="${esc(ask(x))}" target="_top" aria-label="Ask me about this sailing">${I.mail}</a></div></div>`}
 function live(x){const v=D.vid[x.line];if(!v)return '';const sid=D.sid[x.ship],[y,m]=x.iso.split('-');return 'https://cs.cruisebase.com/cs/forms/CruiseResultPage.aspx?skin='+(IL?'910':'1013')+'&vid='+v+(sid?'&sid='+sid:'')+'&mon='+encodeURIComponent((+m)+'/1/'+y)+'&sort=10&nr=y&did=-1'}
 const ask=x=>'https://www.6star4less.com/form-specific-enquiry?'+['line='+encodeURIComponent(x.line),'ship='+encodeURIComponent(x.ship),'depart='+encodeURIComponent(dl(x.iso)),'nights='+x.n,'source='+(IL?'cruise-search-interline':'cruise-search'),'intent=ask'].join('&');
 const EXEC='https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec';
@@ -482,6 +495,25 @@ function activePills(){const out=[];
   const ops=options(g);for(const v of A[g.k]){let t=g.k==='mon'?MON[+v.slice(5)-1]+' '+v.slice(0,4):(ops.find(o=>o[0]===v)||[,v])[1];out.push([g.k,v,t])}}
  if(A.co.has('on'))out.push(['co','on','Cruise only brands shown']);
  $('act').innerHTML=out.map(([k,v,t])=>`<button class="pill" data-rm="${k}" data-v="${esc(v)}">${t}<i>&times;</i></button>`).join('')+(out.length>1?'<button class="lnk" data-clrall="1">Clear all</button>':'')}
+/* S6-LIMIT, 22 Dec 2026: when one filter is hiding most of the sailings, say which one and offer to drop it.
+   The three search boxes (destination, month, cruise line) are what people came for, so they are only
+   named when nothing at all matches. */
+const MAINK=new Set(['reg','mon','line']);
+function gActive(k,s){if(k==='pn')return s.pn[0]>0||s.pn[1]<NB-1;if(IL&&k==='ft')return false;if(k==='solo')return s.solo.has('o');return s[k]&&s[k].size>0}
+function gLabel(g,s){if(g.k==='pn')return 'Your budget';const ops=options(g);const v=[...s[g.k]].filter(v=>!(g.k==='solo'&&v==='sm'));
+ const t=v.map(x=>g.k==='mon'?MON[+x.slice(5)-1]+' '+x.slice(0,4):((ops.find(o=>o[0]===x)||[,x])[1]));const j=t.length>2?g.t:t.join(' and ');return ['cab','nts','size','age','sea','mov','inc'].includes(g.k)&&t.length<=2?g.t+': '+j:j}
+function limits(){const el=$('lim'),n=CUR.length;let best=null;
+ const act=GROUPS.filter(g=>gActive(g.k,A));if(!act.length){el.hidden=true;return}
+ const tryG=gs=>{gs.forEach(g=>{const m=ROWS.filter(x=>ok(x,A,g.k)).length;if(m>n&&(!best||m>best.m))best={g,m}})};
+ tryG(act.filter(g=>!MAINK.has(g.k)));
+ if(!best&&n===0)tryG(act.filter(g=>MAINK.has(g.k)));
+ const big=best&&(n===0||best.m-n>=Math.max(5,n));
+ const reset=`<button class="lr" data-clrall="1">Reset filters</button>`;
+ if(big){const lab=gLabel(best.g,A);
+  el.innerHTML=`<span class="lt"><b>${lab}</b> ${n===0?'is hiding every match.':'is limiting your search.'} <span>${n===0?'Without it, '+num(best.m)+' sailings match.':num(n)+' of '+num(best.m)+' shown.'}</span></span><button class="lb2" data-lim="${best.g.k}">Show all ${num(best.m)}</button><span class="lr" style="cursor:default;text-decoration:none"><i>Can&rsquo;t find what you want?</i></span>${reset}`;
+  el.hidden=false;return}
+ if(n<5&&act.length>1){el.innerHTML=`<span class="lt"><span>Can&rsquo;t find what you want? Your filters may be too tight.</span></span>${reset}`;el.hidden=false;return}
+ el.hidden=true}
 let anim=0;
 /* S6-PRICEINTEL, 21 Dec 2026: the regional price analysis, built in the page from the weekly data whenever one destination is picked. */
 const GUIDE={'Antarctica':'https://www.6star4less.com/post/antarctic_ultimate_discount_guide','Galapagos':'https://www.6star4less.com/post/galapagos-guide-best-discounts','Alaska':'https://www.6star4less.com/post/alaska-cruise-guide-all-you-need-to-know','South Pacific & Australia':'https://www.6star4less.com/post/tahiti-the-ultimate-cruise-guide','Kimberley':'https://www.6star4less.com/post/kimberley-guide-best-priced-kimberley-cruises'};
@@ -528,7 +560,7 @@ function feat(){const out=[];
  if(LANDSEL){const [k,n,b]=LAND.find(l=>l[0]===LANDSEL);out.push(`<div class="fc"><div class="k">Beyond Cruise: once in a lifetime adventures<button class="x" data-land="">Close &times;</button></div><b>${n}</b><p>${b}</p><div class="bt"><a class="a2" href="https://www.6star4less.com/form-specific-enquiry?source=cruise-search&amp;intent=ask&amp;trip=${encodeURIComponent(n)}" target="_top">Ask me about it</a></div>${wform('l'+k,n,'Join the waitlist')}</div>`)}
  WAIT.forEach(w=>{const regOk=!A.reg.size||A.reg.has(w.reg),monOk=!A.mon.size||w.mons.some(m=>A.mon.has(m));if((A.host.has('h')&&regOk&&monOk)||(A.reg.has(w.reg)&&monOk))out.push(`<div class="fc"><div class="k">${I.hosted} Hosted by Fleet Captain James &middot; dates to come</div><b>${w.title}, ${w.when}</b><p>${w.line}. ${w.blurb}</p>${wform('w'+w.reg.length,w.title+', '+w.when,'Join the waitlist')}</div>`)});
  $('feat').innerHTML=out.join('')}
-function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();dirty();try{feat()}catch(e){console.log('S6 feat',e)}try{priceIntel()}catch(e){console.log('S6 price intelligence',e);$('pi').hidden=true}const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
+function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));activePills();try{limits()}catch(e){console.log('S6 limits',e);$('lim').hidden=true}dirty();try{feat()}catch(e){console.log('S6 feat',e)}try{priceIntel()}catch(e){console.log('S6 price intelligence',e);$('pi').hidden=true}const so=SOLO();$('solob').classList.toggle('on',so);$('solob').setAttribute('aria-pressed',so);$('solonote').hidden=!so;
  const n=CUR.length,el=$('cnt');$('cntT').textContent=(n===1?'cruise matches':'cruises match')+(A.reg.size===1?' in '+[...A.reg][0]:'');
  cancelAnimationFrame(anim);
  if(!roll||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=num(n);drawRes();return}
@@ -552,6 +584,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.clr){const k=t.dataset.clr;if(k==='pn')P.pn=[0,NB-1];else P[k].clear();changed();return}
  if(t.dataset.more){OPEN.has(t.dataset.more)?OPEN.delete(t.dataset.more):OPEN.add(t.dataset.more);drawSide();return}
  if(t.dataset.rm){const k=t.dataset.rm;if(k==='pn')P.pn=[0,NB-1];else if(k==='co'){P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}else P[k].delete(t.dataset.v);changed();search(true);return}
+ if(t.dataset.lim){const k=t.dataset.lim;if(k==='pn')P.pn=[0,NB-1];else if(k==='solo')P.solo.delete('o');else P[k].clear();changed();search(true);return}
  if(t.dataset.clrall){P=blank();changed();search(true);return}
  if(t.dataset.s){SORT=t.dataset.s;$('sortm').value=SORT;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b===t));CUR=sorted(CUR);SHOWN=30;drawRes();return}
  if(t.id==='more'){SHOWN+=30;drawRes();return}
