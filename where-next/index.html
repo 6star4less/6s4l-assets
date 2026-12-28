@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Where To Next</title>
+<title>Where in the World - My Wish List</title>
+<meta property="og:title" content="Where in the World - My Wish List">
+<meta property="og:description" content="Tell Fleet Captain James where you want to go next.">
+<meta property="og:image" content="https://6star4less.github.io/6s4l-assets/where-next/img/antarctica.jpg">
 <meta name="description" content="Swipe through cruises, trains and bucket list trips, and tell Fleet Captain James where you want to go next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,7 +265,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 <div class="top" id="top" hidden><button class="back" id="back" type="button">Back</button><div class="rail" id="rail"></div></div>
 
 <section class="stage on" id="s-deck">
-  <h1 id="deck-h" style="padding-top:22px;font-size:27px">Where do you want to go next?</h1>
+  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small></h1>
   <div class="count" id="d-count"></div>
   <div class="deck" id="deck"></div>
   <div class="tap"><button class="no" data-sw="0">Not for me</button><button class="yes" data-sw="1">Yes please</button></div>
@@ -325,7 +328,8 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 </section>
 
 <section class="stage" id="s-done">
-  <h1 id="wl-title" style="margin-top:22px">My wish list</h1>
+  <p style="font:700 13px/1.4 Raleway,sans-serif;color:var(--blue);margin:22px 0 0">Where in the World</p>
+  <h1 id="wl-title" style="margin-top:3px">My wish list</h1>
   <p class="sub" id="done-sub"></p>
   <div class="summary" id="wl-offers" hidden></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-trips"></div><button class="lnk" type="button" id="wl-edit">Add or change trips</button></div>
