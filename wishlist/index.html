@@ -220,7 +220,10 @@ function wishes(o){
   if(n)h+='<h2>My sailing record</h2><div class="card"><b>'+n+(n===1?' sailing':' sailings')+'</b><div class="meta">'+esc(p.sailed.map(function(x){return x.line+" "+x.n;}).join(", "))+'</div></div>';
   if(!h)return;
   document.getElementById("h1").textContent="My wish list";
-  el.innerHTML=h+'<p><a class="btn" href="../where-next/">Make a new list</a></p><h2>Cabin counts</h2>'; el.hidden=false;
+  var can=(p.wishes||[]).length||(p.lines||[]).length, ed=can?'<p><a class="btn" data-edit="1" href="../where-next/#edit">Change my wish list</a></p>':'<p><a class="btn" href="../where-next/">Make my wish list</a></p>';
+  el.innerHTML=ed+h+ed+'<h2>Cabin counts</h2>'; el.hidden=false;
+  /* handed to the list page inside this tab, so nothing private goes in the address */
+  el.onclick=function(e){ if(e.target.closest("[data-edit]"))try{ sessionStorage.setItem("s6edit",JSON.stringify(p)); }catch(x){} };
 }
 function render(items){
   if(!items.length){

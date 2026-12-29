@@ -342,12 +342,13 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 <section class="stage" id="s-done">
   <p style="font:700 13px/1.4 Raleway,sans-serif;color:var(--blue);margin:22px 0 0">Where in the World</p>
   <h1 id="wl-title" style="margin-top:3px">My wish list</h1>
-  <p class="sub" id="done-sub"></p>
+  <p class="sub" id="done-sub" role="status" style="margin-bottom:12px"></p>
+  <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
   <div class="summary" id="wl-offers" hidden></div>
-  <div class="summary"><h3>Trips I want</h3><div id="wl-trips"></div><button class="lnk" type="button" id="wl-edit">Add or change trips</button></div>
+  <div class="summary"><h3>Trips I want</h3><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
   <div class="summary" id="wl-saved-box"><h3>Cruises I have saved</h3><div id="wl-saved"></div><a class="lnk" href="https://www.6star4less.com" target="_blank" rel="noopener">Find more on the price index</a></div>
-  <div class="summary"><h3>Lines I want to sail</h3><div id="wl-dream"></div></div>
-  <div class="summary"><h3>My sailing record</h3><div id="wl-sailed"></div></div>
+  <div class="summary"><h3>Lines I want to sail</h3><div id="wl-dream"></div><button class="lnk" type="button" data-ed="s-sailed">Add or change lines</button><button class="lnk" type="button" data-ed="s-rank" id="ed-rank">Change order and details</button></div>
+  <div class="summary"><h3>My sailing record</h3><div id="wl-sailed"></div><button class="lnk" type="button" data-ed="s-sailed">Update my sailings</button></div>
   <div class="summary mock"><h3>What James gets (mockup only)</h3><div id="sum-raw" style="font:600 12px/1.7 ui-monospace,Menlo,monospace;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere"></div></div>
   <div class="foot mock"><button class="btn ghost" id="again">Start again</button></div>
 </section>
@@ -456,15 +457,19 @@ const FLOW=["s-deck","s-form","s-when","s-sailed","s-rank","s-detail","s-save"];
 function show(id){
   S.stage=id; $$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));
   const f=FLOW, at=f.indexOf(id);
+  const last=id!=="s-rank"&&!(id==="s-detail"&&S.di<top3().length-1), E=!!S.editing;
+  $("#q-next").textContent=E?"Save changes":$("#q-next").textContent; $("#w-next").textContent=$("#sail-next").textContent=E?"Save changes":"Next"; $("#save-btn").textContent=E?"Save changes":"Save and see my wish list";
+  $("#d-skip").hidden=E; if(id==="s-detail")$("#d-next").textContent=E&&last?"Save changes":"Next"; $("#rail").style.visibility=E?"hidden":"";
   $("#top").hidden = id==="s-done"||(id==="s-deck"&&!S.pi);
   $("#rail").innerHTML=f.map((x,i)=>`<i class="${i<=at?"done":""}"></i>`).join("");
   window.scrollTo(0,0);
 }
 function go(id){ if(S.stage!==id) S.hist.push(S.stage); show(id); }
 $("#back").onclick=()=>{
-  if(S.stage==="s-detail"&&S.di>0){ S.di--; showDetail(); return; }
+  if(S.stage==="s-detail"&&S.di>0){ S.di--; showDetail(); show("s-detail"); return; }
   if(S.stage==="s-deck"){ undoCard(); return; }   /* on the pictures, Back takes back the last swipe */
   const p=S.hist.pop()||"s-deck";
+  if(p==="s-done"){ if(S.stage==="s-save"&&!OK.test(S.email)){ S.hist=["s-done"]; return; } if(["s-sailed","s-rank"].includes(S.stage))syncOrder(); finishEdit(); return; }
   if(p==="s-deck"&&S.pi>=DECK.length) undoCard();
   draw(p); show(p);
 };
@@ -490,7 +495,7 @@ function drawAcc(){
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
   $("#form-sub").textContent=y?`Your ${y===1?"yes is":y+" yeses are"} already ticked. Open a section to add more, or tap next.`:"Open anything that interests you and tick as many as you like.";
-  $("#q-next").textContent=t?`Next, with ${t} picked`:"Next";
+  $("#q-next").textContent=S.editing?"Save changes":t?`Next, with ${t} picked`:"Next";
 }
 $("#acc").addEventListener("click",e=>{
   const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"),o=e.target.closest("[data-solo]");
@@ -503,7 +508,7 @@ $("#acc").addEventListener("click",e=>{
   drawAcc(); $("#acc "+f).focus({preventScroll:true});
 });
 $("#acc").addEventListener("input",e=>{ if(e.target.id==="q-other")S.other=e.target.value; if(e.target.id==="q-line")S.line=e.target.value; });
-$("#q-next").onclick=()=>afterPicks();
+$("#q-next").onclick=()=>S.editing?finishEdit():afterPicks();
 const wishes=()=>S.picks.concat(S.other.trim()&&!S.picks.includes("other")?["other"]:[]).filter(id=>id!=="other"||S.other.trim());
 function afterPicks(){
   S.picks=wishes();
@@ -563,7 +568,7 @@ $("#whenlist").addEventListener("click",e=>{
   drawWhen(); const el=f&&$("#whenlist "+f); if(el)el.focus({preventScroll:true});
 });
 $("#whenlist").addEventListener("input",e=>{const d=e.target.dataset;if(d.m){touch(d.m);S.meta[d.m][d.f]=e.target.value;}});
-$("#w-next").onclick=()=>afterWhen();
+$("#w-next").onclick=()=>S.editing?finishEdit():afterWhen();
 function afterWhen(){ if(S.offered){ drawSave(); go("s-save"); } else { paintSail(); go("s-sailed"); } }
 
 /* ---------- swipe deck ---------- */
@@ -696,7 +701,10 @@ $("#linelist").addEventListener("input",e=>{
 $("#f-otherline").addEventListener("input",e=>S.otherLine=e.target.value);
 /* I wish, or My dream. Keenest first. */
 function wanted(){ return LINES.map(l=>l.id).filter(id=>(S.keen[id]||0)>=WANT).sort((a,b)=>S.keen[b]-S.keen[a]); }
+/* when editing, keep their order: drop lines no longer wanted, put new ones at the end */
+function syncOrder(){ const w=wanted(); S.order=S.order.filter(id=>w.includes(id)).concat(w.filter(id=>!S.order.includes(id))); S.keenSig=w.map(id=>id+S.keen[id]).join(); }
 $("#sail-next").onclick=()=>{
+  if(S.editing){ syncOrder(); finishEdit(); return; }
   const w=wanted(),sig=w.map(id=>id+S.keen[id]).join();
   if(sig!==S.keenSig){ S.order=w; S.keenSig=sig; }   /* keep their own order unless the scale changed */
   if(!w.length){ drawSave(); go("s-save"); } else if(w.length===1){ S.di=0; showDetail(); go("s-detail"); } else { paintRank(); go("s-rank"); }
@@ -716,7 +724,7 @@ function showDetail(){
 }
 $("#s-detail").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.k==="budget"){const c=cur();c.budget=c.budget===b.dataset.v?"":b.dataset.v;} else pickMulti(cur()[b.dataset.k],b.dataset.v,b.dataset.k==="years"?"No date yet":ANY);showDetail();});
 ["where","msg"].forEach(k=>$("#f-"+k).addEventListener("input",e=>cur()[k]=e.target.value));
-$("#d-next").onclick=()=>{ if(S.di<top3().length-1){S.di++;showDetail();window.scrollTo(0,0);} else {drawSave();go("s-save");} };
+$("#d-next").onclick=()=>{ if(S.di<top3().length-1){S.di++;showDetail();show("s-detail");} else if(S.editing)finishEdit(); else {drawSave();go("s-save");} };
 
 $("#d-skip").onclick=()=>{ drawSave(); go("s-save"); };
 
@@ -732,24 +740,28 @@ $("#f-trade").addEventListener("input",e=>S.trade=e.target.value);
 $("#f-email").addEventListener("input",e=>{S.email=e.target.value.trim();$("#save-btn").disabled=!OK.test(S.email);});
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));};
 function payload(){
-  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures",line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures",line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?it.month.split(","):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
     lines:LINES.filter(l=>S.sailed[l.id]||S.keen[l.id]).map(l=>({line:l.name,sailed:S.sailed[l.id]||0,keen:S.keen[l.id]||"",keen_label:KEEN[S.keen[l.id]||0]})),
     dream_lines:S.order.map((id,i)=>{const d=i<3&&S.detail[id]||{};return {rank:i+1,line:LINE[id].name,where:d.where||"",years:d.years||[],months:d.months||[],budget_aud:d.budget||"",message:d.msg||""};})};
 }
+async function store(p){ const sid=newId(); let a=null;
+  try{ await send(Object.assign({sid},p)); for(let i=0;i<4&&!(a&&a.ok);i++){ await pause(1500); a=await ask({wsaved:sid}); } }catch(e){}
+  if(a&&a.ok)try{ if(sessionStorage.getItem("s6edit"))sessionStorage.setItem("s6edit",JSON.stringify(p)); }catch(e){}
+  return a; }
 $("#save-btn").onclick=async()=>{
+  if(S.editing){ if(OK.test(S.email))finishEdit(); return; }
   if(busy||!OK.test(S.email))return; const p=payload();
   if(LIVE){
     busy=true;$("#save-btn").disabled=true;$("#save-btn").textContent="Saving";$("#save-err").hidden=true;
-    const sid=newId(); let a=null;
-    try{ await send(Object.assign({sid},p)); for(let i=0;i<4&&!(a&&a.ok);i++){ await pause(1500); a=await ask({wsaved:sid}); } }catch(e){}
+    const a=await store(p);
     busy=false;$("#save-btn").disabled=false;$("#save-btn").textContent="Save and see my wish list";
     if(!a||!a.ok){$("#save-err").textContent="That did not save. Your answers are still here, so please try again.";$("#save-err").hidden=false;return;}
     mailed=!!a.mailed;
   }
-  drawList(p);
+  S.editing=true; note=""; savedSig=JSON.stringify(p); drawList(p);
   $("#sum-raw").textContent=JSON.stringify(p,null,1); show("s-done");
 };
 /* ---------- the summary: one place for trips, saved cruises, lines and record ---------- */
@@ -873,19 +885,53 @@ const SAMPLE=[{ship:"Example ship one",line:"Seabourn",when:"14 Oct 2027",n:14,w
 function drawList(p){
   const num=n=>Number(n).toLocaleString("en-AU"), none=s=>`<p class="hint" style="margin:0">${s}</p>`;
   $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
-  $("#done-sub").textContent=LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
+  $("#ed-rank").hidden=!S.order.length; $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
+  if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
+  else $("#done-sub").textContent=note?note:LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
   drawOffers(p);
-  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-inv="${w.id}">Ask a friend along</button>${inviting===w.id?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(inviteText(w))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
+  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button><button class="lnk" type="button" data-inv="${w.id}">Ask a friend along</button>${inviting===w.id?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(inviteText(w))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   const saved=LIVE?[]:SAMPLE;
   $("#wl-saved").innerHTML=saved.map(c=>{const d=c.now-c.was;return `<div class="li"><span><b>${c.ship}</b><small>${c.line}, ${c.when}, ${c.n} nights</small>${c.cabins?`<small>${c.cabins}</small>`:""}<small>Example only, not a real fare</small></span><span class="fare">US$${num(c.now)}<small class="${d<0?"dn":"up"}">${d<0?"Down":"Up"} $${num(Math.abs(d))} since saved</small></span></div>`;}).join("")||none("Tap the heart on any cruise in the price index and it will show here.");
   $("#wl-dream").innerHTML=p.dream_lines.slice(0,5).map(l=>`<div class="li"><i class="pos" style="font-style:normal">${l.rank}</i><span><b>${l.line}</b><small>${esc([lineText(Object.keys(LINE).find(k=>LINE[k].name===l.line)),l.where,l.years.length||l.months.length?whenText(l.years,l.months):""].filter(Boolean).join(". "))}</small></span></div>`).join("")||none("None picked yet.");
   const tot=p.sailed.reduce((a,x)=>a+x.n,0);
   $("#wl-sailed").innerHTML=tot||p.sailed_other?`${tot?`<b style="font:800 20px/1.2 Raleway,sans-serif">${tot} sailing${tot>1?"s":""}</b>`:""}<p class="hint">${p.sailed.map(x=>`${x.line} ${x.n}`).concat(p.sailed_other?[esc(p.sailed_other)]:[]).join(", ")}</p>`:none("No sailings yet.");
 }
-$("#wl-edit").onclick=()=>{ S.offered=true; drawAcc(); show("s-form"); };
-$("#again").onclick=()=>{ S=fresh(); openCheck=""; asked=[]; shown={}; said={}; inviting=""; $$("input,textarea").forEach(i=>i.value=""); drawPlaces(); show("s-deck"); };
+/* ---------- editing a saved list ----------
+   Each edit opens one screen with a "Save changes" button that comes straight back here. Back keeps the change too.
+   The newest save wins in the sheet, and the script emails the link at most once in six hours. */
+function edit(stage,trip){ S.offered=true; S.hist=["s-done"]; if(stage==="s-when")S.openWish=trip||""; if(stage==="s-rank"&&S.order.length<2){S.di=0;stage="s-detail";} draw(stage); show(stage);
+  if(trip){const e=$(`#whenlist [data-ow="${trip}"]`);if(e)e.closest(".wish").scrollIntoView({block:"start"});} }
+$("#s-done").addEventListener("click",e=>{ const b=e.target.closest("[data-ed]"),w=e.target.closest("[data-edt]"),a=e.target.closest("[data-again]");
+  if(b)edit(b.dataset.ed); else if(w)edit("s-when",w.dataset.edt); else if(a)pushChanges(); });
+let savedSig="", again=false, note="";
+const sigNow=()=>JSON.stringify(payload());
+function finishEdit(){ S.picks=wishes(); drawList(payload()); show("s-done"); if(sigNow()!==savedSig)pushChanges(); }
+async function pushChanges(){
+  if(!LIVE){ savedSig=sigNow(); note="Your changes are saved."; drawList(payload()); return; }
+  if(busy){again=true;return;}
+  busy=true; let a=null; note="Saving your changes."; drawList(payload());
+  do{ again=false; const p=payload(),g=JSON.stringify(p); a=await store(p); if(a&&a.ok)savedSig=g; }while(again);
+  busy=false; note=a&&a.ok?"Your changes are saved.":"BAD"; if(S.stage==="s-done")drawList(payload());
+}
+/* the private link page hands the saved list over in this tab only, never in the address */
+function openSaved(o){
+  S=fresh(); const by=n=>LINES.find(l=>l.name===n);
+  Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
+  (o.wishes||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(w=>{
+    if(w.id==="other")S.other=w.name||""; else if(!ITEM[w.id])return;
+    const it=ITEM[w.id]||{cat:"other",year:""},m=blank(),how=w.how||[]; S.picks.push(w.id);
+    if(setDates(it)){ m.nohost=how.length===1&&how[0]==="Independent"; m.own=how.includes("Independent"); m.years=(w.own_years||[]).slice(); m.months=(w.own_months||[]).slice(); }
+    else { m.years=(w.years||[]).slice(); m.months=(w.months||[]).slice(); m.how=HOW.filter(x=>how.includes(HOWS[x])); }
+    if(RIVERS[w.id])m.rivers=RIVERS[w.id].filter(v=>(String(w.name).split(": ")[1]||"").split(", ").includes(v.replace(",","")));
+    m.budget=w.budget_aud||""; m.party=Number(w.party)||0; m.others=Number(w.others)||0; m.note=w.note||""; S.meta[w.id]=m; });
+  (o.sailed||[]).forEach(x=>{const l=by(x.line);if(l&&x.n)S.sailed[l.id]=Number(x.n);}); (o.lines||[]).forEach(x=>{const l=by(x.line);if(l&&x.keen)S.keen[l.id]=Number(x.keen);});
+  (o.dream_lines||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(x=>{const l=by(x.line);if(!l)return;S.order.push(l.id);S.detail[l.id]={where:x.where||"",years:(x.years||[]).slice(),months:(x.months||[]).slice(),budget:x.budget_aud||"",msg:x.message||""};});
+  S.keenSig=wanted().map(id=>id+S.keen[id]).join(); savedSig=sigNow(); note="This is your saved list. Change anything you like."; drawList(payload()); show("s-done");
+}
+$("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; inviting=""; $$("input,textarea").forEach(i=>i.value=""); drawPlaces(); show("s-deck"); };
 $$(".mock").forEach(e=>e.hidden=LIVE); $("#wl-saved-box").hidden=LIVE;   /* until the hearts on the search page are sent to the script */
 drawPlaces(); show("s-deck");
+try{ const o=location.hash==="#edit"&&JSON.parse(sessionStorage.getItem("s6edit")||"null"); if(o&&OK.test(o.email||""))openSaved(o); }catch(e){ S=fresh(); drawPlaces(); show("s-deck"); }
 window.claude?.hot?.snapshot(()=>S);
 
 </script>
