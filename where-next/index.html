@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Where in the World - My Wish List</title>
-<meta property="og:title" content="Where in the World - My Wish List">
-<meta property="og:description" content="Tell Fleet Captain James where you want to go next.">
-<meta property="og:image" content="https://6star4less.github.io/6s4l-assets/where-next/img/antarctica.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You're invited: make your travel wish list">
+<meta property="og:description" content="Wish List Generator. Like a dating app, but for trips.">
+<meta property="og:url" content="https://6star4less.github.io/6s4l-assets/where-next/">
+<meta property="og:image" content="https://6star4less.github.io/6s4l-assets/where-next/share/invite-any.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="1000">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Swipe through cruises, trains and bucket list trips, and tell Fleet Captain James where you want to go next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,6 +282,10 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 .li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule)}
 .li:first-child{border-top:0;padding-top:0}
 .li>span{flex:1;min-width:0}
+.soon{display:flex;align-items:center;gap:10px;margin:9px 0 2px;padding:9px 13px 9px 10px;min-height:44px;border:1.5px solid var(--rule);border-radius:11px;background:var(--card);color:var(--ink);font:700 14px/1.3 Raleway,sans-serif;text-align:left;cursor:pointer;user-select:none;-webkit-user-select:none}
+.soon i{width:22px;height:22px;flex:none;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center} .soon svg{width:13px;height:13px;stroke:#fff;stroke-width:3.6;fill:none;opacity:0}
+.soon[aria-pressed="true"]{border-color:var(--yes);color:var(--yes)} .soon[aria-pressed="true"] i{background:var(--yes);border-color:var(--yes)} .soon[aria-pressed="true"] svg{opacity:1}
+#wl-focus p{margin:0 0 10px;font:600 14.5px/1.55 Raleway,sans-serif} #wl-focus b{font-weight:800} #wl-short{color:var(--blue);font:700 14px/1.45 Raleway,sans-serif}
 .li b{display:block;font:800 14.5px/1.3 Raleway,sans-serif}
 .li small{display:block;font:600 12.5px/1.45 Raleway,sans-serif;color:var(--muted);margin-top:2px}
 .li .pos{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font:800 12px/1 Raleway,sans-serif}
@@ -326,8 +335,8 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 </section>
 
 <section class="stage" id="s-when">
-  <h2>Which comes first, and when?</h2>
-  <p class="sub">Move your favourites to the top and tap every year that suits.</p>
+  <h2 id="when-h"></h2>
+  <div id="when-sub"></div>
   <p class="sub"><b style="color:var(--ink)">Add more details if you can.</b> The more you tell me, the more likely it is that I can source a deal that closely matches what you want.</p>
   <div class="rank" id="whenlist"></div>
   <div class="foot"><button class="btn" id="w-next">Next</button></div>
@@ -364,7 +373,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <p class="sub" id="done-sub" role="status" style="margin-bottom:12px"></p>
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
   <div class="summary" id="wl-offers" hidden></div>
-  <div class="summary"><h3>Trips I want</h3><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
+  <div class="summary"><h3>Trips I want</h3><div id="wl-focus"></div><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
   <div class="summary" id="wl-with" hidden></div>
   <div class="summary" id="wl-share" hidden></div>
   <div class="summary" id="wl-saved-box"><h3>Cruises I have saved</h3><div id="wl-saved"></div><a class="lnk" href="https://www.6star4less.com" target="_blank" rel="noopener">Find more on the price index</a></div>
@@ -377,7 +386,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 <dialog id="info" aria-labelledby="info-h"></dialog>
 
 <script>
-const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "ghan": "img/ghan.jpg", "vsoe": "img/vsoe.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg", "alaska": "img/alaska.jpg", "jet": "img/jet.jpg", "ski": "img/ski.jpg", "sport": "img/sport.jpg", "golf": "img/golf.jpg", "balloon": "img/balloon.jpg", "maldives": "img/maldives.jpg", "egypt": "img/egypt.jpg", "vicfalls": "img/vicfalls.jpg", "zambezi": "img/zambezi.jpg", "amazon": "img/amazon.jpg", "euroriver": "img/euroriver.jpg", "nlights": "img/nlights.jpg", "southgeorgia": "img/southgeorgia.jpg", "repo": "img/repo.jpg", "caribbean": "img/caribbean.jpg", "ausnz": "img/ausnz.jpg", "greek": "img/greek.jpg", "line-royal": "img/line-royal.jpg", "line-carnival": "img/line-carnival.jpg", "line-holland": "img/line-holland.jpg", "line-azamara": "img/line-azamara.jpg", "line-oceania": "img/line-oceania.jpg", "line-ncl": "img/line-ncl.jpg", "line-msc": "img/line-msc.jpg", "line-cunard": "img/line-cunard.jpg", "line-princess": "img/line-princess.jpg", "line-celebrity": "img/line-celebrity.jpg", "line-viking": "img/line-viking.jpg", "line-emeraldriver": "img/line-emeraldriver.jpg", "line-uniworld": "img/line-uniworld.jpg", "line-scenicriver": "img/line-scenicriver.jpg", "line-ama": "img/line-ama.jpg", "line-emerald": "img/line-emerald.jpg", "line-seadream": "img/line-seadream.jpg", "line-windstar": "img/line-windstar.jpg", "line-atlas": "img/line-atlas.jpg", "line-ritz": "img/line-ritz.jpg", "line-hx": "img/line-hx.jpg", "line-explora": "img/line-explora.jpg", "line-ponantexp": "img/line-ponantexp.jpg", "line-crystal": "img/line-crystal.jpg", "line-lindblad": "img/line-lindblad.jpg", "line-quark": "img/line-quark.jpg", "line-virgin": "img/line-virgin.jpg", "croatia": "img/croatia.jpg", "neurope": "img/neurope.jpg", "seasia": "img/seasia.jpg", "mekong": "img/mekong.jpg", "arctic": "img/arctic.jpg", "bluetrain": "img/bluetrain.jpg", "rovos": "img/rovos.jpg", "eando": "img/eando.jpg", "andean": "img/andean.jpg", "rocky": "img/rocky.jpg", "indpac": "img/indpac.jpg", "scotsman": "img/scotsman.jpg", "dolcevita": "img/dolcevita.jpg", "oe-yacht": "img/oe-yacht.jpg", "line-oe": "img/line-oe.jpg", "line-seabourn": "img/line-seabourn.jpg", "line-silversea": "img/line-silversea.jpg", "line-regent": "img/line-regent.jpg", "line-scenic": "img/line-scenic.jpg", "line-seabournexp": "img/line-seabournexp.jpg", "line-silverseaexp": "img/line-silverseaexp.jpg", "line-emeraldexp": "img/line-emeraldexp.jpg", "line-scenicexp": "img/line-scenicexp.jpg", "png": "img/png.jpg", "iceland": "img/iceland.jpg", "world": "img/world.jpg", "raja": "img/raja.jpg", "line-ponant": "img/line-ponant.jpg", "line-fourseasons": "img/line-fourseasons.jpg", "line-aman": "img/line-aman.jpg", "h-greece": "img/h-greece.jpg", "h-whisper": "img/h-whisper.jpg", "monaco": "img/monaco.jpg", "games": "img/games.jpg", "masters": "img/masters.jpg", "wimbledon": "img/wimbledon.jpg", "theopen": "img/theopen.jpg", "ryder": "img/ryder.jpg", "rwc": "img/rwc.jpg", "f1": "img/f1.jpg"};
+const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "ghan": "img/ghan.jpg", "vsoe": "img/vsoe.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg", "alaska": "img/alaska.jpg", "jet": "img/jet.jpg", "ski": "img/ski.jpg", "sport": "img/sport.jpg", "golf": "img/golf.jpg", "balloon": "img/balloon.jpg", "maldives": "img/maldives.jpg", "egypt": "img/egypt.jpg", "vicfalls": "img/vicfalls.jpg", "zambezi": "img/zambezi.jpg", "amazon": "img/amazon.jpg", "euroriver": "img/euroriver.jpg", "nlights": "img/nlights.jpg", "southgeorgia": "img/southgeorgia.jpg", "repo": "img/repo.jpg", "caribbean": "img/caribbean.jpg", "ausnz": "img/ausnz.jpg", "greek": "img/greek.jpg", "line-royal": "img/line-royal.jpg", "line-carnival": "img/line-carnival.jpg", "line-holland": "img/line-holland.jpg", "line-azamara": "img/line-azamara.jpg", "line-oceania": "img/line-oceania.jpg", "line-ncl": "img/line-ncl.jpg", "line-msc": "img/line-msc.jpg", "line-cunard": "img/line-cunard.jpg", "line-princess": "img/line-princess.jpg", "line-celebrity": "img/line-celebrity.jpg", "line-viking": "img/line-viking.jpg", "line-emeraldriver": "img/line-emeraldriver.jpg", "line-uniworld": "img/line-uniworld.jpg", "line-scenicriver": "img/line-scenicriver.jpg", "line-ama": "img/line-ama.jpg", "line-emerald": "img/line-emerald.jpg", "line-seadream": "img/line-seadream.jpg", "line-windstar": "img/line-windstar.jpg", "line-atlas": "img/line-atlas.jpg", "line-ritz": "img/line-ritz.jpg", "line-hx": "img/line-hx.jpg", "line-explora": "img/line-explora.jpg", "line-ponantexp": "img/line-ponantexp.jpg", "line-crystal": "img/line-crystal.jpg", "line-lindblad": "img/line-lindblad.jpg", "line-quark": "img/line-quark.jpg", "line-virgin": "img/line-virgin.jpg", "croatia": "img/croatia.jpg", "neurope": "img/neurope.jpg", "seasia": "img/seasia.jpg", "mekong": "img/mekong.jpg", "arctic": "img/arctic.jpg", "bluetrain": "img/bluetrain.jpg", "rovos": "img/rovos.jpg", "eando": "img/eando.jpg", "andean": "img/andean.jpg", "rocky": "img/rocky.jpg", "indpac": "img/indpac.jpg", "scotsman": "img/scotsman.jpg", "dolcevita": "img/dolcevita.jpg", "oe-yacht": "img/oe-yacht.jpg", "line-oe": "img/line-oe.jpg", "line-seabourn": "img/line-seabourn.jpg", "line-silversea": "img/line-silversea.jpg", "line-regent": "img/line-regent.jpg", "line-scenic": "img/line-scenic.jpg", "line-seabournexp": "img/line-seabournexp.jpg", "line-silverseaexp": "img/line-silverseaexp.jpg", "line-emeraldexp": "img/line-emeraldexp.jpg", "line-scenicexp": "img/line-scenicexp.jpg", "png": "img/png.jpg", "iceland": "img/iceland.jpg", "world": "img/world.jpg", "raja": "img/raja.jpg", "line-ponant": "img/line-ponant.jpg", "line-fourseasons": "img/line-fourseasons.jpg", "line-aman": "img/line-aman.jpg", "h-greece": "img/h-greece.jpg", "h-whisper": "img/h-whisper.jpg", "monaco": "img/monaco.jpg", "games": "img/games.jpg", "masters": "img/masters.jpg", "wimbledon": "img/wimbledon.jpg", "theopen": "img/theopen.jpg", "ryder": "img/ryder.jpg", "rwc": "img/rwc.jpg", "f1": "img/f1.jpg", "h-japan": "img/h-japan.jpg", "h-myanmar": "img/h-myanmar.jpg"};
 /* Set to the Apps Script /exec address for the live page. Empty means mockup: nothing is sent. */
 const POST_URL = "https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec";
 const LIVE = POST_URL !== "";
@@ -393,6 +402,7 @@ const CAT = [
  {k:"hosted", name:"Hosted voyages", eg:"Most of them with me, 2027 and 2028", groups:[["",[
   ["h-tahiti","Tahiti","Windstar, 2027, dates TBA. March to June, or July to September. Subject to meeting group threshold","2027","Mar,Apr,May,Jun,Jul,Aug,Sep"],
   ["h-whisper","Tahiti on Silver Whisper","Silversea, 11 to 18 April 2027, round trip from Papeete. Sold out","2027","Apr"],
+  ["h-japan","Japan on Silver Muse","Silversea, 15 to 27 July 2027, round trip from Tokyo. Subject to meeting group threshold","2027","Jul"],
   ["h-pitcairn","Pitcairn and Easter Island","Seabourn Pursuit, Tahiti to South America, 29 September to 18 October 2027. Subject to meeting group threshold","2027","Sep,Oct"],
   ["h-shanghai","Shanghai to Hong Kong","Explora III, 9 to 16 November 2027","2027","Nov"],
   ["h-hongkong","Hong Kong to Singapore","Explora III, 16 to 26 November 2027","2027","Nov"],
@@ -400,6 +410,7 @@ const CAT = [
   ["h-galapagos","The Galapagos","February or March 2028","2028","Feb,Mar"],
   ["h-kimberley","The Kimberley","Emerald Xara, 15 September 2028","2028","Sep"],
   ["h-greece","Greece intensive","Azamara Onward, Venice to Athens, 17 to 27 September 2028","2028","Sep"],
+  ["h-myanmar","Myanmar, Malaysia and Thailand","Azamara Pursuit, 23 October to 4 November 2028, round trip from Singapore","2028","Oct,Nov"],
   ["h-anywhere","Anywhere with Captain James","Tell me first when you plan the next one"]]]]},
  {k:"cruise", name:"Cruises", eg:"The Med, Tahiti, Antarctica, European rivers", groups:[
   ["Ocean",[["med","The Mediterranean"],["greek","The Greek Islands"],["croatia","Croatia and the Adriatic"],["norway","Norway and the fjords"],["neurope","Northern Europe and the British Isles"],["japan","Japan"],["seasia","South East Asia"],["ausnz","Australia and New Zealand"],["tahiti","Tahiti and the Pacific islands"],["alaska","Alaska"],["caribbean","The Caribbean and Bahamas"],["world","World cruises and grand voyages","Three or four months, unpack once"],["repo","Repositioning voyages","Longer runs between regions, often the best value"],["oe-yacht","Orient Express sailing yacht"]]],
@@ -419,13 +430,14 @@ const ITEM = {};
 CAT.forEach(c=>c.groups.forEach(g=>g[1].forEach(i=>{ ITEM[i[0]]={id:i[0],name:i[1],sub:i[2]||"",year:i[3]||"",month:i[4]||"",cat:c.k}; })));
 
 /* Hosted, but James is not on board. Never say he is. */
-const NOT_JAMES=new Set(["h-danube","h-whisper","h-greece"]);   /* last two until James says he is on board. Greece leaves two days after his Kimberley. */
+const NOT_JAMES=new Set(["h-danube","h-whisper","h-greece","h-japan","h-myanmar"]);   /* hosts: Debbie Smith on h-japan and h-myanmar, Sheryl Salmon on h-greece, Whisper by the team, no name given yet */
 
 /* Deck cards. Same ids as the list above. */
 const PLACES = [
  ["h-tahiti","hosted","The best cruising in the world, in my book","#0e5a7a","#49b7cd"],
  ["h-whisper","hosted","Moorea, Raiatea, Huahine and Bora Bora in one easy week","#0e5a7a","#49b7cd"],
  ["h-greece","hosted","Corfu, Crete, Rhodes and Santorini, with long days ashore","#1d4b86","#5fa3d8"],
+ ["h-japan","hosted","Two days in Kobe, then Nagasaki, Okinawa and the southern islands","#6d2036","#c0617a"],
  ["h-pitcairn","hosted","In the wake of Fletcher Christian and the Bounty","#17455a","#4e92a8"],
  ["h-shanghai","hosted","Big city lights and the outer islands of Japan","#6d2036","#c0617a"],
  ["h-hongkong","hosted","Ha Long Bay, Da Nang and Nha Trang on the way","#4a2a5e","#a067b0"],
@@ -455,7 +467,7 @@ const PLACES = [
 
 /* Pictures open the page. Hosted voyages are mixed through, so it reads as ideas and not as a sales run.
    Most people stop early, so what matters most to James sits in the first dozen. */
-const ORDER="antarctica h-tahiti gorillas med h-pitcairn kimberley vsoe h-shanghai h-anywhere safari h-danube monaco japan h-galapagos games norway h-greece h-kimberley tahiti h-hongkong golf nile ghan xmas galapagos h-whisper machu".split(" ");
+const ORDER="antarctica h-tahiti gorillas med h-pitcairn kimberley vsoe h-shanghai h-anywhere safari h-danube monaco japan h-galapagos games norway h-greece h-japan h-kimberley tahiti h-hongkong golf nile ghan xmas galapagos h-whisper machu".split(" ");
 const DECK=ORDER.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
 
 /* sell:0 means asked about on the sailed screen, never offered as a dream line. */
@@ -517,14 +529,24 @@ function toList(){ S.open=S.picks.length?[]:["hosted"]; drawAcc(); go("s-form");
 const INFO={
  "h-tahiti":{faq:"windstar",f:[["Cruise line","Windstar"],["When","2027, dates TBA. March to June, or July to September"],["Host","Fleet Captain James"],["Status","Subject to meeting group threshold"]],t:["The best cruising in the world, in my book. A small ship, warm lagoons and nowhere you have to be.","Put it on your list, tell me which part of the year suits, and you will hear first when the dates are set."]},
  "h-whisper":{faq:"silversea",f:[["Ship","Silver Whisper, Silversea"],["When","11 to 18 April 2027, 7 nights"],["Route","Round trip from Papeete"],["Calls at","Moorea, Raiatea, Taha'a, Huahine and Bora Bora"],["Status","Sold out"]],t:["This one is full. Add it to your list and you will hear first about the next Tahiti sailing."],ask:["Silversea","Silver Whisper","11 Apr 2027",7]},
+ "h-japan":{faq:"silversea",f:[["Ship","Silver Muse, Silversea"],["When","15 to 27 July 2027, 12 nights"],["Route","Round trip from Tokyo"],["Calls include","Kobe with a night in port, Nagasaki, Jeju in South Korea, Okinawa, Amami Oshima and Kagoshima"],["Host","Debbie Smith, from my team"],["Status","Subject to meeting group threshold"]],t:["Southern Japan in the middle of summer, with two days in Kobe and Kyoto close by.","No open jaw flights to sort out. You start and finish in Tokyo, so add a few days at either end."],ask:["Silversea","Silver Muse","15 Jul 2027",12]},
  "h-pitcairn":{faq:"seabourn",f:[["Ship","Seabourn Pursuit"],["When","29 September to 18 October 2027, 19 nights"],["Route","Papeete, Tahiti to San Antonio, Chile"],["Host","Fleet Captain James"],["Status","Subject to meeting group threshold"]],t:["Pitcairn is where Fletcher Christian and the Bounty mutineers hid from the world. Easter Island needs no introduction.","Landings this far out always depend on the sea, which is part of the adventure."],ask:["Seabourn","Seabourn Pursuit","29 Sep 2027",19]},
  "h-shanghai":{faq:"explora",f:[["Ship","Explora III"],["When","9 to 16 November 2027, 7 nights"],["Route","Shanghai to Hong Kong"],["Host","Fleet Captain James"]],t:["Two of the great city skylines, with the outer islands of Japan in between.","Stay on in Hong Kong and the next leg takes you to Singapore. I am hosting that one too."],ask:["Explora Journeys","EXPLORA III","9 Nov 2027",7]},
  "h-hongkong":{faq:"explora",f:[["Ship","Explora III"],["When","16 to 26 November 2027, 10 nights"],["Route","Hong Kong to Singapore"],["Calls include","Ha Long Bay, Da Nang and Nha Trang"],["Host","Fleet Captain James"]],t:["Vietnam from the water, with a city worth a few extra days at each end.","It follows straight on from Shanghai to Hong Kong, so you can do both."],ask:["Explora Journeys","EXPLORA III","16 Nov 2027",10]},
  "h-danube":{f:[["Cruise line","AmaWaterways"],["River","The Danube"],["When","November 2027, date to be confirmed"],["Hosted","Yes"]],t:["Old squares, mulled wine and the ship moored a short walk away. Ask me and I will tell you more."]},
  "h-galapagos":{f:[["When","February or March 2028, dates to be confirmed"],["Host","Fleet Captain James"]],t:["Sea lions, giant tortoises and blue footed boobies that take no notice of you at all.","Add it to your list and I will send you the dates as soon as they are confirmed."]},
  "h-kimberley":{f:[["Ship","Emerald Xara"],["When","15 September 2028, 10 nights"],["Route","Darwin to Broome"],["Host","Fleet Captain James"]],t:["Emerald Xara launches in 2028 and this is her first Kimberley season. I have booked this one myself."],ask:["Emerald","Emerald Xara","15 Sep 2028",10]},
- "h-greece":{faq:"azamara",f:[["Ship","Azamara Onward"],["When","17 to 27 September 2028, 10 nights"],["Route","Venice to Athens"],["Calls at","Koper, Corfu, Argostoli, Monemvasia, Agios Nikolaos, Rhodes, Marmaris and Santorini"]],t:["Greece with the small harbours left in."],ask:["Azamara","Azamara Onward","17 Sep 2028",10]},
+ "h-greece":{faq:"azamara",f:[["Ship","Azamara Onward"],["When","17 to 27 September 2028, 10 nights"],["Route","Venice to Athens"],["Calls at","Koper, Corfu, Argostoli, Monemvasia, Agios Nikolaos, Rhodes, Marmaris and Santorini"],["Host","Sheryl Salmon, from my team"]],t:["Greece with the small harbours left in."],ask:["Azamara","Azamara Onward","17 Sep 2028",10]},
+ "h-myanmar":{faq:"azamara",f:[["Ship","Azamara Pursuit"],["When","23 October to 4 November 2028, 12 nights"],["Route","Round trip from Singapore"],["Calls include","Port Klang for Kuala Lumpur, Penang, Yangon over three days, Phuket and Langkawi"],["Host","Debbie Smith, from my team"],["Good to know","The Australian Government currently says do not travel to Myanmar. Check Smartraveller before you decide"]],t:["Street food in Penang, beaches in Phuket and Langkawi, and Singapore at both ends."],ask:["Azamara","Azamara Pursuit","23 Oct 2028",12],link:["Smartraveller advice for Myanmar","https://www.smartraveller.gov.au/destinations/asia/myanmar"]},
  "h-anywhere":{f:[["When","Whenever the next one is planned"],["Host","Fleet Captain James"]],t:["Not fussed where, as long as the company is good? Tick this and you will hear about new hosted voyages before I announce them."]},
+
+ /* regions with a guide or a price index of their own */
+ antarctica:{f:[["Season","November to March"],["Trip length","From about a week, up to three weeks or more with South Georgia"],["Where from","Mostly Ushuaia, at the foot of South America"]],t:["Zodiac landings, ice and penguins. I have been, and nothing prepares you for it.","My guide covers the detail. The price index shows what every line is charging, checked every week."]},
+ southgeorgia:{f:[["Season","November to March"],["Trip length","Usually around three weeks, with the Antarctic Peninsula as well"],["You will see","King penguins in their thousands, elephant seals and Shackleton's grave"]],t:["If you can spare the extra week or so, take it.","Both links below cover South Georgia and the Falklands as well as Antarctica."]},
+ galapagos:{f:[["Season","All year"],["Trip length","Usually about a week"],["Good to know","Small ships only, and you go ashore with a naturalist guide"]],t:["Wildlife that has never learned to be afraid of you.","My guide covers the detail. The price index tracks every sailing, month by month."]},
+ kimberley:{f:[["Season","The dry, roughly April to October"],["Trip length","Usually 10 nights or so"],["Route","Broome to Darwin, or the reverse"],["The trade","Waterfalls early in the season, whales later on"]],t:["You will probably only cruise the Kimberley once, so it pays to get the ship and the month right.","My guide and price index will help with both."]},
+ alaska:{f:[["Season","May to September"],["Trip length","Usually a week, longer if you add land"],["Where from","Mostly Vancouver or Seattle"]],t:["Glaciers, whales and bears, and it goes beautifully with the Rocky Mountaineer."]},
+ tahiti:{f:[["Season","All year, with the drier months from May to October"],["Trip length","Usually 7 to 11 nights"],["Where from","Mostly round trip from Papeete"]],t:["The best cruising in the world, in my book. Small ship, warm lagoons, nowhere you have to be."]},
 
  vsoe:{f:[["Main route","Paris to Venice, or the reverse"],["Nights","One"],["Included","Four course dinner with wines, lunch, breakfast and a cabin steward"],["Also from","Rome, Florence, Verona and Vienna on some dates"]],t:["Restored 1920s carriages, a pianist in the bar car and everyone dressed for dinner. You cannot be overdressed on this one.","It pairs well with a cruise from Venice, or a few nights in Paris."]},
  ghan:{f:[["Route","Adelaide to Darwin, or the reverse"],["Nights","Two heading north, three on the Expedition south from Darwin"],["Runs","March to November"],["Included","Meals, wines and off train experiences"]],t:["Straight through the middle of Australia, with time off the train at Alice Springs and Katherine. The longer Expedition adds Coober Pedy."]},
@@ -548,12 +570,24 @@ const INFO={
  rwc:{f:[["When","1 October to 13 November 2027"],["Where","Seven Australian cities"],["Opening match","Perth, 1 October"],["Final","Sydney, 13 November"],["Ways to go","Tickets and hotel, or a cruise around it"]],t:["On home soil, with ships in and out of Sydney right through it."]},
  sport:{f:[["Think of","Super Bowl, Kentucky Derby, French Open, Indy 500, Final Four"],["Ways to go","Tickets and hotel, or a cruise around it where there is a port"]],t:["Tell me the event in your notes and I will see what can be done."]}
 };
+/* James's own pages. Every pop up below opens the page he already has, so nothing is written twice.
+   DEALS is the month folder of the golf and sport pages: change it when make_golf_sport_pages.py writes a new month. */
+const DEALS="https://6star4less.github.io/6s4l-assets/deals/2026-12/", SITE6="https://www.6star4less.com/";
+const GUIDE={ant:["Read my Antarctica guide",SITE6+"post/antarctic_ultimate_discount_guide"],gal:["Read my Galapagos guide",SITE6+"post/galapagos-cruise-guide-best-discounts"],kim:["Read my Kimberley guide",SITE6+"post/kimberley-guide-best-priced-kimberley-cruises"],ala:["Read my Alaska guide",SITE6+"post/alaska-cruise-guide-all-you-need-to-know"],tah:["Read my Tahiti guide",SITE6+"post/tahiti-the-ultimate-cruise-guide"]};
+const PRICES={ant:["Antarctica price index",SITE6+"antarctica-cruise-deals"],gal:["Galapagos price index",SITE6+"galapagos-price-index"],kim:["Kimberley price index",SITE6+"kimberley-price-index"]};
+const evt=(id,w)=>[[w||"See cruises around this event",DEALS+"sport-calendar.html#"+id],["All sporting events",DEALS+"sport-calendar.html"]], allEvt=[["Sport events calendar",DEALS+"sport-calendar.html"]];
+const MORE={antarctica:[GUIDE.ant,PRICES.ant],southgeorgia:[GUIDE.ant,PRICES.ant],galapagos:[GUIDE.gal,PRICES.gal],"h-galapagos":[GUIDE.gal,PRICES.gal],kimberley:[GUIDE.kim,PRICES.kim],"h-kimberley":[GUIDE.kim,PRICES.kim],alaska:[GUIDE.ala],tahiti:[GUIDE.tah],"h-tahiti":[GUIDE.tah],"h-whisper":[GUIDE.tah],
+ monaco:evt("monaco-grand-prix","See cruises around this race"),wimbledon:evt("wimbledon"),theopen:evt("the-open"),rwc:evt("rugby-world-cup"),f1:allEvt,games:allEvt,ryder:allEvt,masters:allEvt,sport:allEvt,golf:[["Cruise fares for all 17",DEALS+"golf-cruises.html"]]};
+/* Railbookers luxury rail brochure. The buttons only show once the file itself is live, so pushing or deleting the file is the on and off switch.
+   Numbers are the page where each train starts. The Ghan, Indian Pacific, Blue Train and Andean Explorer are not in it. */
+const RAILPDF="../trains/Luxury_Rail_Journeys_2027_2028.pdf", RAIL={vsoe:8,dolcevita:20,scotsman:34,eando:46,rocky:70,rovos:88}; let railOn=false;
+if(LIVE)fetch(RAILPDF,{method:"HEAD"}).then(x=>{railOn=x.ok;}).catch(()=>{});
 const infoLink=id=>INFO[id]?`<button class="lnk inf" type="button" data-info="${id}" aria-label="More info on ${ITEM[id].name}">More info</button>`:"";
 const askUrl=a=>a?`https://www.6star4less.com/form-specific-enquiry?line=${encodeURIComponent(a[0])}&ship=${encodeURIComponent(a[1])}&depart=${encodeURIComponent(a[2])}&nights=${a[3]}&source=wish-list`:"https://www.6star4less.com/general-enquiry-form?source=wish-list";
 function openInfo(id){
   const x=INFO[id],it=ITEM[id],im=photo(id),d=$("#info"),on=S.picks.includes(id),pick=S.stage==="s-deck"||S.stage==="s-form";
-  const kick={hosted:NOT_JAMES.has(id)?"Hosted voyage":"Sail with me",train:"Train",sport:"Big sporting event"}[it.cat]||"";
-  d.innerHTML=`<div class="x"><button type="button" data-shut="1" aria-label="Close">×</button></div>${im?`<img class="im" src="${im}" alt="">`:""}<div class="bd"><span class="kick">${kick}</span><h2 id="info-h">${it.name}</h2><dl>${x.f.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${x.t.map(p=>`<p>${p}</p>`).join("")}${x.golf?golfHTML():""}<div class="go">${pick?`<button type="button" class="btn" data-add="${id}">${on?"Take it off my list":"Add to my list"}</button>`:""}${x.link?`<a class="btn ghost" href="${x.link[1]}" target="_blank" rel="noopener">${x.link[0]}</a>`:""}${x.faq?faqLink(x.faq,"btn ghost"):""}<a class="btn ghost" href="${askUrl(x.ask)}" target="_blank" rel="noopener">Ask me about this</a></div></div>`;
+  const kick={hosted:NOT_JAMES.has(id)?"Hosted voyage":"Sail with me",train:"Train",sport:"Big sporting event",cruise:"Cruise"}[it.cat]||"";
+  d.innerHTML=`<div class="x"><button type="button" data-shut="1" aria-label="Close">×</button></div>${im?`<img class="im" src="${im}" alt="">`:""}<div class="bd"><span class="kick">${kick}</span><h2 id="info-h">${it.name}</h2><dl>${x.f.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${x.t.map(p=>`<p>${p}</p>`).join("")}${x.golf?golfHTML():""}<div class="go">${pick?`<button type="button" class="btn" data-add="${id}">${on?"Take it off my list":"Add to my list"}</button>`:""}${(MORE[id]||[]).map(l=>`<a class="btn ghost" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}${railOn&&RAIL[id]?`<a class="btn ghost" href="${RAILPDF}#page=${RAIL[id]}" target="_blank" rel="noopener">Luxury rail brochure, page ${RAIL[id]}</a>`:""}${x.link?`<a class="btn ghost" href="${x.link[1]}" target="_blank" rel="noopener">${x.link[0]}</a>`:""}${x.faq?faqLink(x.faq,"btn ghost"):""}<a class="btn ghost" href="${askUrl(x.ask)}" target="_blank" rel="noopener">Ask me about this</a></div></div>`;
   d.querySelectorAll(".gc img").forEach(i=>i.onerror=()=>i.remove());
   d.showModal(); d.scrollTop=0;
 }
@@ -626,7 +660,7 @@ const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOr
 /* the rivers travel in the trip name, so the sheet, the email page and the summary all carry them */
 const wname=id=>{ if(id==="other")return S.other.trim(); const v=riversOf(id); return ITEM[id].name+(v.length?": "+v.map(x=>x.replace(",","")).join(", "):""); };
 const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),id==="h-tahiti"?"When in 2027? Pick both if either suits":RIVERS[id]===SPT?"Cruise or land? Pick both if either suits":id==="f1"?"Which races? Pick all that suit":"Which rivers? Pick all that suit"):"";
-const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false,nohost:false});
+const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false,nohost:false,soon:false});
 /* Tick as many as you like. "Any month" and "No date yet" stand alone, so they clear the rest. */
 function pickMulti(list,v,solo){ const i=list.indexOf(v); if(i>-1){list.splice(i,1);return;} if(v===solo)list.length=0; else {const s=list.indexOf(solo);if(s>-1)list.splice(s,1);} list.push(v); }
 const inOrder=(list,all)=>all.filter(v=>list.includes(v));
@@ -647,7 +681,13 @@ const alone=w=>w.cat==="hosted"&&w.how.length===1&&w.how[0]==="Independent";
 const howText=w=>w.how.length<2?((w.cat!=="hosted"||alone(w))&&w.how.length?(w.how[0]==="Hosted"?"Hosted, with a group":"Going independently"):""):w.cat==="hosted"?`Also open to going independently${w.own_years.length||w.own_months.length?", "+whenText(w.own_years,w.own_months):""}`:"Hosted or independent";
 const multi=(id,f,all,sel,lab)=>`<div class="lb">${lab}</div><div class="chips">${all.map(v=>`<button type="button" class="chip${sel.includes(v)?" on":""}" data-mm="${id}" data-f="${f}" data-v="${v}" aria-pressed="${sel.includes(v)}">${v}</button>`).join("")}</div>`;
 const count=(id,f,v,lab,hint)=>`<div class="cnt"><span><b>${lab}</b>${hint?`<small>${hint}</small>`:""}</span><button type="button" data-ct="${id}" data-f="${f}" data-by="-1" aria-label="Fewer, ${lab}">−</button><em>${v}</em><button type="button" data-ct="${id}" data-f="${f}" data-by="1" aria-label="More, ${lab}">+</button></div>`;
+/* Four trips or more: tick a short list first, and only the ticked ones ask for a year. Testers 29 Dec found dating every trip too much. */
+const MANY=4;
+const soonBtn=(id,on)=>`<button class="soon" type="button" data-soon="${id}" aria-pressed="${!!on}"><i>${TICK}</i><span>${soonText(on)}</span></button>`;
 function drawWhen(){
+  const many=S.picks.length>=MANY;
+  $("#when-h").textContent=many?"What is on your short list?":"Which comes first, and when?";
+  $("#when-sub").innerHTML=many?`${S.picks.length>=7?`<p class="sub"><b style="color:var(--ink)">${S.picks.length} trips. Don\u2019t be daunted, be exhilarated.</b> Look at all the places you want to visit and experience.</p>`:""}<p class="sub">Tick the ones you want to focus on in the next year or two, and tell me when. The rest can live in your dreams until you are ready for them.</p>`:`<p class="sub">Move your favourites to the top and tap every year that suits.</p>`;
   if(S.openWish===null) S.openWish="";   /* every trip starts closed */
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
@@ -655,18 +695,20 @@ function drawWhen(){
        Everything else has its years on show, because offers, cabin checks and the demand book all need a date. */
     const quick=!it.year;
     const line=[quick?[id==="h-anywhere"?"Hosted":"",inOrder(m.months,[ANY].concat(MONTHS)).join(", ")].filter(Boolean).join(". "):it.cat==="sport"?it.sub:m.nohost?whenText(m.years,m.months):"Hosted"+(m.own?" or other dates"+(m.years.length||m.months.length?", "+whenText(m.years,m.months):""):""),whoText(m),m.budget?m.budget+" each":"",m.note.trim()?"Notes added":""].filter(Boolean).join(". ");
-    const years=quick?`<div class="yrs" role="group" aria-label="Which years for ${esc(wname(id))}">${YEARS.map(v=>`<button type="button" class="chip${m.years.includes(v)?" on":""}" data-mm="${id}" data-f="years" data-v="${v}" aria-pressed="${m.years.includes(v)}">${v}</button>`).join("")}</div>`:id==="h-tahiti"&&!m.nohost?`<div class="wins" role="group" aria-label="When in 2027 for Tahiti">${RIVERS[id].map(v=>`<button type="button" class="chip${m.rivers.includes(v)?" on":""}" data-mm="${id}" data-f="rivers" data-v="${v}" aria-pressed="${m.rivers.includes(v)}">${v}</button>`).join("")}</div>`:"";
-    const body=open?`<div class="more">${infoLink(id)}${id==="h-tahiti"?"":riverPick(id)}${it.year?"":multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}${howBox(id,it,m)}
+    const askDate=!many||m.soon, yearsFor=(all,cls)=>`<div class="${cls}" role="group" aria-label="Which years for ${esc(wname(id))}">${all.map(v=>`<button type="button" class="chip${m.years.includes(v)?" on":""}" data-mm="${id}" data-f="years" data-v="${v}" aria-pressed="${m.years.includes(v)}">${v}</button>`).join("")}</div>`;
+    const years=!askDate?"":quick?(many?yearsFor(YEARS.filter((v,j)=>j<2||m.years.includes(v)),"wins"):yearsFor(YEARS,"yrs")):id==="h-tahiti"&&!m.nohost?`<div class="wins" role="group" aria-label="When in 2027 for Tahiti">${RIVERS[id].map(v=>`<button type="button" class="chip${m.rivers.includes(v)?" on":""}" data-mm="${id}" data-f="rivers" data-v="${v}" aria-pressed="${m.rivers.includes(v)}">${v}</button>`).join("")}</div>`:"";
+    const body=open?`<div class="more">${infoLink(id)}${quick&&!askDate?`<div class="lb">Which years? Only if you know</div>`+yearsFor(YEARS,"yrs"):""}${id==="h-tahiti"?"":riverPick(id)}${it.year?"":multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}${howBox(id,it,m)}
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
       <label class="lb" for="nt-${id}">My notes</label><textarea id="nt-${id}" data-m="${id}" data-f="note" placeholder="${eg(EG_NOTE,i)}">${esc(m.note)}</textarea></div>`:"";
-    return `<div class="wish"><div class="rankrow"><span class="pos">${i+1}</span><button type="button" class="hd" data-ow="${id}" aria-expanded="${open}"><b>${esc(wname(id))}</b>${line?`<small>${esc(line)}</small>`:""}<u>${open?"Close":"Add more details"}</u></button><span class="mv"><button type="button" data-mv="${i}" data-by="-1" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" data-mv="${i}" data-by="1" ${i<S.picks.length-1?"":"disabled"} aria-label="Move down">↓</button></span></div>${years}${body}</div>`;
+    return `<div class="wish"><div class="rankrow"><span class="pos">${i+1}</span><button type="button" class="hd" data-ow="${id}" aria-expanded="${open}"><b>${esc(wname(id))}</b>${line?`<small>${esc(line)}</small>`:""}<u>${open?"Close":"Add more details"}</u></button><span class="mv"><button type="button" data-mv="${i}" data-by="-1" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" data-mv="${i}" data-by="1" ${i<S.picks.length-1?"":"disabled"} aria-label="Move down">↓</button></span></div>${many?soonBtn(id,m.soon):""}${years}${body}</div>`;
   }).join("");
 }
 function touch(id){ if(!S.touched.includes(id))S.touched.push(id); }
 $("#whenlist").addEventListener("click",e=>{
-  const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"),ow2=e.target.closest("[data-own]"); let f="";
+  const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"),ow2=e.target.closest("[data-own]"),so=e.target.closest("[data-soon]"); let f="";
   if(mv){const a=+mv.dataset.mv,c=a+(+mv.dataset.by);[S.picks[a],S.picks[c]]=[S.picks[c],S.picks[a]];}
+  else if(so){const i=so.dataset.soon;touch(i);S.meta[i].soon=!S.meta[i].soon;f=`[data-soon="${i}"]`;}
   else if(ow){S.openWish=S.openWish===ow.dataset.ow?"":ow.dataset.ow;f=`[data-ow="${ow.dataset.ow}"]`;}
   else if(mm){const d=mm.dataset;touch(d.mm);pickMulti(S.meta[d.mm][d.f],d.v,soloOf(d.f,d.mm));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
   else if(ow2){const i=ow2.dataset.own;touch(i);const m=S.meta[i],k=ow2.dataset.k;if(k==="own"){m.own=!m.own;if(!m.own)m.nohost=false;}else{m.nohost=!m.nohost;if(m.nohost)m.own=true;}f=`[data-own="${i}"][data-k="${k}"]`;}
@@ -677,7 +719,8 @@ $("#whenlist").addEventListener("click",e=>{
 });
 $("#whenlist").addEventListener("input",e=>{const d=e.target.dataset;if(d.m){touch(d.m);S.meta[d.m][d.f]=e.target.value;}});
 $("#w-next").onclick=()=>S.editing?finishEdit():afterWhen();
-function afterWhen(){ if(S.offered){ drawSave(); go("s-save"); } else { paintSail(); go("s-sailed"); } }
+function afterWhen(){ if(S.picks.length>=MANY){ const k=id=>S.meta[id]&&S.meta[id].soon?0:1; S.picks.sort((a,b)=>k(a)-k(b)); }   /* short list first, their own order kept */
+  if(S.offered){ drawSave(); go("s-save"); } else { paintSail(); go("s-sailed"); } }
 
 /* ---------- swipe deck ---------- */
 function undoCard(){
@@ -856,7 +899,7 @@ $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.so
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
   return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
-    wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
+    wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
     lines:LINES.filter(l=>S.sailed[l.id]||S.keen[l.id]).map(l=>({line:l.name,sailed:S.sailed[l.id]||0,keen:S.keen[l.id]||"",keen_label:KEEN[S.keen[l.id]||0]})),
@@ -938,7 +981,7 @@ function inWindow(w){ const ms=w.months.filter(m=>m!==ANY),n=new Date(),first=ne
 /* ---------- talking to the script ----------
    It cannot be read with a plain fetch, so a send goes blind and the answer is picked up as a script. */
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
-const send=o=>fetch(POST_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
+const send=o=>fetch(POST_URL,{method:"POST",mode:"no-cors",keepalive:JSON.stringify(o).length<60000,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
 function ask(q){ return new Promise(done=>{ const n="s6n"+newId().slice(0,10),s=document.createElement("script"); let t;
   const end=v=>{clearTimeout(t);delete window[n];s.remove();done(v);}; window[n]=end; s.onerror=()=>end(null); t=setTimeout(()=>end(null),15000);
   s.src=POST_URL+"?"+new URLSearchParams(Object.assign({callback:n},q)); document.head.appendChild(s); }); }
@@ -961,7 +1004,7 @@ const tripWhen=w=>{const it=ITEM[w.id];return it&&it.year&&!alone(w)?it.sub:when
 const DATES_TBC=new Set(["h-galapagos"]);
 /* Only go ahead if James reaches his own numbers and price. Never show his targets on the page. */
 const SOLD_OUT=new Set(["h-whisper"]);
-const NEEDS_NUMBERS=new Set(["h-tahiti","h-pitcairn"]);
+const NEEDS_NUMBERS=new Set(["h-tahiti","h-pitcairn","h-japan"]);
 const SITE="https://6star4less.github.io/6s4l-assets/where-next/";
 /* ---------- share: compare with a partner, or invite others ----------
    The partner link carries trip ids and a first name, after the #, so nothing reaches a server. Never notes, budgets or emails.
@@ -973,7 +1016,7 @@ try{ const h=location.hash.match(/^#with=([a-z0-9,-]+)(?:&n=([^&]*))?/i);
 const theirs=()=>String(WITH&&WITH.n||"").trim()||"Someone you know";
 const listed=a=>a.map(id=>ITEM[id].name).join(", ");
 /* a hosted trip and the same place on other dates count as agreeing */
-const SAME={"h-tahiti":"tahiti","h-whisper":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas","h-greece":"greek"}, same=id=>SAME[id]||id;
+const SAME={"h-myanmar":"seasia","h-japan":"japan","h-tahiti":"tahiti","h-whisper":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas","h-greece":"greek"}, same=id=>SAME[id]||id;
 function compared(){ const mine=S.picks.filter(id=>ITEM[id]); const t=WITH.ids.map(same),m=mine.map(same); return {both:mine.filter(id=>t.includes(same(id))),me:mine.filter(id=>!t.includes(same(id))),them:WITH.ids.filter(id=>!m.includes(same(id)))}; }
 function shareText(k){
   const ids=S.picks.filter(id=>ITEM[id]),me=S.name.trim();
@@ -1028,14 +1071,28 @@ function drawOffers(p){
 }
 $("#wl-offers").addEventListener("click",e=>{const b=e.target.closest("[data-of]");if(b){S.offers=b.dataset.of;drawOffers(payload());}});
 const SAMPLE=[{ship:"Example ship one",line:"Seabourn",when:"14 Oct 2027",n:14,was:7200,now:6750,cabins:"9 balcony cabins left"},{ship:"Example ship two",line:"Azamara",when:"3 Jun 2027",n:10,was:3100,now:3250,cabins:""}];
+/* ---------- the short list: what they want to focus on in the next year or two ----------
+   Travels as soon: 1 on the trip, in the saved list and in James's report. The script keeps it as it is, so nothing to deploy.
+   A tick saves itself a moment after the last one, or straight away if they leave the page. */
+const soonText=on=>on?"On my short list":"Add to my short list";
+function drawFocus(p){
+  const n=p.wishes.length,k=p.wishes.filter(w=>w.soon).length; $("#wl-focus").hidden=!n; if(!n)return;
+  $("#wl-focus").innerHTML=`${n>=7?`<p><b>${n} trips. Don’t be daunted, be exhilarated.</b> Look at all the places you want to visit and experience.</p>`:""}<p>${k?"Your ticks are your short list for the next year or two.":(n>=7?"Now simply tick":"Tick")+" the ones you want to focus on in the next year or two. They are your short list."} The rest can live in your dreams until you are ready for them.</p><p id="wl-short" role="status">${k?`${k} on your short list${k<n?`, ${n-k} to dream about`:""}.`:""}</p>`;
+}
+let soonT=0;
+function saveSoon(){ clearTimeout(soonT); soonT=0; if(sigNow()!==savedSig)pushChanges(); }
+$("#wl-trips").addEventListener("click",e=>{ const b=e.target.closest("[data-soon]"); if(!b)return; const id=b.dataset.soon,m=S.meta[id]||(S.meta[id]=blank());
+  m.soon=!m.soon; b.setAttribute("aria-pressed",String(m.soon)); b.querySelector("span").textContent=soonText(m.soon); drawFocus(payload()); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden&&soonT)saveSoon(); });
 function drawList(p){
   const num=n=>Number(n).toLocaleString("en-AU"), none=s=>`<p class="hint" style="margin:0">${s}</p>`;
   $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
   else $("#done-sub").textContent=note?note:LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
-  drawOffers(p); drawShare();
-  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
+  drawOffers(p); drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
+  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${soonBtn(w.id,w.soon)}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
+  if(held){const b=$(`[data-soon="${held}"]`);if(b)b.focus({preventScroll:true});}
   const saved=LIVE?[]:SAMPLE;
   $("#wl-saved").innerHTML=saved.map(c=>{const d=c.now-c.was;return `<div class="li"><span><b>${c.ship}</b><small>${c.line}, ${c.when}, ${c.n} nights</small>${c.cabins?`<small>${c.cabins}</small>`:""}<small>Example only, not a real fare</small></span><span class="fare">US$${num(c.now)}<small class="${d<0?"dn":"up"}">${d<0?"Down":"Up"} $${num(Math.abs(d))} since saved</small></span></div>`;}).join("")||none("Tap the heart on any cruise in the price index and it will show here.");
   const lid=n=>Object.keys(LINE).find(k=>LINE[k].name===n);
@@ -1070,7 +1127,7 @@ function openSaved(o){
     if(setDates(it)){ m.nohost=how.length===1&&how[0]==="Independent"; m.own=how.includes("Independent"); m.years=(w.own_years||[]).slice(); m.months=(w.own_months||[]).slice(); }
     else { m.years=(w.years||[]).slice(); m.months=(w.months||[]).slice(); m.how=HOW.filter(x=>how.includes(HOWS[x])); }
     if(RIVERS[w.id])m.rivers=RIVERS[w.id].filter(v=>(String(w.name).split(": ")[1]||"").split(", ").includes(v.replace(",","")));
-    m.budget=w.budget_aud||""; m.party=Number(w.party)||0; m.others=Number(w.others)||0; m.note=w.note||""; S.meta[w.id]=m; });
+    m.budget=w.budget_aud||""; m.party=Number(w.party)||0; m.others=Number(w.others)||0; m.note=w.note||""; m.soon=!!Number(w.soon); S.meta[w.id]=m; });
   (o.sailed||[]).forEach(x=>{const l=by(x.line);if(l&&x.n)S.sailed[l.id]=Number(x.n);}); (o.lines||[]).forEach(x=>{const l=by(x.line);if(l&&x.keen)S.keen[l.id]=Number(x.keen);});
   (o.dream_lines||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(x=>{const l=by(x.line);if(!l)return;S.order.push(l.id);S.detail[l.id]={where:x.where||"",years:(x.years||[]).slice(),months:(x.months||[]).slice(),budget:x.budget_aud||"",msg:x.message||""};});
   savedSig=sigNow(); note="This is your saved list. Change anything you like."; drawList(payload()); show("s-done");
