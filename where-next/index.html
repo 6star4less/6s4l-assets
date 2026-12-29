@@ -586,20 +586,17 @@ function cardHTML(p){
   const real=photo(p.id);
   return `<article class="swipe">${real?`<img src="${real}" alt="">`:`<div class="gen" style="${paint(p.c)}"></div>${LIVE?"":"<span class=\"ph\">Stand-in</span>"}`}<div class="scrim"></div><div class="cap"><span class="kicker">${p.kicker}</span><b>${p.name}</b><small>${p.tag}</small>${p.b==="hosted"?`<small class="when">${ITEM[p.id].sub}</small>`:""}</div><span class="stamp y">${cheer(DECK.indexOf(p)).toUpperCase()}</span><span class="stamp n">NOPE</span></article>`;
 }
-/* ---------- sounds: soft and short, one for yes and one for no ----------
+/* ---------- sounds: a click for yes, a dull thud for no ----------
    Made on the phone, nothing to download. Browsers only allow sound from a tap or the end of a swipe, so say() is called there.
    To use James's own voice: put short files in where-next/snd/ and list them in VOICE. */
 const VOICE={yes:[],no:[]};
 const cheer=i=>i%2?"Yeah!":"Yes!";
 let AC=null, soundOn=true, busNow=null; try{ soundOn=localStorage.getItem("wl-sound")!=="off"; }catch(e){}
-function tone(c,out,type,f0,f1,t,d,v){
-  const o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+d);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  o.connect(g);g.connect(out);o.start(t);o.stop(t+d);
-}
-/* soft: a quiet two note chime going up for yes, one short falling note for no (kept above 300 Hz so a phone speaker can play it) */
-function yesTone(c,o,t){ tone(c,o,"sine",659,659,t,.2,.2); tone(c,o,"sine",988,988,t+.09,.42,.17); }
-function noTone(c,o,t){ tone(c,o,"triangle",440,311,t,.26,.24); }
+/* yes: a crisp click, like ticking a box. no: a dull thud, kept high enough for a phone speaker to play */
+function tap(c,o,type,f0,f1,t,d,v){ const s=c.createOscillator(),g=c.createGain(); s.type=type; s.frequency.setValueAtTime(f0,t); s.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.0015); g.gain.exponentialRampToValueAtTime(.0001,t+d); s.connect(g); g.connect(o); s.start(t); s.stop(t+d); }
+function yesTone(c,o,t){ tap(c,o,"sine",2600,1500,t,.035,.5); tap(c,o,"triangle",1250,900,t,.05,.35); }
+function noTone(c,o,t){ tap(c,o,"triangle",340,170,t,.13,.75); }
 /* iPhone: a swipe's pointerup comes before touchend, and only touchend may start sound. So a touch swipe waits for it. */
 let waiting=null, acAt=0;
 function saySwipe(yes,i,touch){ if(!touch){say(yes,i);return;} waiting=[yes,i]; setTimeout(()=>{ if(waiting){const w=waiting;waiting=null;say(w[0],w[1]);} },120); }
@@ -620,7 +617,7 @@ function say(yes,i){
     const own=VOICE[yes?"yes":"no"]; if(own.length){ const a=new Audio("snd/"+own[i%own.length]); a.play().catch(()=>{}); return; }
     if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); acAt=Date.now(); } if(AC.state!=="running")AC.resume();
     if(busNow&&busNow.context===AC)busNow.gain.setTargetAtTime(0,AC.currentTime,.01);   /* fast swipers: cut the last one short */
-    const g=AC.createGain(),lp=AC.createBiquadFilter(); lp.type="lowpass";lp.frequency.value=1500; g.gain.value=.7; g.connect(lp);lp.connect(AC.destination); busNow=g;
+    const g=AC.createGain(),lp=AC.createBiquadFilter(); lp.type="lowpass";lp.frequency.value=yes?7000:900; g.gain.value=.7; g.connect(lp);lp.connect(AC.destination); busNow=g;
     const t=AC.currentTime+.03;
     (yes?yesTone:noTone)(AC,g,t);
   }catch(e){}
