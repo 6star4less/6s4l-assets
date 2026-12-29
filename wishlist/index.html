@@ -69,9 +69,12 @@ h2{font-size:18px;color:var(--navy);margin:22px 0 10px}
 <main>
   <h1 id="h1">Your cruises, and what is left on them</h1>
   <div id="wish" hidden></div>
+  <div id="cab">
+  <h2 id="cabh" hidden>Cabin counts</h2>
   <p class="lead" id="lead">Every cabin check you run lands here. Each time anyone checks the same sailing, the count updates, so you can see which way it is moving.</p>
   <div class="legend"><span><b>Fewer cabins left</b> fares likely to rise</span><span><b>More cabins left</b> more likely to fall</span></div>
   <div id="app"><div class="empty"><b>Loading your list</b></div></div>
+  </div>
   <div class="cta">
     <a class="btn solid" href="https://www.6star4less.com/checker" target="_top">Check another cruise</a>
     <a class="btn" href="https://www.6star4less.com/post/cruise-upgrade-bids" target="_blank" rel="noopener">Log an upgrade bid</a>
@@ -100,10 +103,10 @@ function creds(){
 var C=creds();
 function jsonp(params,cb){
   var n="s6wl"+Math.random().toString(36).slice(2),s=document.createElement("script"),done=false;
-  window[n]=function(o){done=true;try{delete window[n];}catch(x){}s.remove();cb(o);};
+  window[n]=function(o){if(done)return;done=true;s.remove();cb(o);};
   var q=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k]);}).join("&");
-  s.src=API+"?"+q+"&callback="+n; s.onerror=function(){if(!done)cb(null);};
-  setTimeout(function(){if(!done){done=true;cb(null);}},20000);
+  s.src=API+"?"+q+"&callback="+n; s.onerror=function(){if(!done){done=true;cb(null);}};
+  setTimeout(function(){if(!done){done=true;cb(null);}},45000);
   document.head.appendChild(s);
 }
 function parseTypes(s){var o={};String(s||"").split(",").forEach(function(x){var p=x.split(":");if(p[0])o[p[0]]=parseInt(p[1],10)||0;});return o;}
@@ -221,7 +224,7 @@ function wishes(o){
   if(!h)return;
   document.getElementById("h1").textContent="My wish list";
   var can=(p.wishes||[]).length||(p.lines||[]).length, ed=can?'<p><a class="btn" data-edit="1" href="../where-next/#edit">Change my wish list</a></p>':'<p><a class="btn" href="../where-next/">Make my wish list</a></p>';
-  el.innerHTML=ed+h+ed+'<h2>Cabin counts</h2>'; el.hidden=false;
+  el.innerHTML=ed+h+ed; el.hidden=false;
   /* handed to the list page inside this tab, so nothing private goes in the address */
   el.onclick=function(e){ if(e.target.closest("[data-edit]"))try{ sessionStorage.setItem("s6edit",JSON.stringify(p)); }catch(x){} };
 }
@@ -250,11 +253,35 @@ if(!C.e||!C.k){
 var got=null,bidsDone=false;
 function go(){ if(got&&bidsDone) render(got); }
 loadBids(function(){bidsDone=true;go();});
-jsonp(C.w?{wl:1,e:C.e,k:C.k,w:C.w}:{wl:1,e:C.e,k:C.k},function(o){
-  if(!o){app.innerHTML='<div class="err"><b>Your list could not load just now</b><p>Please try again in a minute.</p></div>';return;}
-  if(!o.ok){app.innerHTML='<div class="err"><b>That link has expired or is incomplete</b><p>Open your list from your most recent cabin check email.</p></div>';try{localStorage.removeItem("s6wl");}catch(x){}return;}
-  wishes(o);got=o.items||[];go();
-});
+/* The wish list and the cabin counts load apart, so one being slow or down never takes the other with it. */
+var hasWish=false,cab=document.getElementById("cab"),wbox=document.getElementById("wish");
+function box(b,p,again){return '<div class="err"><b>'+b+'</b><p>'+p+'</p>'+(again?'<p><button type="button" class="btn" data-again="'+again+'">Try again</button></p>':'')+'</div>';}
+function badLink(){app.innerHTML=box("That link has expired or is incomplete","Open your list from your most recent email from me.");cab.hidden=false;try{localStorage.removeItem("s6wl");localStorage.removeItem("s6wlw");}catch(x){}}
+function getWish(tries){
+  document.getElementById("h1").textContent="My wish list";cab.hidden=true;wbox.hidden=false;wbox.innerHTML='<div class="empty"><b>Opening your wish list</b></div>';
+  jsonp({wish:1,e:C.e,k:C.k,w:C.w},function(o){
+    if(o&&!o.ok&&o.msg==="code"){getCab(true,1);return;}          /* the script has not been updated yet: use the old way */
+    if(!o){ if(tries>0)setTimeout(function(){getWish(tries-1);},1500); else {wbox.innerHTML=box("Your wish list did not open","It is saved and safe. This is usually a slow connection.","wish");getCab(false,0);} return;}
+    if(!o.ok){wbox.hidden=true;badLink();return;}
+    wbox.hidden=true;wbox.innerHTML="";wishes(o);hasWish=!wbox.hidden;getCab(false,1);
+  });
+}
+function getCab(both,tries){
+  if(!hasWish&&!both)cab.hidden=C.w?true:false;
+  jsonp(both?{wl:1,e:C.e,k:C.k,w:C.w}:{wl:1,e:C.e,k:C.k},function(o){
+    if(!o){ if(tries>0){setTimeout(function(){getCab(both,tries-1);},1500);return;}
+      if(hasWish)return;                                            /* their list is on screen, so say nothing about counts */
+      if(both||!C.w){wbox.hidden=true;cab.hidden=false;app.innerHTML=box("Your list did not open","This is usually a slow connection.",both?"wish":"cab");} return;}
+    if(!o.ok){if(!hasWish)badLink();return;}
+    if(both){wbox.hidden=true;wbox.innerHTML="";wishes(o);hasWish=!wbox.hidden;}
+    got=o.items||[];
+    if(hasWish&&!got.length){cab.hidden=true;return;}               /* no cabin checks yet: leave the whole section out */
+    if(!hasWish&&!(C.w&&!wbox.hidden))document.getElementById("h1").textContent="Your cruises, and what is left on them";
+    document.getElementById("cabh").hidden=!hasWish;cab.hidden=false;go();
+  });
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-again]");if(!b)return;if(b.getAttribute("data-again")==="wish")getWish(1);else{app.innerHTML='<div class="empty"><b>Loading your list</b></div>';getCab(false,1);}});
+if(C.w)getWish(1);else getCab(false,1);
 })();
 </script>
 </body>
