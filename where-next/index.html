@@ -59,7 +59,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .foot{margin-top:auto;padding-top:16px;display:grid;gap:9px}
 
 /* ---- deck ---- */
-.deck{position:relative;flex:1;min-height:420px;margin-bottom:14px;touch-action:pan-y}
+.deck{position:relative;flex:1;min-height:360px;margin-bottom:14px;touch-action:pan-y}
 .swipe{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#0b1020;
   box-shadow:0 10px 30px var(--shadow);will-change:transform;user-select:none;-webkit-user-select:none}
 .swipe img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -74,7 +74,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .swipe .cap small{display:block;font:600 13.5px/1.4 Raleway,sans-serif;opacity:.88;margin-top:5px;
   text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .stamp{position:absolute;top:22px;padding:7px 14px;border:3px solid;border-radius:9px;
-  font:900 16px/1 Raleway,sans-serif;letter-spacing:.09em;opacity:0;pointer-events:none}
+  font:900 20px/1 Raleway,sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none}
 .stamp.y{left:20px;color:#5CC08A;border-color:#5CC08A;transform:rotate(-11deg)}
 .stamp.n{right:20px;color:#E08585;border-color:#E08585;transform:rotate(11deg)}
 .ph{position:absolute;right:14px;top:14px;background:rgba(5,10,24,.6);color:#fff;border-radius:999px;
@@ -86,6 +86,10 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .tap .no{color:var(--no)} .tap .yes{color:var(--yes);background:var(--yes-soft);border-color:transparent}
 .count{text-align:center;font:700 12px/1 Raleway,sans-serif;color:var(--muted);
   font-variant-numeric:tabular-nums;padding-block:11px 3px}
+
+.count:empty{display:none}
+.swhint{margin:9px 0 10px;text-align:center;font:700 16px/1.2 Raleway,sans-serif;color:var(--ink)}
+.swhint b{font-weight:800} .swhint .y{color:var(--yes)} .swhint .n{color:var(--no)}
 
 /* ---- hosted voyages as pictures ---- */
 .pics{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:16px 11px;padding:2px 4px 14px}
@@ -227,6 +231,8 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .opt .bx{width:22px;height:22px;border-radius:6px;border:2px solid var(--rule);flex:none;display:grid;place-items:center}
 .opt .bx svg{width:12px;height:12px;stroke:var(--blue);stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .opt[aria-pressed=true] .bx{border-color:var(--blue)} .opt[aria-pressed=true] .bx svg{opacity:1}
+.two{display:grid;gap:8px} .two .opt{border:1.5px solid var(--rule);border-radius:11px;padding:12px}
+.two .opt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
 .riv{padding:0 4px 14px 38px} .riv .lb{margin-top:0}
 .opt b{display:block;font:700 14.5px/1.3 Raleway,sans-serif}
 .opt small{display:block;font:600 12.5px/1.35 Raleway,sans-serif;color:var(--muted);margin-top:1px}
@@ -266,8 +272,9 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 <div class="top" id="top" hidden><button class="back" id="back" type="button">Back</button><div class="rail" id="rail"></div></div>
 
 <section class="stage on" id="s-deck">
-  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small></h1>
+  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px">Like a dating app for trips</small></h1>
   <div class="count" id="d-count"></div>
+  <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b></p>
   <div class="deck" id="deck"></div>
   <div class="tap"><button class="no" data-sw="0">Not for me</button><button class="yes" data-sw="1">Yes please</button></div>
   <button class="btn ghost" id="enough" type="button" style="margin-top:11px"></button>
@@ -505,29 +512,32 @@ const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOr
 /* the rivers travel in the trip name, so the sheet, the email page and the summary all carry them */
 const wname=id=>{ if(id==="other")return S.other.trim(); const v=riversOf(id); return ITEM[id].name+(v.length?": "+v.map(x=>x.replace(",","")).join(", "):""); };
 const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),"Which rivers? Pick all that suit"):"";
-const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false});
+const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false,nohost:false});
 /* Tick as many as you like. "Any month" and "No date yet" stand alone, so they clear the rest. */
 function pickMulti(list,v,solo){ const i=list.indexOf(v); if(i>-1){list.splice(i,1);return;} if(v===solo)list.length=0; else {const s=list.indexOf(solo);if(s>-1)list.splice(s,1);} list.push(v); }
 const inOrder=(list,all)=>all.filter(v=>list.includes(v));
 const soloOf=f=>f==="years"?"No date yet":f==="rivers"?ANYR:ANY;
 function whenText(y,m){ const ys=inOrder(y,YEARS),ms=m.includes(ANY)?["any month"]:inOrder(m,MONTHS); if(ys.includes("No date yet"))return "No date yet"; return [ms.join(", "),ys.join(" or ")].filter(Boolean).join(" ")||"No date yet"; }
 function whoText(m){ return [m.party?(m.party===1?"Just me":m.party+" of us"):"",m.others?`maybe ${m.others} ${m.party?"more":"others"}`:""].filter(Boolean).join(", "); }
-/* Every trip can be hosted, independent or both. On a hosted voyage with set dates, "own" opens a second set of dates. */
+/* Every trip can be hosted, independent or both. On a hosted voyage with set dates they pick Hosted (on to begin with), Other dates, or both. One always stays on. */
 const HOW=["Hosted, with a group","Independently"], HOWS={"Hosted, with a group":"Hosted","Independently":"Independent"};
 const setDates=it=>it.cat==="hosted"&&!!it.year;
 function howBox(id,it,m){
-  if(setDates(it))return `<div class="lb">If those dates do not suit</div><button type="button" class="opt${m.own?" on":""}" data-own="${id}" aria-pressed="${!!m.own}" style="margin:0"><span class="bx">${TICK}</span><span><b>I am also open to going independently</b><small>On other dates, without the group</small></span></button>${m.own?multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit"):""}`;
+  const op=(k,on,b,s)=>`<button type="button" class="opt" data-own="${id}" data-k="${k}" aria-pressed="${on}"><span class="bx">${TICK}</span><span><b>${b}</b><small>${s}</small></span></button>`;
+  if(setDates(it))return `<div class="lb">How would you like to go? Pick both if either suits</div><div class="two">${op("host",!m.nohost,"Hosted",it.sub)}${op("own",!!m.own,"Other dates, not hosted","Choose the dates that suit you")}</div>${m.own?multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit"):""}`;
   return it.cat==="hosted"?"":multi(id,"how",HOW,m.how||(m.how=[]),"How would you like to go? Pick both if either suits");
 }
-const howOf=(it,m)=>it.cat==="hosted"?["Hosted"].concat(setDates(it)&&m.own?["Independent"]:[]):inOrder(m.how||[],HOW).map(x=>HOWS[x]);
-const howText=w=>w.how.length<2?(w.cat!=="hosted"&&w.how.length?(w.how[0]==="Hosted"?"Hosted, with a group":"Going independently"):""):w.cat==="hosted"?`Also open to going independently${w.own_years.length||w.own_months.length?", "+whenText(w.own_years,w.own_months):""}`:"Hosted or independent";
+const soloOnly=(it,m)=>setDates(it)&&!!m.nohost;   /* wants the trip, not the hosted departure */
+const howOf=(it,m)=>it.cat==="hosted"?(soloOnly(it,m)?[]:["Hosted"]).concat(setDates(it)&&m.own?["Independent"]:[]):inOrder(m.how||[],HOW).map(x=>HOWS[x]);
+const alone=w=>w.cat==="hosted"&&w.how.length===1&&w.how[0]==="Independent";
+const howText=w=>w.how.length<2?((w.cat!=="hosted"||alone(w))&&w.how.length?(w.how[0]==="Hosted"?"Hosted, with a group":"Going independently"):""):w.cat==="hosted"?`Also open to going independently${w.own_years.length||w.own_months.length?", "+whenText(w.own_years,w.own_months):""}`:"Hosted or independent";
 const multi=(id,f,all,sel,lab)=>`<div class="lb">${lab}</div><div class="chips">${all.map(v=>`<button type="button" class="chip${sel.includes(v)?" on":""}" data-mm="${id}" data-f="${f}" data-v="${v}" aria-pressed="${sel.includes(v)}">${v}</button>`).join("")}</div>`;
 const count=(id,f,v,lab,hint)=>`<div class="cnt"><span><b>${lab}</b>${hint?`<small>${hint}</small>`:""}</span><button type="button" data-ct="${id}" data-f="${f}" data-by="-1" aria-label="Fewer, ${lab}">−</button><em>${v}</em><button type="button" data-ct="${id}" data-f="${f}" data-by="1" aria-label="More, ${lab}">+</button></div>`;
 function drawWhen(){
   if(S.openWish===null) S.openWish=S.picks[0]||"";
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
-    const line=[it.year?it.sub:whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
+    const line=[it.year&&!m.nohost?it.sub:whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
     const body=open?`<div class="more">${riverPick(id)}${it.year?"":multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}${howBox(id,it,m)}
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
@@ -541,7 +551,7 @@ $("#whenlist").addEventListener("click",e=>{
   if(mv){const a=+mv.dataset.mv,c=a+(+mv.dataset.by);[S.picks[a],S.picks[c]]=[S.picks[c],S.picks[a]];}
   else if(ow){S.openWish=S.openWish===ow.dataset.ow?"":ow.dataset.ow;f=`[data-ow="${ow.dataset.ow}"]`;}
   else if(mm){const d=mm.dataset;touch(d.mm);pickMulti(S.meta[d.mm][d.f],d.v,soloOf(d.f));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
-  else if(ow2){const i=ow2.dataset.own;touch(i);S.meta[i].own=!S.meta[i].own;f=`[data-own="${i}"]`;}
+  else if(ow2){const i=ow2.dataset.own;touch(i);const m=S.meta[i],k=ow2.dataset.k;if(k==="own"){m.own=!m.own;if(!m.own)m.nohost=false;}else{m.nohost=!m.nohost;if(m.nohost)m.own=true;}f=`[data-own="${i}"][data-k="${k}"]`;}
   else if(bd){const d=bd.dataset,m=S.meta[d.bd];touch(d.bd);m.budget=m.budget===d.v?"":d.v;f=`[data-bd="${d.bd}"][data-v="${d.v}"]`;}
   else if(ct){const d=ct.dataset,m=S.meta[d.ct];touch(d.ct);m[d.f]=Math.min(d.f==="party"?20:50,Math.max(0,m[d.f]+(+d.by)));f=`[data-ct="${d.ct}"][data-f="${d.f}"][data-by="${d.by}"]`;}
   else return;
@@ -592,7 +602,7 @@ function bind(card,pick){
 function placePick(yes){ const p=DECK[S.pi]; if(!p)return; S.seen.push(p.id); if(yes){S.deckYes.push(p.id); if(!S.picks.includes(p.id))S.picks.push(p.id);} S.pi++; drawPlaces(); }
 function drawPlaces(){
   $("#deck-h").hidden=S.pi>0; $("#top").hidden=S.stage==="s-deck"&&!S.pi;
-  $("#d-count").textContent=S.pi?`${S.pi+1} of ${DECK.length}`:"Swipe right for yes, left for no";
+  $("#d-count").textContent=S.pi?`${S.pi+1} of ${DECK.length}`:"";
   $("#enough").textContent=S.pi?"That is enough, show me the list":"Skip straight to the list";
   mountDeck($("#deck"),DECK,S.pi,cardHTML,toList,placePick);
 }
@@ -677,7 +687,7 @@ $("#f-email").addEventListener("input",e=>{S.email=e.target.value.trim();$("#sav
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));};
 function payload(){
   return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures",line_note:S.line.trim(),
-    wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year?[it.year]:inOrder(m.years,YEARS),months:it.month?it.month.split(","):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
+    wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?it.month.split(","):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
     lines:LINES.filter(l=>S.sailed[l.id]||S.keen[l.id]).map(l=>({line:l.name,sailed:S.sailed[l.id]||0,keen:S.keen[l.id]||"",keen_label:KEEN[S.keen[l.id]||0]})),
@@ -775,14 +785,15 @@ async function runCheck(k){
 }
 let inviting="";
 /* Hosted trips keep their own wording, so "to be confirmed" is never lost */
-const tripWhen=w=>{const it=ITEM[w.id];return it&&it.year?it.sub:whenText(w.years,w.months);};
+const tripWhen=w=>{const it=ITEM[w.id];return it&&it.year&&!alone(w)?it.sub:whenText(w.years,w.months);};
 const DATES_TBC=new Set(["h-galapagos"]);
 /* Only go ahead if James reaches his own numbers and price. Never show his targets on the page. */
 const NEEDS_NUMBERS=new Set(["h-tahiti","h-pitcairn"]);
 const SITE="https://6star4less.github.io/6s4l-assets/where-next/";
-function inviteText(w){ return `I have ${w.name.replace(/^The /,"the ")} on my cruise wish list, ${w.cat==="hosted"&&!NOT_JAMES.has(w.id)?"hosted by Fleet Captain James, ":""}${tripWhen(w)==="No date yet"?"no date yet":tripWhen(w)}. Fancy coming along? Add it to your own wish list with 6 Star 4 Less: ${SITE}`; }
+function inviteText(w){ return `I have ${w.name.replace(/^The /,"the ")} on my cruise wish list, ${w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"hosted by Fleet Captain James, ":""}${tripWhen(w)==="No date yet"?"no date yet":tripWhen(w)}. Fancy coming along? Add it to your own wish list with 6 Star 4 Less: ${SITE}`; }
 function checkBox(w){
   if(w.rank>3)return "";
+  if(alone(w))return `<small>I will look for dates that suit you.</small>`;
   if(NEEDS_NUMBERS.has(w.id))return `<small>I will tell you as soon as it is confirmed.</small>`;
   if(w.cat==="hosted")return (DATES_TBC.has(w.id)?`<small>I will send you the dates as soon as they are confirmed.</small>`:`<small>I will send you what is left on this one myself.</small>`);
   if(!ON_INDEX.has(w.id))return "";
@@ -818,7 +829,7 @@ function drawList(p){
   $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
   $("#done-sub").textContent=LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
   drawOffers(p);
-  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-inv="${w.id}">Ask a friend along</button>${inviting===w.id?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(inviteText(w))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
+  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-inv="${w.id}">Ask a friend along</button>${inviting===w.id?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(inviteText(w))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   const saved=LIVE?[]:SAMPLE;
   $("#wl-saved").innerHTML=saved.map(c=>{const d=c.now-c.was;return `<div class="li"><span><b>${c.ship}</b><small>${c.line}, ${c.when}, ${c.n} nights</small>${c.cabins?`<small>${c.cabins}</small>`:""}<small>Example only, not a real fare</small></span><span class="fare">US$${num(c.now)}<small class="${d<0?"dn":"up"}">${d<0?"Down":"Up"} $${num(Math.abs(d))} since saved</small></span></div>`;}).join("")||none("Tap the heart on any cruise in the price index and it will show here.");
   $("#wl-dream").innerHTML=p.dream_lines.slice(0,5).map(l=>`<div class="li"><i class="pos" style="font-style:normal">${l.rank}</i><span><b>${l.line}</b><small>${esc([lineText(Object.keys(LINE).find(k=>LINE[k].name===l.line)),l.where,l.years.length||l.months.length?whenText(l.years,l.months):""].filter(Boolean).join(". "))}</small></span></div>`).join("")||none("None picked yet.");
