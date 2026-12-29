@@ -88,7 +88,9 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
   font-variant-numeric:tabular-nums;padding-block:11px 3px}
 
 .count:empty{display:none}
-.swhint{margin:9px 0 10px;text-align:center;font:700 16px/1.2 Raleway,sans-serif;color:var(--ink)}
+.swhint{position:relative;margin:9px 0 10px;text-align:center;font:700 16px/1.2 Raleway,sans-serif;color:var(--ink)}
+#snd{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;padding:10px;color:var(--muted)}
+#snd svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .swhint b{font-weight:800} .swhint .y{color:var(--yes)} .swhint .n{color:var(--no)}
 
 /* ---- hosted voyages as pictures ---- */
@@ -274,7 +276,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 <section class="stage on" id="s-deck">
   <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px">Like a dating app for trips</small></h1>
   <div class="count" id="d-count"></div>
-  <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b></p>
+  <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b><button type="button" id="snd" aria-pressed="true" aria-label="Sound"></button></p>
   <div class="deck" id="deck"></div>
   <div class="tap"><button class="no" data-sw="0">Not for me</button><button class="yes" data-sw="1">Yes please</button></div>
   <button class="btn ghost" id="enough" type="button" style="margin-top:11px"></button>
@@ -481,7 +483,7 @@ function drawAcc(){
       : c.k==="hosted"
       ? `<div class="pics">${c.groups[0][1].map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b><small>${i[2]}</small></button>`;}).join("")}</div>`
       : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${g[1].map(i=>{const on=S.picks.includes(i[0]);return `<button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:g[1].map(opt).join(""))).join("");
-    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small>${c.eg}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small>${c.eg}</small></span>${n?`<em>${n} ${c.k==="hosted"?"potential":"picked"}</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
@@ -581,8 +583,44 @@ const face=id=>{const im=photo(id);return `<span class="ph2" style="${im?"":pain
 const paint=c=>`background:radial-gradient(120% 85% at 24% 14%,${c[1]} 0%,transparent 58%),linear-gradient(168deg,${c[1]} 0%,${c[0]} 62%,#070c18 100%)`;
 function cardHTML(p){
   const real=photo(p.id);
-  return `<article class="swipe">${real?`<img src="${real}" alt="">`:`<div class="gen" style="${paint(p.c)}"></div>${LIVE?"":"<span class=\"ph\">Stand-in</span>"}`}<div class="scrim"></div><div class="cap"><span class="kicker">${p.kicker}</span><b>${p.name}</b><small>${p.tag}</small>${p.b==="hosted"?`<small class="when">${ITEM[p.id].sub}</small>`:""}</div><span class="stamp y">YES</span><span class="stamp n">NOPE</span></article>`;
+  return `<article class="swipe">${real?`<img src="${real}" alt="">`:`<div class="gen" style="${paint(p.c)}"></div>${LIVE?"":"<span class=\"ph\">Stand-in</span>"}`}<div class="scrim"></div><div class="cap"><span class="kicker">${p.kicker}</span><b>${p.name}</b><small>${p.tag}</small>${p.b==="hosted"?`<small class="when">${ITEM[p.id].sub}</small>`:""}</div><span class="stamp y">${cheer(DECK.indexOf(p)).toUpperCase()}</span><span class="stamp n">NOPE</span></article>`;
 }
+/* ---------- sounds: a cheer for yes, a comic one for no ----------
+   Made on the phone, nothing to download. Browsers only allow sound from a tap or the end of a swipe, so say() is called there.
+   To use James's own voice: put short files in where-next/snd/ and list them in VOICE. */
+const VOICE={yes:[],no:[]};
+const cheer=i=>i%2?"Yeah!":"Yes!";
+let AC=null, soundOn=true, busNow=null; try{ soundOn=localStorage.getItem("wl-sound")!=="off"; }catch(e){}
+function tone(c,out,type,f0,f1,t,d,v,wob){
+  const o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  if(wob){const l=c.createOscillator(),a=c.createGain();l.frequency.value=wob;a.gain.value=f0*.05;l.connect(a);a.connect(o.frequency);l.start(t);l.stop(t+d);}
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+d);
+}
+const NOES=[
+  (c,o,t)=>{ tone(c,o,"sawtooth",233,220,t,.24,.22); tone(c,o,"sawtooth",196,130,t+.27,.55,.24,7); },   /* womp womp */
+  (c,o,t)=>{ tone(c,o,"triangle",620,90,t,.42,.5,16); tone(c,o,"triangle",150,75,t+.4,.16,.45); },       /* slide whistle and a thud */
+  (c,o,t)=>{ for(let i=0;i<9;i++)tone(c,o,"square",105-i*5,70-i*3,t+i*.052,.048,.2); }                   /* raspberry */
+];
+function yesTone(c,o,t){ tone(c,o,"triangle",660,665,t,.1,.3); tone(c,o,"triangle",990,995,t+.09,.22,.32); }
+let noN=0;
+function say(yes,i){
+  if(!soundOn)return;
+  try{
+    const own=VOICE[yes?"yes":"no"]; if(own.length){ const a=new Audio("snd/"+own[i%own.length]); a.play().catch(()=>{}); return; }
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=="running")AC.resume();
+    if(busNow)busNow.gain.setTargetAtTime(0,AC.currentTime,.01);   /* fast swipers: cut the last one short */
+    const g=AC.createGain(),lp=AC.createBiquadFilter(); lp.type="lowpass";lp.frequency.value=1500; g.gain.value=.7; g.connect(lp);lp.connect(AC.destination); busNow=g;
+    const t=AC.currentTime+.03;
+    if(!yes){ if(window.speechSynthesis)speechSynthesis.cancel(); NOES[noN++%NOES.length](AC,g,t); return; }
+    yesTone(AC,g,t);
+    if(window.speechSynthesis){ const u=new SpeechSynthesisUtterance(cheer(i)); u.lang="en-AU"; u.rate=1.1; u.pitch=1.35; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  }catch(e){}
+}
+function drawSound(){ const b=$("#snd"); b.setAttribute("aria-pressed",String(soundOn));
+  b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${soundOn?'<path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`; }
+$("#snd").onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem("wl-sound",soundOn?"on":"off");}catch(e){} if(!soundOn&&window.speechSynthesis)speechSynthesis.cancel(); drawSound(); };
+drawSound();
 function mountDeck(el,items,idx,render,done,pick){
   if(idx>=items.length){ done(); return; }
   const showing=items.slice(idx,idx+3).reverse();
@@ -595,7 +633,7 @@ function bind(card,pick){
   card.addEventListener("pointerdown",e=>{if(gone)return;down=true;x0=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none";});
   card.addEventListener("pointermove",e=>{if(!down)return;dx=e.clientX-x0;card.style.transform=`translate(${dx}px,0) rotate(${dx*.05}deg)`;y.style.opacity=dx>0?Math.min(dx/80,1):0;n.style.opacity=dx<0?Math.min(-dx/80,1):0;});
   const end=e=>{if(!down)return;down=false;card.style.transition="transform .3s ease,opacity .3s ease";
-    if(e.type==="pointerup"&&Math.abs(dx)>88){gone=true;const yes=dx>0;card.style.transform=`translate(${yes?520:-520}px,0) rotate(${yes?22:-22}deg)`;card.style.opacity="0";setTimeout(()=>{if(card.isConnected)pick(yes);},180);}
+    if(e.type==="pointerup"&&Math.abs(dx)>88){gone=true;const yes=dx>0;say(yes,S.pi);card.style.transform=`translate(${yes?520:-520}px,0) rotate(${yes?22:-22}deg)`;card.style.opacity="0";setTimeout(()=>{if(card.isConnected)pick(yes);},180);}
     else{card.style.transform="";y.style.opacity=0;n.style.opacity=0;}};
   card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
 }
@@ -607,7 +645,7 @@ function drawPlaces(){
   mountDeck($("#deck"),DECK,S.pi,cardHTML,toList,placePick);
 }
 $("#enough").onclick=toList;
-$$("[data-sw]").forEach(b=>b.onclick=()=>placePick(b.dataset.sw==="1"));
+$$("[data-sw]").forEach(b=>b.onclick=()=>{ const y=b.dataset.sw==="1"; say(y,S.pi); placePick(y); });
 
 /* Lines with an ocean and an expedition row are asked about twice. In expedition country the expedition answer counts first. */
 const EXP_REG=new Set(["Antarctica","Arctic & Norway","Galapagos","Kimberley"]);
