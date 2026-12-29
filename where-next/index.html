@@ -970,7 +970,7 @@ let WITH=null, sharing="";
 try{ const h=location.hash.match(/^#with=([a-z0-9,-]+)(?:&n=([^&]*))?/i);
   if(h){ localStorage.setItem("s6with",JSON.stringify({ids:h[1].split(",").slice(0,80),n:decodeURIComponent(h[2]||"").slice(0,30)})); history.replaceState(null,"",location.pathname); }
   WITH=JSON.parse(localStorage.getItem("s6with")||"null"); if(!WITH||!Array.isArray(WITH.ids)||!(WITH.ids=WITH.ids.filter(id=>ITEM[id])).length)WITH=null; }catch(e){ WITH=null; }
-const theirs=()=>String(WITH&&WITH.n||"").trim()||"Your partner";
+const theirs=()=>String(WITH&&WITH.n||"").trim()||"Someone you know";
 const listed=a=>a.map(id=>ITEM[id].name).join(", ");
 /* a hosted trip and the same place on other dates count as agreeing */
 const SAME={"h-tahiti":"tahiti","h-whisper":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas","h-greece":"greek"}, same=id=>SAME[id]||id;
@@ -984,10 +984,10 @@ function shareText(k){
 function drawShare(){
   const box=(k,h,p,b)=>`<div class="li"><span><b>${h}</b><small>${p}</small>${sharing===k?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(shareText(k))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>${navigator.share?` <button class="chip" type="button" data-send="1">Send</button>`:""}`:`<button class="lnk" type="button" data-sh="${k}">${b}</button>`}</span></div>`;
   const real=S.picks.some(id=>ITEM[id]); $("#wl-share").hidden=!real;
-  $("#wl-share").innerHTML=`<h3>Share my list</h3>${box("partner","Travelling with a partner?","Ask them to make their own list, then compare the two. See what you agree on, and what you don't. They see your trips, never your notes or budget.","Ask my partner")}${box("others","Who else would come?","Invite friends or family who might like to join you.","Invite others")}`;
+  $("#wl-share").innerHTML=`<h3>Share my list</h3>${box("partner","Compare with your spouse or best mate","Ask them to make their own list, then compare the two. See what you agree on, and what you don't. They see your trips, never your notes or budget.","Ask them")}${box("others","Who else would come?","Invite friends or family who might like to join you.","Invite others")}`;
   const c=WITH&&real?compared():null, el=$("#wl-with"); el.hidden=!c; if(!c)return;
   const part=(h,a,n)=>`<div class="li"><span><b>${h}</b><small>${a.length?esc(listed(a)):n}</small></span></div>`;
-  el.innerHTML=`<h3>You and ${esc(WITH.n||"your partner")}</h3><p class="ask">${c.both.length?`You agree on ${c.both.length} ${c.both.length===1?"trip":"trips"}`:"Nothing in common yet"}</p>${part("You both want",c.both,"Nothing yet. Time for a chat.")}${part("Only you",c.me,"Nothing. You want everything they want.")}${part(`Only ${WITH.n?esc(WITH.n):"your partner"}`,c.them,"Nothing. They want everything you want.")}${sharing==="back"?box("back","","",""):`<button class="lnk" type="button" data-sh="back">Send ${esc(WITH.n||"them")} the result</button>`}<button class="lnk" type="button" data-unwith="1">Stop comparing</button>`;
+  el.innerHTML=`<h3>${WITH.n?`You and ${esc(WITH.n)}`:"The two of you"}</h3><p class="ask">${c.both.length?`You agree on ${c.both.length} ${c.both.length===1?"trip":"trips"}`:"Nothing in common yet"}</p>${part("You both want",c.both,"Nothing yet. Time for a chat.")}${part("Only you",c.me,"Nothing. You want everything they want.")}${part(`Only ${WITH.n?esc(WITH.n):"them"}`,c.them,"Nothing. They want everything you want.")}${sharing==="back"?box("back","","",""):`<button class="lnk" type="button" data-sh="back">Send ${esc(WITH.n||"them")} the result</button>`}<button class="lnk" type="button" data-unwith="1">Stop comparing</button>`;
 }
 $("#s-done").addEventListener("click",async e=>{
   const s=e.target.closest("[data-sh]"),cp=e.target.closest("[data-copy]"),sd=e.target.closest("[data-send]");
