@@ -277,6 +277,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
   <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px">Like a dating app for trips</small></h1>
   <div class="count" id="d-count"></div>
   <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b><button type="button" id="snd" aria-pressed="true" aria-label="Sound"></button></p>
+  <p class="hint" id="snd-hint" role="status" style="text-align:center;margin:-3px 0 9px" hidden>Sound is on. Hear nothing? Take your phone off silent.</p>
   <div class="deck" id="deck"></div>
   <div class="tap"><button class="no" data-sw="0">Not for me</button><button class="yes" data-sw="1">Yes please</button></div>
   <button class="btn ghost" id="enough" type="button" style="margin-top:11px"></button>
@@ -536,7 +537,7 @@ const howText=w=>w.how.length<2?((w.cat!=="hosted"||alone(w))&&w.how.length?(w.h
 const multi=(id,f,all,sel,lab)=>`<div class="lb">${lab}</div><div class="chips">${all.map(v=>`<button type="button" class="chip${sel.includes(v)?" on":""}" data-mm="${id}" data-f="${f}" data-v="${v}" aria-pressed="${sel.includes(v)}">${v}</button>`).join("")}</div>`;
 const count=(id,f,v,lab,hint)=>`<div class="cnt"><span><b>${lab}</b>${hint?`<small>${hint}</small>`:""}</span><button type="button" data-ct="${id}" data-f="${f}" data-by="-1" aria-label="Fewer, ${lab}">−</button><em>${v}</em><button type="button" data-ct="${id}" data-f="${f}" data-by="1" aria-label="More, ${lab}">+</button></div>`;
 function drawWhen(){
-  if(S.openWish===null) S.openWish=S.picks[0]||"";
+  if(S.openWish===null) S.openWish="";   /* every trip starts closed */
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
     const line=[it.year&&!m.nohost?it.sub:whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
@@ -604,22 +605,37 @@ const NOES=[
 ];
 function yesTone(c,o,t){ tone(c,o,"triangle",660,665,t,.1,.3); tone(c,o,"triangle",990,995,t+.09,.22,.32); }
 let noN=0;
+/* iPhone: a swipe's pointerup comes before touchend, and only touchend may start sound. So a touch swipe waits for it. */
+let waiting=null, acAt=0;
+function saySwipe(yes,i,touch){ if(!touch){say(yes,i);return;} waiting=[yes,i]; setTimeout(()=>{ if(waiting){const w=waiting;waiting=null;say(w[0],w[1]);} },120); }
+function wake(){
+  if(!soundOn)return;
+  try{
+    /* an iPhone can leave a context stuck (silent switch, a call, started too early), so throw a stuck one away and start again */
+    if(AC&&AC.state!=="running"&&Date.now()-acAt>1000){ const old=AC; AC=null; old.close().catch(()=>{}); }
+    if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); acAt=Date.now(); }
+    if(AC.state!=="running"){ AC.resume(); const s=AC.createBufferSource(); s.buffer=AC.createBuffer(1,1,22050); s.connect(AC.destination); s.start(0); }
+  }catch(e){}
+  if(waiting){const w=waiting;waiting=null;say(w[0],w[1]);}
+}
+document.addEventListener("touchend",wake,{passive:true}); document.addEventListener("click",wake);
 function say(yes,i){
   if(!soundOn)return;
   try{
     const own=VOICE[yes?"yes":"no"]; if(own.length){ const a=new Audio("snd/"+own[i%own.length]); a.play().catch(()=>{}); return; }
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=="running")AC.resume();
-    if(busNow)busNow.gain.setTargetAtTime(0,AC.currentTime,.01);   /* fast swipers: cut the last one short */
+    if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); acAt=Date.now(); } if(AC.state!=="running")AC.resume();
+    if(busNow&&busNow.context===AC)busNow.gain.setTargetAtTime(0,AC.currentTime,.01);   /* fast swipers: cut the last one short */
     const g=AC.createGain(),lp=AC.createBiquadFilter(); lp.type="lowpass";lp.frequency.value=1500; g.gain.value=.7; g.connect(lp);lp.connect(AC.destination); busNow=g;
     const t=AC.currentTime+.03;
-    if(!yes){ if(window.speechSynthesis)speechSynthesis.cancel(); NOES[noN++%NOES.length](AC,g,t); return; }
+    if(!yes){ if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel(); NOES[noN++%NOES.length](AC,g,t); return; }
     yesTone(AC,g,t);
-    if(window.speechSynthesis){ const u=new SpeechSynthesisUtterance(cheer(i)); u.lang="en-AU"; u.rate=1.1; u.pitch=1.35; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    if(window.speechSynthesis){ const u=new SpeechSynthesisUtterance(cheer(i)); u.lang="en-AU"; u.rate=1.1; u.pitch=1.35; if(speechSynthesis.speaking)speechSynthesis.cancel(); speechSynthesis.speak(u); }
   }catch(e){}
 }
 function drawSound(){ const b=$("#snd"); b.setAttribute("aria-pressed",String(soundOn));
   b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${soundOn?'<path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`; }
-$("#snd").onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem("wl-sound",soundOn?"on":"off");}catch(e){} if(!soundOn&&window.speechSynthesis)speechSynthesis.cancel(); drawSound(); };
+$("#snd").onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem("wl-sound",soundOn?"on":"off");}catch(e){} if(!soundOn&&window.speechSynthesis)speechSynthesis.cancel(); drawSound(); say(true,0);
+  const h=$("#snd-hint"); h.hidden=!soundOn; clearTimeout(h.t); h.t=setTimeout(()=>{h.hidden=true;},6000); };
 drawSound();
 function mountDeck(el,items,idx,render,done,pick){
   if(idx>=items.length){ done(); return; }
@@ -633,7 +649,7 @@ function bind(card,pick){
   card.addEventListener("pointerdown",e=>{if(gone)return;down=true;x0=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none";});
   card.addEventListener("pointermove",e=>{if(!down)return;dx=e.clientX-x0;card.style.transform=`translate(${dx}px,0) rotate(${dx*.05}deg)`;y.style.opacity=dx>0?Math.min(dx/80,1):0;n.style.opacity=dx<0?Math.min(-dx/80,1):0;});
   const end=e=>{if(!down)return;down=false;card.style.transition="transform .3s ease,opacity .3s ease";
-    if(e.type==="pointerup"&&Math.abs(dx)>88){gone=true;const yes=dx>0;say(yes,S.pi);card.style.transform=`translate(${yes?520:-520}px,0) rotate(${yes?22:-22}deg)`;card.style.opacity="0";setTimeout(()=>{if(card.isConnected)pick(yes);},180);}
+    if(e.type==="pointerup"&&Math.abs(dx)>88){gone=true;const yes=dx>0;saySwipe(yes,S.pi,e.pointerType==="touch");card.style.transform=`translate(${yes?520:-520}px,0) rotate(${yes?22:-22}deg)`;card.style.opacity="0";setTimeout(()=>{if(card.isConnected)pick(yes);},180);}
     else{card.style.transform="";y.style.opacity=0;n.style.opacity=0;}};
   card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
 }
