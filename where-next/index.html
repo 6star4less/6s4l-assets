@@ -301,6 +301,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 <section class="stage" id="s-sailed">
   <h2>Your cruise lines</h2>
   <p class="sub">Tap a line you have sailed with, or would love to try. Skip the rest.</p>
+  <p class="sub"><b style="color:var(--ink)">This section is optional.</b> Knowing your cruising history, and who you dream of sailing with, helps us when we negotiate with the cruise lines.</p>
   <div class="acc" id="linelist"></div>
   <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text"></div>
   <div class="foot"><div class="count" id="sail-count"></div><button class="btn" id="sail-next">Next</button></div>
@@ -334,7 +335,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
     <select id="f-trade"><option value="">No connection</option><option>Airline staff, current</option><option>Airline staff, retired</option><option>Parent of airline staff</option><option>Friend of airline staff</option><option>Cruise line staff</option><option>Travel agent</option><option>ATC 5</option><option>Other</option></select>
     <p class="hint">You may qualify for special rates.</p></div>
   <button class="consent" id="c-share" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span>
-    <p><b>Put my name forward</b>Tick this and I will pass your name and your message to the cruise lines you want. Leave it and they only ever see numbers, with nothing that identifies you.</p></button>
+    <p><b>Pass my wishes on</b>Tick this and I will pass your wishes and any comments on to the cruise line. I will never share your name, email, phone number or anything else that identifies you. They will simply hear that I have someone interested in a certain cruise on a certain date.<span style="display:block;margin-top:7px;color:var(--muted)">Leave it blank and your answers only count towards my totals.</span></p></button>
   <div class="foot"><p class="err" id="save-err" role="alert" hidden></p><button class="btn" id="save-btn" disabled>Save and see my wish list</button></div>
 </section>
 
@@ -540,7 +541,8 @@ function drawWhen(){
   if(S.openWish===null) S.openWish="";   /* every trip starts closed */
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
-    const line=[it.year&&!m.nohost?it.sub:whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
+    /* ship and dates of a hosted trip show once it is opened, so the closed row just says Hosted */
+    const line=[it.cat==="hosted"&&!m.nohost?((m.own||!it.year)?(it.year?"Hosted or other dates":"Hosted")+(m.years.length||m.months.length?", "+whenText(m.years,m.months):""):"Hosted"):whenText(m.years,m.months),whoText(m)].filter(Boolean).join(". ");
     const body=open?`<div class="more">${riverPick(id)}${it.year?"":multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}${howBox(id,it,m)}
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
