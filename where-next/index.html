@@ -296,6 +296,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 
 <section class="stage on" id="s-deck">
   <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px">My Wish List</small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px">Like a dating app for trips</small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--ink);margin-top:7px">Takes about two minutes. Swipe, sort, save.</small></h1>
+  <p class="sub" id="with-note" style="margin:8px 0 0;color:var(--blue)" hidden></p>
   <div class="count" id="d-count"></div>
   <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b><button type="button" id="snd" aria-pressed="true" aria-label="Sound"></button></p>
   <p class="hint" id="snd-hint" role="status" style="text-align:center;margin:-3px 0 9px" hidden>Sound is on. Hear nothing? Take your phone off silent.</p>
@@ -351,6 +352,8 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
   <div class="summary" id="wl-offers" hidden></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
+  <div class="summary" id="wl-with" hidden></div>
+  <div class="summary" id="wl-share" hidden></div>
   <div class="summary" id="wl-saved-box"><h3>Cruises I have saved</h3><div id="wl-saved"></div><a class="lnk" href="https://www.6star4less.com" target="_blank" rel="noopener">Find more on the price index</a></div>
   <div class="summary"><h3>Lines I want to sail</h3><div id="wl-dream"></div><button class="lnk" type="button" data-ed="s-sailed">Add or change lines</button></div>
   <div class="summary"><h3>My sailing record</h3><div id="wl-sailed"></div><button class="lnk" type="button" data-ed="s-sailed">Update my sailings</button></div>
@@ -744,7 +747,7 @@ function bind(card,pick){
 }
 function placePick(yes){ const p=DECK[S.pi]; if(!p)return; S.seen.push(p.id); if(yes){S.deckYes.push(p.id); if(!S.picks.includes(p.id))S.picks.push(p.id);} S.pi++; drawPlaces(); }
 function drawPlaces(){
-  $("#deck-h").hidden=S.pi>0; $("#top").hidden=S.stage==="s-deck"&&!S.pi;
+  $("#deck-h").hidden=S.pi>0; $("#with-note").hidden=!WITH||S.pi>0; if(WITH)$("#with-note").textContent=`${theirs()} has made a list. Make yours, then see how they compare.`; $("#top").hidden=S.stage==="s-deck"&&!S.pi;
   $("#d-count").textContent=S.pi?`${S.pi+1} of ${DECK.length}`:"";
   $("#enough").textContent=S.pi?"That is enough, show me the list":"Skip straight to the list";
   mountDeck($("#deck"),DECK,S.pi,cardHTML,toList,placePick);
@@ -824,7 +827,7 @@ function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
-  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures",line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?it.month.split(","):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
@@ -925,7 +928,6 @@ async function runCheck(k){
   else if(a.status==="refused"){ said[k]=a.note||"That is all the checks for today. Try again tomorrow."; }
   if(S.stage==="s-done") drawList(payload());
 }
-let inviting="";
 /* Hosted trips keep their own wording, so "to be confirmed" is never lost */
 const tripWhen=w=>{const it=ITEM[w.id];return it&&it.year&&!alone(w)?it.sub:whenText(w.years,w.months);};
 const DATES_TBC=new Set(["h-galapagos"]);
@@ -933,7 +935,39 @@ const DATES_TBC=new Set(["h-galapagos"]);
 const SOLD_OUT=new Set(["h-whisper"]);
 const NEEDS_NUMBERS=new Set(["h-tahiti","h-pitcairn"]);
 const SITE="https://6star4less.github.io/6s4l-assets/where-next/";
-function inviteText(w){ return `I have ${w.name.replace(/^The /,"the ")} on my cruise wish list, ${w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"hosted by Fleet Captain James, ":""}${tripWhen(w)==="No date yet"?"no date yet":tripWhen(w)}. Fancy coming along? Add it to your own wish list with 6 Star 4 Less: ${SITE}`; }
+/* ---------- share: compare with a partner, or invite others ----------
+   The partner link carries trip ids and a first name, after the #, so nothing reaches a server. Never notes, budgets or emails.
+   They see the comparison once their own list is done, on their own phone. */
+let WITH=null, sharing="";
+try{ const h=location.hash.match(/^#with=([a-z0-9,-]+)(?:&n=([^&]*))?/i);
+  if(h){ localStorage.setItem("s6with",JSON.stringify({ids:h[1].split(",").slice(0,80),n:decodeURIComponent(h[2]||"").slice(0,30)})); history.replaceState(null,"",location.pathname); }
+  WITH=JSON.parse(localStorage.getItem("s6with")||"null"); if(!WITH||!Array.isArray(WITH.ids)||!(WITH.ids=WITH.ids.filter(id=>ITEM[id])).length)WITH=null; }catch(e){ WITH=null; }
+const theirs=()=>String(WITH&&WITH.n||"").trim()||"Your partner";
+const listed=a=>a.map(id=>ITEM[id].name).join(", ");
+/* a hosted trip and the same place on other dates count as agreeing */
+const SAME={"h-tahiti":"tahiti","h-whisper":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas","h-greece":"greek"}, same=id=>SAME[id]||id;
+function compared(){ const mine=S.picks.filter(id=>ITEM[id]); const t=WITH.ids.map(same),m=mine.map(same); return {both:mine.filter(id=>t.includes(same(id))),me:mine.filter(id=>!t.includes(same(id))),them:WITH.ids.filter(id=>!m.includes(same(id)))}; }
+function shareText(k){
+  const ids=S.picks.filter(id=>ITEM[id]),me=S.name.trim();
+  if(k==="back"){ const c=compared(); return `I have done my wish list too. ${c.both.length?`We both want: ${listed(c.both)}.`:"We have nothing in common yet."}${c.me.length?` Only me: ${listed(c.me)}.`:""}${c.them.length?` Only you: ${listed(c.them)}.`:""}`; }
+  if(k==="partner")return `I have made my travel wish list. Make yours without peeking at mine, then see what we agree on and what we don't. It takes about two minutes: ${SITE}#with=${ids.join(",")}${me?`&n=${encodeURIComponent(me.split(" ")[0].slice(0,30))}`:""}`;
+  const top=ids.slice(0,3).map(id=>ITEM[id].name.replace(/^The /,"the ")); return `I have been working out where to travel next${top.length?`, and ${top.length>1?top.slice(0,-1).join(", ")+" and "+top[top.length-1]:top[0]} ${top.length>1?"are":"is"} at the top of my list. Fancy joining me? Make`:". Make"} your own wish list with 6 Star 4 Less: ${SITE}`;
+}
+function drawShare(){
+  const box=(k,h,p,b)=>`<div class="li"><span><b>${h}</b><small>${p}</small>${sharing===k?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(shareText(k))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>${navigator.share?` <button class="chip" type="button" data-send="1">Send</button>`:""}`:`<button class="lnk" type="button" data-sh="${k}">${b}</button>`}</span></div>`;
+  const real=S.picks.some(id=>ITEM[id]); $("#wl-share").hidden=!real;
+  $("#wl-share").innerHTML=`<h3>Share my list</h3>${box("partner","Travelling with a partner?","Ask them to make their own list, then compare the two. See what you agree on, and what you don't. They see your trips, never your notes or budget.","Ask my partner")}${box("others","Who else would come?","Invite friends or family who might like to join you.","Invite others")}`;
+  const c=WITH&&real?compared():null, el=$("#wl-with"); el.hidden=!c; if(!c)return;
+  const part=(h,a,n)=>`<div class="li"><span><b>${h}</b><small>${a.length?esc(listed(a)):n}</small></span></div>`;
+  el.innerHTML=`<h3>You and ${esc(WITH.n||"your partner")}</h3><p class="ask">${c.both.length?`You agree on ${c.both.length} ${c.both.length===1?"trip":"trips"}`:"Nothing in common yet"}</p>${part("You both want",c.both,"Nothing yet. Time for a chat.")}${part("Only you",c.me,"Nothing. You want everything they want.")}${part(`Only ${WITH.n?esc(WITH.n):"your partner"}`,c.them,"Nothing. They want everything you want.")}${sharing==="back"?box("back","","",""):`<button class="lnk" type="button" data-sh="back">Send ${esc(WITH.n||"them")} the result</button>`}<button class="lnk" type="button" data-unwith="1">Stop comparing</button>`;
+}
+$("#s-done").addEventListener("click",async e=>{
+  const s=e.target.closest("[data-sh]"),cp=e.target.closest("[data-copy]"),sd=e.target.closest("[data-send]");
+  if(s){ sharing=s.dataset.sh; drawShare(); const i=$("#inv"); if(i)i.focus({preventScroll:true}); }
+  else if(e.target.closest("[data-unwith]")){ WITH=null; sharing=""; try{localStorage.removeItem("s6with");}catch(x){} drawShare(); }
+  else if(sd){ try{ await navigator.share({text:shareText(sharing)}); }catch(x){} }
+  else if(cp){ let ok=false; try{ await navigator.clipboard.writeText(shareText(sharing)); ok=true; }catch(x){ $("#inv").select(); } cp.textContent=ok?"Copied":"Selected, now copy"; }
+});
 function checkBox(w){
   if(w.rank>3)return "";
   if(alone(w))return `<small>I will look for dates that suit you.</small>`;
@@ -950,9 +984,6 @@ function checkBox(w){
   return `<div style="margin-top:10px">${l.map((x,i)=>{const k=w.id+i,on=asked.includes(k);shown[k]=x;return `<div class="li sl"><span><b>${esc(x.ship)}</b><small>${esc(sailText(x))}</small><small>${esc(fareText(x))}${x.why?". "+x.why:""}</small>${said[k]?`<small style="color:var(--${on?"yes":"no"})">${esc(said[k])}</small>`:""}</span>${on?"":`<button class="chip" type="button" data-ask="${k}" ${asked.length>=CHECKS?"disabled":""}>Check cabins</button>`}</div>`;}).join("")}<small>${asked.length>=CHECKS?"That is your three checks for today.":`${CHECKS-asked.length} of ${CHECKS} checks left today.`} Fares are the lowest cabin, per person sharing, checked ${esc(SAIL&&SAIL.built||"")}.</small></div>`;
 }
 $("#wl-trips").addEventListener("click",async e=>{
-  const v=e.target.closest("[data-inv]"),cp=e.target.closest("[data-copy]");
-  if(v){inviting=inviting===v.dataset.inv?"":v.dataset.inv;drawList(payload());return;}
-  if(cp){let ok=false;try{await navigator.clipboard.writeText($("#inv").value);ok=true;}catch(x){$("#inv").select();}cp.textContent=ok?"Copied":"Selected, now copy";return;}
   const c=e.target.closest("[data-chk]"),a=e.target.closest("[data-ask]");if(c)openCheck=c.dataset.chk;else if(a){runCheck(a.dataset.ask);return;}else return;drawList(payload());});
 /* Asked once the list is saved. Offers are sailings with a reason to look: a pick, a special, or a fall this week.
    Two a trip and five in all. If none has a reason, the best fitting sailings show instead, and it says so. */
@@ -975,8 +1006,8 @@ function drawList(p){
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
   else $("#done-sub").textContent=note?note:LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
-  drawOffers(p);
-  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}<button class="lnk" type="button" data-inv="${w.id}">Ask a friend along</button>${inviting===w.id?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(inviteText(w))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
+  drawOffers(p); drawShare();
+  $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   const saved=LIVE?[]:SAMPLE;
   $("#wl-saved").innerHTML=saved.map(c=>{const d=c.now-c.was;return `<div class="li"><span><b>${c.ship}</b><small>${c.line}, ${c.when}, ${c.n} nights</small>${c.cabins?`<small>${c.cabins}</small>`:""}<small>Example only, not a real fare</small></span><span class="fare">US$${num(c.now)}<small class="${d<0?"dn":"up"}">${d<0?"Down":"Up"} $${num(Math.abs(d))} since saved</small></span></div>`;}).join("")||none("Tap the heart on any cruise in the price index and it will show here.");
   const lid=n=>Object.keys(LINE).find(k=>LINE[k].name===n);
@@ -1016,7 +1047,7 @@ function openSaved(o){
   (o.dream_lines||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(x=>{const l=by(x.line);if(!l)return;S.order.push(l.id);S.detail[l.id]={where:x.where||"",years:(x.years||[]).slice(),months:(x.months||[]).slice(),budget:x.budget_aud||"",msg:x.message||""};});
   savedSig=sigNow(); note="This is your saved list. Change anything you like."; drawList(payload()); show("s-done");
 }
-$("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; inviting=""; $$("input,textarea").forEach(i=>i.value=""); drawPlaces(); show("s-deck"); };
+$("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; sharing=""; $$("input,textarea").forEach(i=>i.value=""); drawPlaces(); show("s-deck"); };
 $$(".mock").forEach(e=>e.hidden=LIVE); $("#wl-saved-box").hidden=LIVE;   /* until the hearts on the search page are sent to the script */
 drawPlaces(); show("s-deck");
 try{ const o=location.hash==="#edit"&&JSON.parse(sessionStorage.getItem("s6edit")||"null"); if(o&&OK.test(o.email||""))openSaved(o); }catch(e){ S=fresh(); drawPlaces(); show("s-deck"); }
