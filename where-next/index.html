@@ -85,7 +85,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 /* Next stays on screen however long the page is. Not on the last page, where it would sit over the keyboard. */
 #s-form .foot,#s-when .foot,#s-sailed .foot{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-inline:-16px;padding:11px 16px max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);margin-bottom:-22px}
 #s-form .acc,#s-when .rank,#s-sailed .field{margin-bottom:22px}
-.foot .more{display:none} .foot.low .more{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);border-color:var(--blue);color:#fff} .foot .more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.optl{font:600 12.5px/1.4 Raleway,sans-serif;font-style:normal;color:var(--muted);display:block;margin-top:3px} .foot .more{display:none} .foot.low .more{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);border-color:var(--blue);color:#fff} .foot .more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .foot.low .btn:not(.more){background:transparent;border-color:transparent;box-shadow:none;color:var(--ink);font-size:15px;padding:5px 10px;min-height:0;text-decoration:underline;text-underline-offset:3px}
 .yrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px} .yrs .chip{padding:10px 2px;text-align:center}
 ::placeholder{color:var(--muted);opacity:.8;font-style:italic;font-weight:500}
@@ -369,14 +369,14 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <h2 id="form-h"></h2>
   <p class="sub" id="form-sub"></p>
   <div class="acc" id="acc"></div>
-  <button class="btn ghost" id="more-pics" type="button" style="margin-top:12px" hidden>Show me more pictures</button>
+  <button class="btn ghost" id="more-pics" type="button" style="margin-top:12px" hidden>Show me some pictures</button>
   <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="q-next">Next</button></div>
 </section>
 
 <section class="stage" id="s-when">
   <h2 id="when-h"></h2>
   <div id="when-sub"></div>
-  <p class="sub"><b style="color:var(--ink)">Add more details if you can.</b> The more you tell me, the more likely it is that I can source a deal that closely matches what you want.</p>
+  <p class="sub"><b style="color:var(--ink)">Refine what it is you want. Optional.</b> The more you tell me, the more likely it is that I can source a deal that closely matches what you want.</p>
   <div class="rank" id="whenlist"></div>
   <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="w-next">Next</button></div>
 </section>
@@ -415,6 +415,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <h1 id="wl-title" style="margin-top:3px">My wish list</h1>
   <p class="sub" id="done-sub" role="status" style="margin-bottom:12px"></p>
   <div class="summary life" id="wl-life"><h3>You have created the ultimate to do list for life</h3><p>Well, at least the most enjoyable parts of life.</p><p>This is not a one off. It is a living, breathing thing that will change and evolve as you do.</p><ul><li><b>It is saved.</b> Your private link is in your email, and opens your list on any device.</li><li><b>Keep it alive.</b> Add, change and remove trips whenever you like.</li><li><b>Share it</b> with your loved ones, and the people you holiday with, or would like to.</li></ul><button class="btn" type="button" id="life-share">Share my list</button></div>
+  <div class="summary" id="wl-card"><h3>Want to make it happen?</h3><p style="margin:0 0 12px;font:600 14.5px/1.5 Raleway,sans-serif"><b style="font-weight:800">Vision boards work.</b> Want a free glossy postcard to put up on your fridge? I will send you a glamorous, high quality one.</p><button class="consent" id="c-card" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Yes please, count me in</b><span id="card-say"></span></p></button></div>
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
   <div class="summary" id="wl-offers" hidden></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-focus"></div><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
@@ -543,7 +544,7 @@ const LINE = Object.fromEntries(LINES.map(l=>[l.id,l]));
 const YEARS=["2027","2028","2029","Later"], ANY="Any month", BUDGET=["Under $3,000","$3,000 to $5,000","$5,000 to $10,000","$10,000 to $20,000","Over $20,000"];
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fresh=()=>({stage:"s-start",way:"",lim:0,all:[],fullLines:false,hist:[],picks:[],meta:{},openWish:null,touched:[],open:[],other:"",solo:false,line:"",pi:0,deckYes:[],seen:[],
-  sailed:{},otherLine:"",keen:{},lineGroups:[],openLine:"",offers:"",order:[],detail:{},name:"",email:"",trade:"",share:false,offered:false});
+  sailed:{},otherLine:"",keen:{},lineGroups:[],openLine:"",offers:"",postcard:false,order:[],detail:{},name:"",email:"",trade:"",share:false,offered:false});
 let S=fresh(), busy=false;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -722,7 +723,7 @@ function drawAcc(){
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
   $("#form-sub").textContent=y?`Your ${y===1?"yes is":y+" yeses are"} already ticked. Add more if you like, or just tap next.`:"One is fine. Open a section and tick what you like.";
-  $("#more-pics").hidden=!!S.editing||S.pi>=DECK.length||S.way==="own";
+  $("#more-pics").hidden=!!S.editing||S.seen.length>0||S.pi>0||S.way==="own";   /* only for people who came in by the list and have seen none */
   $("#q-next").textContent=S.editing?"Save changes":t?`Next, with ${t} picked`:"Next";
 }
 $("#acc").addEventListener("click",e=>{
@@ -791,7 +792,7 @@ function drawWhen(){
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
       <label class="lb" for="nt-${id}">My notes</label><textarea id="nt-${id}" data-m="${id}" data-f="note" placeholder="${eg(EG_NOTE,i)}">${esc(m.note)}</textarea></div>`:"";
-    return `<div class="wish"><div class="rankrow"><span class="pos">${i+1}</span><button type="button" class="hd" data-ow="${id}" aria-expanded="${open}"><b>${esc(wname(id))}</b>${line?`<small>${esc(line)}</small>`:""}<u>${open?"Close":"Add more details"}</u></button><span class="mv"><button type="button" data-mv="${i}" data-by="-1" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" data-mv="${i}" data-by="1" ${i<S.picks.length-1?"":"disabled"} aria-label="Move down">↓</button></span></div>${many?soonBtn(id,m.soon):""}${years}${body}</div>`;
+    return `<div class="wish"><div class="rankrow"><span class="pos">${i+1}</span><button type="button" class="hd" data-ow="${id}" aria-expanded="${open}"><b>${esc(wname(id))}</b>${line?`<small>${esc(line)}</small>`:""}<u>${open?"Close":"Refine what it is you want"}</u>${open?"":' <i class="optl">Optional</i>'}</button><span class="mv"><button type="button" data-mv="${i}" data-by="-1" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" data-mv="${i}" data-by="1" ${i<S.picks.length-1?"":"disabled"} aria-label="Move down">↓</button></span></div>${many?soonBtn(id,m.soon):""}${years}${body}</div>`;
   }).join("");
 }
 function touch(id){ if(!S.touched.includes(id))S.touched.push(id); }
@@ -1035,7 +1036,7 @@ function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
-  return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,postcard:S.postcard?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
@@ -1221,8 +1222,11 @@ function saveSoon(){ clearTimeout(soonT); soonT=0; if(sigNow()!==savedSig)pushCh
 $("#wl-trips").addEventListener("click",e=>{ const b=e.target.closest("[data-soon]"); if(!b)return; const id=b.dataset.soon,m=S.meta[id]||(S.meta[id]=blank());
   m.soon=!m.soon; b.setAttribute("aria-pressed",String(m.soon)); b.querySelector("span").textContent=soonText(m.soon); drawFocus(payload()); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); });
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&soonT)saveSoon(); });
+const drawCard=()=>{ $("#c-card").classList.toggle("on",S.postcard); $("#c-card").setAttribute("aria-pressed",String(S.postcard)); $("#card-say").textContent=S.postcard?"You are in. I will be in touch when I am ready to launch this.":"I will be in touch when I am ready to launch this. No address needed now."; };
+$("#c-card").onclick=()=>{ S.postcard=!S.postcard; drawCard(); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); };
 const nm=()=>S.name.trim().replace(/[\s.,;:!]+$/,"");
 function drawList(p){
+  drawCard();
   const num=n=>Number(n).toLocaleString("en-AU"), none=s=>`<p class="hint" style="margin:0">${s}</p>`;
   $("#wl-title").textContent=nm()?`${nm()}’s wish list`:"My wish list";
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
@@ -1258,7 +1262,7 @@ async function pushChanges(){
 /* the private link page hands the saved list over in this tab only, never in the address */
 function openSaved(o){
   S=fresh(); const by=n=>LINES.find(l=>l.name===n);
-  Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
+  Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),postcard:!!Number(o.postcard),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
   (o.wishes||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(w=>{
     if(w.id==="other")S.other=w.name||""; else if(/^own-\d+$/.test(w.id))ownItem(w.id,String(w.name||"My trip")); else if(!ITEM[w.id])return;
     const it=ITEM[w.id]||{cat:"other",year:""},m=blank(),how=w.how||[]; S.picks.push(w.id);
