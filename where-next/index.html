@@ -85,6 +85,8 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 /* Next stays on screen however long the page is. Not on the last page, where it would sit over the keyboard. */
 #s-form .foot,#s-when .foot,#s-sailed .foot{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-inline:-16px;padding:11px 16px max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);margin-bottom:-22px}
 #s-form .acc,#s-when .rank,#s-sailed .field{margin-bottom:22px}
+.foot .more{display:none} .foot.low .more{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);border-color:var(--blue);color:#fff} .foot .more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.foot.low .btn:not(.more){background:transparent;border-color:transparent;box-shadow:none;color:var(--ink);font-size:15px;padding:5px 10px;min-height:0;text-decoration:underline;text-underline-offset:3px}
 .yrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px} .yrs .chip{padding:10px 2px;text-align:center}
 ::placeholder{color:var(--muted);opacity:.8;font-style:italic;font-weight:500}
 
@@ -277,6 +279,8 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 .sec>button svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
 .sec.open>button svg{transform:rotate(180deg)}
 .sec .in{padding:0 12px 14px}
+.sec>button .shx{font:800 13px/1 Raleway,sans-serif;color:var(--blue);order:1} .sec>button .shx:empty{display:none} .sec>button svg{order:2} .sec.open>button svg{stroke:var(--blue)}
+.shut{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:16px;padding:13px;border:1.5px solid var(--blue);border-radius:12px;background:none;color:var(--blue);font:800 14.5px/1.2 Raleway,sans-serif} .shut svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .gh{font:800 10.5px/1 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:13px 4px 8px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--rule);background:none;color:inherit;text-align:left;padding:11px 4px}
 .gh+.opt,.in>.opt:first-child{border-top:0}
@@ -366,7 +370,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <p class="sub" id="form-sub"></p>
   <div class="acc" id="acc"></div>
   <button class="btn ghost" id="more-pics" type="button" style="margin-top:12px" hidden>Show me more pictures</button>
-  <div class="foot"><button class="btn" id="q-next">Next</button></div>
+  <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="q-next">Next</button></div>
 </section>
 
 <section class="stage" id="s-when">
@@ -374,7 +378,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div id="when-sub"></div>
   <p class="sub"><b style="color:var(--ink)">Add more details if you can.</b> The more you tell me, the more likely it is that I can source a deal that closely matches what you want.</p>
   <div class="rank" id="whenlist"></div>
-  <div class="foot"><button class="btn" id="w-next">Next</button></div>
+  <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="w-next">Next</button></div>
 </section>
 
 <section class="stage" id="s-sailed">
@@ -387,12 +391,13 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
     <div class="acc" id="linelist"></div>
     <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text" placeholder="EXAMPLE: Hapag-Lloyd, twice"></div>
   </div>
-  <div class="foot"><div class="count" id="sail-count"></div><button class="btn" id="sail-next">Next</button></div>
+  <div class="foot"><div class="count" id="sail-count"></div><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="sail-next">Next</button></div>
 </section>
 
 <section class="stage" id="s-save">
   <h2>Where do I send it?</h2>
   <p class="sub">I will email your list, the cruises that fit it today, and new matches as they come up. No more than one email a week after that, and you can stop any time.</p>
+  <p class="sub"><b style="color:var(--ink)">Worried about scams? So am I.</b> Rest assured my email will be safe to open. It will be from <b style="color:var(--ink)">james@6star4less.com</b>, and it will never ask for a password or card details.</p>
   <div class="offer" id="browse-offer" hidden><p><b>While you are here</b>Want to flick through a few more ideas? Half a minute.</p><button class="btn ghost" id="go-browse">Show me</button></div>
   <div class="field"><label for="f-name">First name</label><input id="f-name" type="text" placeholder="EXAMPLE: Sue" autocomplete="given-name"></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="EXAMPLE: sue@email.com"></div>
@@ -463,7 +468,7 @@ const CAT = [
   ["Formula 1",[["monaco","Monaco Grand Prix","4 to 6 June 2027","2027","Jun"],["f1","Another Formula 1 race","Melbourne, Singapore, Silverstone and more"]]],
   ["Golf",[["golf","A golf cruise","Play as you sail, 2027 and 2028"],["theopen","The Open, St Andrews","15 to 18 July 2027","2027","Jul"],["ryder","Ryder Cup, Ireland","17 to 19 September 2027","2027","Sep"],["masters","The Masters, Augusta","5 to 11 April 2027","2027","Apr"]]]]},
  {k:"bucket", name:"Other bucket list adventures", eg:"Mountain gorillas, safari, Machu Picchu", groups:[["",[
-  ["gorillas","Mountain gorillas"],["safari","An African safari"],["villas","Luxury villas"],["machu","Machu Picchu"],["vicfalls","Victoria Falls"],["egypt","Egypt and the pyramids"],["maldives","The Maldives"]]]]},
+  ["gorillas","Mountain gorillas"],["safari","An African safari"],["machu","Machu Picchu"],["vicfalls","Victoria Falls"],["egypt","Egypt and the pyramids"],["maldives","The Maldives"]]]]},
  {k:"other", name:"Something else", eg:"Not here? Tell me", groups:[]}
 ];
 const ITEM = {};
@@ -556,6 +561,12 @@ function show(id){
   $("#rail").innerHTML=f.map((x,i)=>`<i class="${i<=at?"done":""}"></i>`).join("");
   window.scrollTo(0,0);
 }
+/* While there is still more below, the big button says so and scrolls. Next takes over at the bottom. */
+function footCheck(){ const f=$(".stage.on .foot"); if(!f||!f.querySelector(".more"))return; const d=document.documentElement, left=d.scrollHeight-innerHeight-scrollY; f.classList.toggle("low",left>(f.classList.contains("low")?70:130)); }
+addEventListener("scroll",footCheck,{passive:true}); addEventListener("resize",footCheck);
+{ const ro=new ResizeObserver(footCheck); ro.observe(document.body); $$(".stage").forEach(x=>ro.observe(x)); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-shut]"); if(!b)return; const h=b.closest(".sec").firstElementChild, q=h.dataset.sec?`[data-sec="${h.dataset.sec}"]`:`[data-lg="${h.dataset.lg}"]`; h.click(); const n=$(q); if(n)scrollTo(0,Math.max(0,n.getBoundingClientRect().top+scrollY-70)); });
+$$(".foot .more").forEach(b=>b.onclick=()=>scrollBy({top:innerHeight*.7,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 function go(id){ if(S.stage!==id) S.hist.push(S.stage); show(id); }
 $("#back").onclick=()=>{
   if(S.stage==="s-deck"&&S.pi>(S.lim>FIRST?FIRST:0)){ land(); undoCard(); return; }   /* on the pictures, Back takes back the last swipe */
@@ -706,7 +717,7 @@ function drawAcc(){
       : c.k==="hosted"
       ? (([its,btn])=>`${BK?`<div class="bkin">${bkSVG(2)}<span><b>The threshold bucket. Jump in.</b>Most hosted trips need enough people to make them happen. Tick one and you are in its bucket. The more people who jump in, the closer it gets.</span></div>`:""}<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell hc"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b>${hFits(i[0])?'<small style="color:var(--blue);font-weight:700">Matches your picks</small>':""}<small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
       : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
-    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small${c.k==="hosted"&&Object.keys(HMATCH).some(hFits)?' style="color:var(--blue);font-weight:700"':""}>${(h=>c.k==="hosted"&&h?`Potentially ${h} that match${h===1?"es":""} what you have selected so far`:c.eg)(Object.keys(HMATCH).filter(hFits).length)}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small${c.k==="hosted"&&Object.keys(HMATCH).some(hFits)?' style="color:var(--blue);font-weight:700"':""}>${(h=>c.k==="hosted"&&h?`Potentially ${h} that match${h===1?"es":""} what you have selected so far`:c.eg)(Object.keys(HMATCH).filter(hFits).length)}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><i class="shx">${open?"Close":""}</i></button><div class="in"${open?"":" hidden"}>${inner}<button class="shut" type="button" data-shut="1">Close ${c.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button></div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
@@ -966,7 +977,7 @@ const eg=(list,i)=>"EXAMPLE: "+list[i%list.length];
 function paintSail(){
   $("#linelist").innerHTML=GROUPS.map(g=>{
     const open=S.lineGroups.includes(g[0]), ls=LINES.filter(l=>g[2].includes(l.tier)), n=groupCount(g);
-    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineTag(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>Tell me about ${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineTag(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><i class="shx">${open?"Close":""}</i></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineTag(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>Tell me about ${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineTag(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}<button class="shut" type="button" data-shut="1">Close ${g[1]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button></div></div>`;
   }).join("");
   $("#f-otherline").value=S.otherLine; drawQuick(); sailCount();
 }
@@ -1024,7 +1035,7 @@ function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
-  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
@@ -1145,7 +1156,7 @@ const listed=a=>a.map(id=>ITEM[id].name).join(", ");
 const SAME={"h-myanmar":"seasia","h-japan":"japan","h-tahiti":"tahiti","h-whisper":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas","h-greece":"greek"}, same=id=>SAME[id]||id;
 function compared(){ const mine=S.picks.filter(id=>ITEM[id]); const t=WITH.ids.map(same),m=mine.map(same); return {both:mine.filter(id=>t.includes(same(id))),me:mine.filter(id=>!t.includes(same(id))),them:WITH.ids.filter(id=>!m.includes(same(id)))}; }
 function shareText(k){
-  const ids=S.picks.filter(id=>ITEM[id]),me=S.name.trim();
+  const ids=S.picks.filter(id=>ITEM[id]),me=nm();
   if(k==="back"){ const c=compared(); return `I have done my wish list too. ${c.both.length?`We both want: ${listed(c.both)}.`:"We have nothing in common yet."}${c.me.length?` Only me: ${listed(c.me)}.`:""}${c.them.length?` Only you: ${listed(c.them)}.`:""}`; }
   if(k==="partner")return `I have made my travel wish list. Make yours without peeking at mine, then see what we agree on and what we don't. It takes about two minutes: ${SITE}#with=${ids.join(",")}${me?`&n=${encodeURIComponent(me.split(" ")[0].slice(0,30))}`:""}`;
   const top=ids.slice(0,3).map(id=>ITEM[id].name.replace(/^The /,"the ")); return `I have been working out where to travel next${top.length?`, and ${top.length>1?top.slice(0,-1).join(", ")+" and "+top[top.length-1]:top[0]} ${top.length>1?"are":"is"} at the top of my list. Fancy joining me? Make`:". Make"} your own wish list with 6 Star 4 Less: ${SITE}`;
@@ -1210,9 +1221,10 @@ function saveSoon(){ clearTimeout(soonT); soonT=0; if(sigNow()!==savedSig)pushCh
 $("#wl-trips").addEventListener("click",e=>{ const b=e.target.closest("[data-soon]"); if(!b)return; const id=b.dataset.soon,m=S.meta[id]||(S.meta[id]=blank());
   m.soon=!m.soon; b.setAttribute("aria-pressed",String(m.soon)); b.querySelector("span").textContent=soonText(m.soon); drawFocus(payload()); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); });
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&soonT)saveSoon(); });
+const nm=()=>S.name.trim().replace(/[\s.,;:!]+$/,"");
 function drawList(p){
   const num=n=>Number(n).toLocaleString("en-AU"), none=s=>`<p class="hint" style="margin:0">${s}</p>`;
-  $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
+  $("#wl-title").textContent=nm()?`${nm()}’s wish list`:"My wish list";
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
   else $("#done-sub").textContent=note?note:LIVE?(mailed?"You have put it out there to the universe. Now let us make it happen. Your list is saved, so check your email for your private link and what fits your list today. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
