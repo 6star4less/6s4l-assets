@@ -125,6 +125,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .showall{display:block;width:100%;margin:12px 0 2px;padding:11px;border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);color:var(--blue);font:700 14px/1.3 Raleway,sans-serif;cursor:pointer}
 .bk{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:700 12.5px/1.3 Raleway,sans-serif;color:var(--ink)} .bk svg{width:34px;height:36px;flex:none;overflow:visible} .bk .w{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round} .bk .f{fill:var(--blue)} .bk .k{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .cell.hc{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start} .cell.hc .pic+*{margin-top:auto} .cell.hc .bk{padding-top:8px;min-height:45px;width:100%}
+.swipe .cap .noinfo{display:block;height:34px}
 .pic:focus-visible{outline:none} .pic:focus-visible .ph2{outline-color:var(--blue)}
 .bkin{display:flex;gap:12px;align-items:center;background:#F4F7FC;border-radius:12px;padding:12px 14px;margin:2px 0 14px;font:600 13px/1.45 Raleway,sans-serif;color:var(--muted)} .bkin b{display:block;color:var(--ink);font-size:14.5px;font-weight:800;margin-bottom:2px} .bkin svg{width:44px;height:47px;flex:none;overflow:visible} .bkin .w{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round} .bkin .f{fill:var(--blue)}
 .bk.big{gap:13px;margin:14px 0 2px;font-size:15px} .bk.big svg{width:58px;height:62px} .bk.big small{display:block;font:600 13px/1.45 Raleway,sans-serif;color:var(--muted);margin-top:2px}
@@ -327,11 +328,11 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 <div class="top" id="top" hidden><button class="back" id="back" type="button">Back</button><div class="rail" id="rail"></div></div>
 
 <section class="stage on" id="s-start">
-  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish List Generator</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, for trips not tricks.</span></small></h1>
+  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish list. Vision board. Make it happen.</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, for trips not tricks.</span></small></h1>
   <p class="sub" id="with-note" style="margin:8px 0 0;color:var(--blue)" hidden></p>
   <div class="fan" id="fan" aria-hidden="true"></div>
   <p class="ask" style="margin:16px 0 10px">How would you like to start?</p>
-  <button class="way main" type="button" data-start="pics"><b>I’d like some visual inspiration</b><small>Swipe through ten ideas. About a minute.</small></button>
+  <button class="way main" type="button" data-start="pics"><b>I’d like some visual inspiration</b><small>Swipe through some ideas. About a minute.</small></button>
   <button class="way" type="button" data-start="list"><b>I’d like a simple list</b><small>Tick the ones you like.</small></button>
   <button class="way" type="button" data-start="own"><b>I know what I want</b><small>Type in one cruise or one trip. 30 seconds.</small></button>
   <div class="note mock" style="margin-top:14px"><b>Mockup</b>Nothing you enter here is saved.</div>
@@ -449,7 +450,7 @@ const CAT = [
   ["h-myanmar","Myanmar, Malaysia and Thailand","Azamara Pursuit, 23 October to 4 November 2028, round trip from Singapore","2028","Oct,Nov"],
   ["h-anywhere","Anywhere with Captain James","Tell me first when you plan the next one"]]]]},
  {k:"cruise", name:"Cruises", eg:"The Med, Tahiti, Antarctica, rivers", groups:[
-  ["Ocean",[["med","The Mediterranean"],["greek","The Greek Islands"],["croatia","Croatia and the Adriatic"],["norway","Norway and the fjords"],["neurope","Northern Europe and the British Isles"],["japan","Japan"],["seasia","South East Asia"],["ausnz","Australia and New Zealand"],["tahiti","Tahiti and the Pacific islands"],["alaska","Alaska"],["caribbean","The Caribbean and Bahamas"],["world","World cruises and grand voyages","Three or four months, unpack once"],["repo","Repositioning voyages","Longer runs between regions, often the best value"],["oe-yacht","Orient Express sailing yacht"]]],
+  ["Ocean",[["med","The Mediterranean"],["yachts","Super yachts","Orient Express, Ritz-Carlton, Four Seasons, Emerald"],["greek","The Greek Islands"],["croatia","Croatia and the Adriatic"],["norway","Norway and the fjords"],["neurope","Northern Europe and the British Isles"],["japan","Japan"],["seasia","South East Asia"],["ausnz","Australia and New Zealand"],["tahiti","Tahiti and the Pacific islands"],["alaska","Alaska"],["caribbean","The Caribbean and Bahamas"],["world","World cruises and grand voyages","Three or four months, unpack once"],["repo","Repositioning voyages","Longer runs between regions, often the best value"],["oe-yacht","Orient Express sailing yacht"]]],
   ["Expedition",[["antarctica","Antarctica"],["southgeorgia","South Georgia and the Falklands"],["galapagos","The Galapagos"],["kimberley","The Kimberley"],["arctic","The Arctic and Svalbard"],["iceland","Iceland and Greenland"],["nlights","Northern lights"],["png","Papua New Guinea"],["raja","Raja Ampat and the Spice Islands"]]],
   ["River",[["euroriver","European rivers"],["xmas","Christmas markets","AmaWaterways, late November and December"],["nile","The Nile"],["mekong","The Mekong"],["amazon","The Amazon"],["zambezi","The Zambezi"]]]]},
  {k:"train", name:"Trains", eg:"Orient Express, Glacier Express, Bernina Express", groups:[["",[
@@ -470,6 +471,8 @@ CAT.forEach(c=>c.groups.forEach(g=>g[1].forEach(i=>{ ITEM[i[0]]={id:i[0],name:i[
 const NOT_JAMES=new Set(["h-danube","h-whisper","h-greece","h-japan","h-myanmar"]);   /* hosts: Debbie Smith on h-japan and h-myanmar, Sheryl Salmon on h-greece, Whisper by the team, no name given yet */
 
 /* Deck cards. Same ids as the list above. */
+const CARD={antarctica:["A polar expedition","Antarctica, ice and more penguins than people"],safari:["An African safari"],med:["A Mediterranean cruise"],vsoe:["Epic trains","The Orient Express, with more on the list"],gorillas:["A gorilla encounter"],
+  tahiti:["A South Pacific escape","Tahiti, blue lagoons and island time"],nile:["A Nile cruise"],galapagos:["A Galapagos adventure","Tortoises, frigatebirds and iguanas"],kimberley:["A Kimberley expedition"],norway:["A Norwegian fjords cruise"],alaska:["Cool Alaska"],xmas:["A Christmas river cruise","Mulled wine, markets and old squares"],seasia:["An Asian spice adventure"],yachts:["Super yachts","Orient Express, Ritz-Carlton, Four Seasons"]};
 const PLACES = [
  ["h-tahiti","hosted","The best cruising in the world, in my book","#0e5a7a","#49b7cd"],
  ["h-whisper","hosted","Moorea, Raiatea, Huahine and Bora Bora in one easy week","#0e5a7a","#49b7cd"],
@@ -487,6 +490,9 @@ const PLACES = [
  ["gorillas","africa","An hour with a family, once in your life","#1d3a24","#4d7a45"],
  ["galapagos","ice","Frigatebirds, tortoises and blue footed boobies","#1b4a52","#4f9a92"],
  ["tahiti","pacific","Lagoons the colour of a swimming pool","#0e5a7a","#49b7cd"],
+ ["alaska","ice","Glaciers, whales and bears, all in one week","#17455a","#4e92a8"],
+ ["seasia","asia","Street food, temples and warm nights","#7a3a1c","#d08c46"],
+ ["yachts","pacific","Orient Express, Ritz-Carlton, Four Seasons, Emerald","#0e2f4f","#3d7ba6"],
  ["med","europe","A different country most mornings","#1d4b86","#5fa3d8"],
  ["xmas","europe","Mulled wine, old squares and the river at the door","#5a1f2b","#b5574f"],
  ["japan","asia","Temples, trains and food worth the flight","#6d2036","#c0617a"],
@@ -499,14 +505,14 @@ const PLACES = [
  ["games","sport","The biggest show in sport, in the California sun","#8a4a22","#d08c46"],
  ["golf","sport","Tee off somewhere new, then sail on to the next course","#1d3a24","#4d7a45"],
  ["norway","europe","Sheer walls, deep water, waterfalls off the rail","#17455a","#4e92a8"]
-].map(p=>({id:p[0],b:p[1],tag:p[2],c:[p[3],p[4]],name:ITEM[p[0]].name,
+].map(p=>({id:p[0],b:p[1],tag:(CARD[p[0]]||[])[1]||p[2],c:[p[3],p[4]],name:(CARD[p[0]]||[])[0]||ITEM[p[0]].name,
   kicker:p[1]==="hosted"?(NOT_JAMES.has(p[0])?"Hosted voyage":"Sail with me"):{cruise:"Cruise",train:"Train",bucket:"Bucket list",sport:"Big sporting event"}[ITEM[p[0]].cat]}));
 
 /* Pictures open the page. Hosted voyages are mixed through, so it reads as ideas and not as a sales run.
    Most people stop early, so what matters most to James sits in the first dozen. */
-/* The first ten are the whole first round. The rest wait behind "Show me more pictures". */
-const FIRST=10, lim=()=>S.lim||FIRST;
-const ORDER="antarctica vsoe med h-tahiti gorillas kimberley h-galapagos safari japan norway h-pitcairn h-anywhere h-shanghai h-danube monaco games h-greece h-japan h-kimberley tahiti h-hongkong golf nile ghan xmas galapagos h-whisper machu".split(" ");
+/* The first thirteen are the whole first round. The rest wait behind "Show me more pictures". */
+const FIRST=13, lim=()=>S.lim||FIRST;
+const ORDER="antarctica safari yachts med vsoe alaska gorillas tahiti xmas nile galapagos seasia kimberley norway h-tahiti h-pitcairn h-galapagos h-anywhere japan h-shanghai h-danube monaco games h-greece h-japan h-kimberley h-hongkong golf ghan h-whisper machu".split(" ");
 const DECK=ORDER.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
 
 /* sell:0 means asked about on the sailed screen, never offered as a dream line. */
@@ -673,7 +679,7 @@ function wantGolf(i){ const x=GOLF[i],m=S.meta.golf||(S.meta.golf=blank()),y=x[1
 
 /* ---------- the list: accordion ---------- */
 /* Each group opens with its first six. The rest sit behind one button, and anything already ticked always shows. */
-const FEW=6, HEAD={"h":["h-tahiti","h-japan","h-pitcairn","h-shanghai","h-galapagos","h-kimberley"],"Ocean":["med","norway","tahiti","japan","alaska","greek"],"Expedition":["antarctica","galapagos","kimberley","arctic","iceland","southgeorgia"]};
+const FEW=6, HEAD={"h":["h-tahiti","h-japan","h-pitcairn","h-shanghai","h-galapagos","h-kimberley"],"Ocean":["med","yachts","norway","tahiti","japan","alaska","greek"],"Expedition":["antarctica","galapagos","kimberley","arctic","iceland","southgeorgia"]};
 function some(k,name,items){
   const key=k+name, h=HEAD[k==="hosted"?"h":name], l=h?h.map(id=>items.find(i=>i[0]===id)).concat(items.filter(i=>!h.includes(i[0]))):items;
   if(l.length<=FEW+1||S.all.includes(key))return [l,""];
@@ -794,7 +800,7 @@ function undoCard(){
 }
 $("#go-browse").onclick=()=>{ S.offered=true; drawPlaces(); go("s-deck"); };
 /* A hosted trip and its region can share a photo until each has its own */
-const PAIR={"h-tahiti":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas"};
+const PAIR={yachts:"oe-yacht","h-tahiti":"tahiti","h-galapagos":"galapagos","h-kimberley":"kimberley","h-danube":"xmas"};
 Object.entries(PAIR).forEach(([a,b])=>{PAIR[b]=a;});
 const photo=id=>IMGS[id]||IMGS[PAIR[id]]||"";
 /* A group shows pictures once at least half its items have a photo. Anything still missing gets a named tile, so nothing looks broken. */
@@ -806,7 +812,7 @@ const face=id=>{const im=photo(id);return `<span class="ph2" style="${im?"":pain
 const paint=c=>`background:radial-gradient(120% 85% at 24% 14%,${c[1]} 0%,transparent 58%),linear-gradient(168deg,${c[1]} 0%,${c[0]} 62%,#070c18 100%)`;
 function cardHTML(p){
   const real=photo(p.id);
-  return `<article class="swipe">${real?`<img src="${real}" alt="">`:`<div class="gen" style="${paint(p.c)}"></div>${LIVE?"":"<span class=\"ph\">Stand-in</span>"}`}<div class="scrim"></div><div class="cap"><span class="kicker">${p.kicker}</span><b>${p.name}</b><small>${p.tag}</small>${p.b==="hosted"?`<small class="when">${ITEM[p.id].sub}</small>`:""}${infoLink(p.id)}</div><span class="stamp y">${cheer(DECK.indexOf(p)).toUpperCase()}</span><span class="stamp n">NOPE</span></article>`;
+  return `<article class="swipe">${real?`<img src="${real}" alt="">`:`<div class="gen" style="${paint(p.c)}"></div>${LIVE?"":"<span class=\"ph\">Stand-in</span>"}`}<div class="scrim"></div><div class="cap"><span class="kicker">${p.kicker}</span><b>${p.name}</b><small>${p.tag}</small>${p.b==="hosted"?`<small class="when">${ITEM[p.id].sub}</small>`:""}${infoLink(p.id)||`<i class="noinfo"></i>`}</div><span class="stamp y">${cheer(DECK.indexOf(p)).toUpperCase()}</span><span class="stamp n">NOPE</span></article>`;
 }
 /* ---------- what just happened: a green tick or a red cross ---------- */
 /* The mark sits on the card they just answered, holds for a moment, then leaves with it, so it can never look like the next picture's answer.
@@ -1199,7 +1205,7 @@ function drawList(p){
   $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
-  else $("#done-sub").textContent=note?note:LIVE?(mailed?"Thank you. Your list is saved. Check your email for your private link and what fits your list today. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
+  else $("#done-sub").textContent=note?note:LIVE?(mailed?"You have put it out there to the universe. Now let us make it happen. Your list is saved, so check your email for your private link and what fits your list today. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
   drawOffers(p); drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
   $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${soonBtn(w.id,w.soon)}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   if(held){const b=$(`[data-soon="${held}"]`);if(b)b.focus({preventScroll:true});}
