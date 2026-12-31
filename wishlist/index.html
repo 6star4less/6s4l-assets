@@ -219,7 +219,8 @@ function wishes(o){
     return '<div class="tr"><i>'+esc(x.rank)+'</i><span><b>'+esc(x.name)+'</b><small>'+esc(join([join([(x.months||[]).join(", "),(x.years||[]).join(" or ")]," "),who,x.budget_aud?"Budget "+x.budget_aud+" each":"",(x.how||[]).length>1?"Hosted or independent":(x.how||[]).length&&(x.cat!=="hosted"||x.how[0]==="Independent")?x.how[0]:""]))+'</small>'+(x.note?'<small class="q">'+esc(x.note)+'</small>':'')+'</span></div>';};
   var all=p.wishes||[],sn=all.filter(function(x){return Number(x.soon);}),rest=all.filter(function(x){return !Number(x.soon);}),box=function(t,a){return a.length?'<h2>'+t+'</h2><div class="card">'+a.map(tr).join("")+'</div>':'';};
   h+=sn.length?box('My short list, next year or two',sn)+box('The rest of my dreams',rest):box('Trips I want',all);
-  if((o.hearts||[]).length)h+='<h2>Cruises I have saved</h2><div class="card">'+o.hearts.map(function(x){return '<div class="tr"><span><b>'+esc(x.ship)+'</b><small>'+esc(join([x.line,day(x.iso)+" "+String(x.iso).slice(0,4),x.nights?x.nights+" nights":""],", "))+'</small></span></div>';}).join("")+'</div>';
+  /* S6-HEARTSYNC: hearts from the website, with today's public fare. Interline ones never show a fare. */
+  if((o.hearts||[]).length)h+='<h2>Cruises I have saved</h2><div class="card">'+o.hearts.map(function(x){return '<div class="tr" data-hk="'+esc(x.key)+'"><span><b>'+esc(x.ship)+'</b><small>'+esc(join([x.line,day(x.iso)+" "+String(x.iso).slice(0,4),x.nights?x.nights+" nights":""],", "))+'</small><small data-fare="1"></small><button type="button" data-hdrop="1" style="all:unset;cursor:pointer;color:#4A78D4;font-size:13px;text-decoration:underline">Remove</button></span></div>';}).join("")+'</div>';
   var kn={};(p.lines||[]).forEach(function(x){kn[x.line]=Number(x.keen)||0;});var dl=(p.dream_lines||[]).filter(function(x){return !(x.line in kn)||kn[x.line]>=3||x.message;});
   if(dl.length)h+='<h2>Lines I want to sail</h2><div class="card">'+dl.map(function(x,i){return '<div class="tr"><i>'+(i+1)+'</i><span><b>'+esc(x.line)+'</b><small>'+esc(join([x.where,join([(x.months||[]).join(", "),(x.years||[]).join(" or ")]," ")]))+'</small>'+(x.message?'<small class="q">'+esc(x.message)+'</small>':'')+'</span></div>';}).join("")+'</div>';
   var n=(p.sailed||[]).reduce(function(a,x){return a+(Number(x.n)||0);},0);
@@ -229,7 +230,13 @@ function wishes(o){
   var can=(p.wishes||[]).length||(p.lines||[]).length, ed=can?'<p><a class="btn" data-edit="1" href="../where-next/#edit">Change my wish list</a></p>':'<p><a class="btn" href="../where-next/">Make my wish list</a></p>';
   el.innerHTML=ed+h+ed; el.hidden=false;
   /* handed to the list page inside this tab, so nothing private goes in the address */
-  el.onclick=function(e){ if(e.target.closest("[data-edit]"))try{ sessionStorage.setItem("s6edit",JSON.stringify(p)); }catch(x){} };
+  if((o.hearts||[]).some(function(x){return !Number(x.il);}))fetch("../search/data.json").then(function(a){return a.json();}).then(function(D){
+    o.hearts.forEach(function(x){ if(Number(x.il))return; var m=null; D.rows.forEach(function(y){if(D.ships[y[1]][1]===x.ship&&y[2]===x.iso&&Number(y[3])===Number(x.nights)&&(!m||y[7]<m[7]))m=y;});
+      var c=[].filter.call(el.querySelectorAll("[data-hk]"),function(z){return z.getAttribute("data-hk")===x.key;})[0]; if(!c)return; var fx=m&&(D.afix||{})[x.ship+"|"+x.iso],n=function(v){return Math.round(v).toLocaleString("en-AU");};
+      c.querySelector("[data-fare]").textContent=m?"From "+(fx?"A$"+n(fx[0]):"US$"+n(m[7])+", about A$"+n(m[7]*D.aud))+" each, checked "+D.built:"Not on this week's index. It may have sailed or sold out, so ask me."; });
+  }).catch(function(){});
+  el.onclick=function(e){ var dr=e.target.closest("[data-hdrop]"); if(dr){ var c=dr.closest("[data-hk]"); c.style.opacity=".4"; jsonp({wheart:1,e:C.e,k:C.k,w:C.w,key:c.getAttribute("data-hk")},function(z){ if(z&&z.ok)c.remove(); else c.style.opacity="1"; }); return; }
+    if(e.target.closest("[data-edit]"))try{ sessionStorage.setItem("s6edit",JSON.stringify(p)); }catch(x){} };
 }
 function render(items){
   if(!items.length){

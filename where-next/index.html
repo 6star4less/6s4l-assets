@@ -117,6 +117,14 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .count{text-align:center;font:700 12px/1 Raleway,sans-serif;color:var(--muted);
   font-variant-numeric:tabular-nums;padding-block:11px 3px}
 
+.fan{display:flex;justify-content:center;height:150px;margin:18px 0 0} .fan img{width:104px;height:138px;object-fit:cover;border-radius:13px;border:3px solid var(--card);box-shadow:0 6px 18px rgba(20,30,60,.22);margin:0 -13px}
+.fan img:nth-child(1){transform:rotate(-8deg) translateY(6px)} .fan img:nth-child(2){z-index:1} .fan img:nth-child(3){transform:rotate(8deg) translateY(6px)}
+.way{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;min-height:64px;border:1.5px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none}
+.way b{display:block;font:800 17px/1.3 Raleway,sans-serif} .way small{display:block;font:600 13.5px/1.4 Raleway,sans-serif;color:var(--muted);margin-top:2px} .way.main{border:2px solid var(--ink)}
+.ownrow{display:flex;gap:10px;align-items:center;border:1.5px solid var(--yes);border-radius:12px;background:var(--card);padding:10px 13px;margin:0 0 9px} .ownrow span{flex:1;min-width:0;font:700 14.5px/1.4 Raleway,sans-serif;overflow-wrap:anywhere} .ownrow .lnk{padding:6px 0;margin:0}
+.showall{display:block;width:100%;margin:12px 0 2px;padding:11px;border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);color:var(--blue);font:700 14px/1.3 Raleway,sans-serif;cursor:pointer}
+.bk{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:700 12.5px/1.3 Raleway,sans-serif;color:var(--ink)} .bk svg{width:34px;height:36px;flex:none;overflow:visible} .bk .w{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round} .bk .f{fill:var(--blue)} .bk .k{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bk.big{gap:13px;margin:14px 0 2px;font-size:15px} .bk.big svg{width:58px;height:62px} .bk.big small{display:block;font:600 13px/1.45 Raleway,sans-serif;color:var(--muted);margin-top:2px}
 .tw .cur{border-right:2px solid var(--blue);margin-right:-2px} .tw .rest{visibility:hidden}
 /* tick or cross over the picture the moment a choice is made */
 .fx{position:absolute;left:50%;top:44%;z-index:30;width:150px;margin:-90px 0 0 -75px;text-align:center;pointer-events:none;opacity:0;color:#fff}
@@ -315,22 +323,44 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 <div class="app">
 <div class="top" id="top" hidden><button class="back" id="back" type="button">Back</button><div class="rail" id="rail"></div></div>
 
-<section class="stage on" id="s-deck">
-  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish List Generator</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, but for trips.</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--ink);margin-top:7px">Takes about two minutes. Swipe, sort, save.</small></h1>
+<section class="stage on" id="s-start">
+  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish List Generator</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, but for trips.</span></small></h1>
   <p class="sub" id="with-note" style="margin:8px 0 0;color:var(--blue)" hidden></p>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+  <p class="ask" style="margin:16px 0 10px">How would you like to start?</p>
+  <button class="way main" type="button" data-start="pics"><b>I’d like some visual inspiration</b><small>Swipe through ten ideas. About a minute.</small></button>
+  <button class="way" type="button" data-start="list"><b>I’d like a simple list</b><small>Tick the ones you like.</small></button>
+  <button class="way" type="button" data-start="own"><b>I know what I want</b><small>Type in one cruise or one trip. 30 seconds.</small></button>
+  <div class="note mock" style="margin-top:14px"><b>Mockup</b>Nothing you enter here is saved.</div>
+</section>
+
+<section class="stage" id="s-own">
+  <h2>What would you like on your list?</h2>
+  <p class="sub">Only the first box is needed. Fill in what you know.</p>
+  <div id="own-list"></div>
+  <div class="field"><label for="o-what">The trip or experience</label><input id="o-what" type="text" maxlength="120" placeholder="EXAMPLE: Mountain gorillas, or Japan in spring"></div>
+  <div class="field"><label for="o-line">Cruise line or ship, if it is a cruise</label><input id="o-line" type="text" maxlength="80" placeholder="EXAMPLE: Silversea, Silver Muse"></div>
+  <div class="field"><label for="o-date">Departure date, if you know it</label><input id="o-date" type="text" maxlength="60" placeholder="EXAMPLE: 15 July 2027, or any time in spring"></div>
+  <div class="field"><span class="lb" style="margin-top:0">Which year?</span><div class="chips" id="o-years"></div></div>
+  <div class="field"><label for="o-note">Anything else I should know?</label><input id="o-note" type="text" maxlength="200" placeholder="EXAMPLE: Balcony, two of us, our 40th anniversary"></div>
+  <p class="err" id="own-err" role="alert" hidden></p>
+  <div class="foot"><button class="btn ghost" id="own-more" type="button" style="margin-bottom:9px">Add another</button><button class="btn" id="own-next" type="button">Next</button></div>
+</section>
+
+<section class="stage" id="s-deck">
   <div class="count" id="d-count"></div>
   <p class="swhint">Swipe <b class="y">right for yes</b>, <b class="n">left for no</b><button type="button" id="snd" aria-pressed="true" aria-label="Sound"></button></p>
   <p class="hint" id="snd-hint" role="status" style="text-align:center;margin:-3px 0 9px" hidden>Sound is on. Hear nothing? Take your phone off silent.</p>
   <div class="deck" id="deck"></div>
   <div class="tap"><button class="no" data-sw="0">Not for me</button><button class="yes" data-sw="1">Yes please</button></div>
   <button class="btn ghost" id="enough" type="button" style="margin-top:11px"></button>
-  <div class="note mock" style="margin-top:14px"><b>Mockup</b>Nothing you enter here is saved.</div>
 </section>
 
 <section class="stage" id="s-form">
   <h2 id="form-h"></h2>
   <p class="sub" id="form-sub"></p>
   <div class="acc" id="acc"></div>
+  <button class="btn ghost" id="more-pics" type="button" style="margin-top:12px" hidden>Show me more pictures</button>
   <div class="foot"><button class="btn" id="q-next">Next</button></div>
 </section>
 
@@ -344,17 +374,20 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 
 <section class="stage" id="s-sailed">
   <h2>Your cruise lines</h2>
-  <p class="sub">Tap a line you have sailed with, or would love to try. Skip the rest.</p>
-  <p class="sub"><b style="color:var(--ink)">This section is optional.</b> Knowing your cruising history, and who you dream of sailing with, helps us when we negotiate with the cruise lines.</p>
-  <button class="btn ghost" id="sail-skip" type="button" style="margin:0 0 14px">Skip this</button>
-  <div class="acc" id="linelist"></div>
-  <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text" placeholder="EXAMPLE: Hapag-Lloyd, twice"></div>
+  <p class="sub"><b style="color:var(--ink)">Just tap one or two</b> you love, or would love to try. That is plenty.</p>
+  <div class="chips" id="quick-lines"></div>
+  <div class="offer" id="lines-offer" style="margin-top:18px"><p><b>Got a minute or two to spare?</b>The more you tell me, the better I can match you with cruises available now or in the future.</p><button class="btn ghost" id="lines-more" type="button">Tell you more</button></div>
+  <div id="lines-full" hidden>
+    <p class="sub" style="margin-top:18px">Open a line to add how often you have sailed with them, how keen you are, or a message.</p>
+    <div class="acc" id="linelist"></div>
+    <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text" placeholder="EXAMPLE: Hapag-Lloyd, twice"></div>
+  </div>
   <div class="foot"><div class="count" id="sail-count"></div><button class="btn" id="sail-next">Next</button></div>
 </section>
 
 <section class="stage" id="s-save">
   <h2>Where do I send it?</h2>
-  <p class="sub">Your list, and anything that matches it as it comes up. You can stop it any time.</p>
+  <p class="sub">I will email your list, the cruises that fit it today, and new matches as they come up. No more than one email a week after that, and you can stop any time.</p>
   <div class="offer" id="browse-offer" hidden><p><b>While you are here</b>Want to flick through a few more ideas? Half a minute.</p><button class="btn ghost" id="go-browse">Show me</button></div>
   <div class="field"><label for="f-name">First name</label><input id="f-name" type="text" placeholder="EXAMPLE: Sue" autocomplete="given-name"></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="EXAMPLE: sue@email.com"></div>
@@ -386,7 +419,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 <dialog id="info" aria-labelledby="info-h"></dialog>
 
 <script>
-const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "ghan": "img/ghan.jpg", "vsoe": "img/vsoe.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg", "alaska": "img/alaska.jpg", "jet": "img/jet.jpg", "ski": "img/ski.jpg", "sport": "img/sport.jpg", "golf": "img/golf.jpg", "balloon": "img/balloon.jpg", "maldives": "img/maldives.jpg", "egypt": "img/egypt.jpg", "vicfalls": "img/vicfalls.jpg", "zambezi": "img/zambezi.jpg", "amazon": "img/amazon.jpg", "euroriver": "img/euroriver.jpg", "nlights": "img/nlights.jpg", "southgeorgia": "img/southgeorgia.jpg", "repo": "img/repo.jpg", "caribbean": "img/caribbean.jpg", "ausnz": "img/ausnz.jpg", "greek": "img/greek.jpg", "line-royal": "img/line-royal.jpg", "line-carnival": "img/line-carnival.jpg", "line-holland": "img/line-holland.jpg", "line-azamara": "img/line-azamara.jpg", "line-oceania": "img/line-oceania.jpg", "line-ncl": "img/line-ncl.jpg", "line-msc": "img/line-msc.jpg", "line-cunard": "img/line-cunard.jpg", "line-princess": "img/line-princess.jpg", "line-celebrity": "img/line-celebrity.jpg", "line-viking": "img/line-viking.jpg", "line-emeraldriver": "img/line-emeraldriver.jpg", "line-uniworld": "img/line-uniworld.jpg", "line-scenicriver": "img/line-scenicriver.jpg", "line-ama": "img/line-ama.jpg", "line-emerald": "img/line-emerald.jpg", "line-seadream": "img/line-seadream.jpg", "line-windstar": "img/line-windstar.jpg", "line-atlas": "img/line-atlas.jpg", "line-ritz": "img/line-ritz.jpg", "line-hx": "img/line-hx.jpg", "line-explora": "img/line-explora.jpg", "line-ponantexp": "img/line-ponantexp.jpg", "line-crystal": "img/line-crystal.jpg", "line-lindblad": "img/line-lindblad.jpg", "line-quark": "img/line-quark.jpg", "line-virgin": "img/line-virgin.jpg", "croatia": "img/croatia.jpg", "neurope": "img/neurope.jpg", "seasia": "img/seasia.jpg", "mekong": "img/mekong.jpg", "arctic": "img/arctic.jpg", "bluetrain": "img/bluetrain.jpg", "rovos": "img/rovos.jpg", "eando": "img/eando.jpg", "andean": "img/andean.jpg", "rocky": "img/rocky.jpg", "indpac": "img/indpac.jpg", "scotsman": "img/scotsman.jpg", "dolcevita": "img/dolcevita.jpg", "oe-yacht": "img/oe-yacht.jpg", "line-oe": "img/line-oe.jpg", "line-seabourn": "img/line-seabourn.jpg", "line-silversea": "img/line-silversea.jpg", "line-regent": "img/line-regent.jpg", "line-scenic": "img/line-scenic.jpg", "line-seabournexp": "img/line-seabournexp.jpg", "line-silverseaexp": "img/line-silverseaexp.jpg", "line-emeraldexp": "img/line-emeraldexp.jpg", "line-scenicexp": "img/line-scenicexp.jpg", "png": "img/png.jpg", "iceland": "img/iceland.jpg", "world": "img/world.jpg", "raja": "img/raja.jpg", "line-ponant": "img/line-ponant.jpg", "line-fourseasons": "img/line-fourseasons.jpg", "line-aman": "img/line-aman.jpg", "h-greece": "img/h-greece.jpg", "h-whisper": "img/h-whisper.jpg", "monaco": "img/monaco.jpg", "games": "img/games.jpg", "masters": "img/masters.jpg", "wimbledon": "img/wimbledon.jpg", "theopen": "img/theopen.jpg", "ryder": "img/ryder.jpg", "rwc": "img/rwc.jpg", "f1": "img/f1.jpg", "h-japan": "img/h-japan.jpg", "h-myanmar": "img/h-myanmar.jpg"};
+const IMGS = {"antarctica": "img/antarctica.jpg", "kimberley": "img/kimberley.jpg", "gorillas": "img/gorillas.jpg", "machu": "img/machu.jpg", "safari": "img/safari.jpg", "nile": "img/nile.jpg", "norway": "img/norway.jpg", "japan": "img/japan.jpg", "xmas": "img/xmas.jpg", "med": "img/med.jpg", "h-tahiti": "img/h-tahiti.jpg", "galapagos": "img/galapagos.jpg", "h-danube": "img/h-danube.jpg", "h-hongkong": "img/h-hongkong.jpg", "h-shanghai": "img/h-shanghai.jpg", "h-pitcairn": "img/h-pitcairn.jpg", "tahiti": "img/tahiti.jpg", "ghan": "img/ghan.jpg", "vsoe": "img/vsoe.jpg", "h-anywhere": "img/h-anywhere.jpg", "h-galapagos": "img/h-galapagos.jpg", "h-kimberley": "img/h-kimberley.jpg", "alaska": "img/alaska.jpg", "jet": "img/jet.jpg", "ski": "img/ski.jpg", "sport": "img/sport.jpg", "golf": "img/golf.jpg", "balloon": "img/balloon.jpg", "maldives": "img/maldives.jpg", "egypt": "img/egypt.jpg", "vicfalls": "img/vicfalls.jpg", "zambezi": "img/zambezi.jpg", "amazon": "img/amazon.jpg", "euroriver": "img/euroriver.jpg", "nlights": "img/nlights.jpg", "southgeorgia": "img/southgeorgia.jpg", "repo": "img/repo.jpg", "caribbean": "img/caribbean.jpg", "ausnz": "img/ausnz.jpg", "greek": "img/greek.jpg", "line-royal": "img/line-royal.jpg", "line-carnival": "img/line-carnival.jpg", "line-holland": "img/line-holland.jpg", "line-azamara": "img/line-azamara.jpg", "line-oceania": "img/line-oceania.jpg", "line-ncl": "img/line-ncl.jpg", "line-msc": "img/line-msc.jpg", "line-cunard": "img/line-cunard.jpg", "line-princess": "img/line-princess.jpg", "line-celebrity": "img/line-celebrity.jpg", "line-viking": "img/line-viking.jpg", "line-emeraldriver": "img/line-emeraldriver.jpg", "line-uniworld": "img/line-uniworld.jpg", "line-scenicriver": "img/line-scenicriver.jpg", "line-ama": "img/line-ama.jpg", "line-emerald": "img/line-emerald.jpg", "line-seadream": "img/line-seadream.jpg", "line-windstar": "img/line-windstar.jpg", "line-atlas": "img/line-atlas.jpg", "line-ritz": "img/line-ritz.jpg", "line-hx": "img/line-hx.jpg", "line-explora": "img/line-explora.jpg", "line-ponantexp": "img/line-ponantexp.jpg", "line-crystal": "img/line-crystal.jpg", "line-lindblad": "img/line-lindblad.jpg", "line-quark": "img/line-quark.jpg", "line-virgin": "img/line-virgin.jpg", "croatia": "img/croatia.jpg", "neurope": "img/neurope.jpg", "seasia": "img/seasia.jpg", "mekong": "img/mekong.jpg", "arctic": "img/arctic.jpg", "bluetrain": "img/bluetrain.jpg", "rovos": "img/rovos.jpg", "eando": "img/eando.jpg", "andean": "img/andean.jpg", "rocky": "img/rocky.jpg", "indpac": "img/indpac.jpg", "scotsman": "img/scotsman.jpg", "dolcevita": "img/dolcevita.jpg", "oe-yacht": "img/oe-yacht.jpg", "line-oe": "img/line-oe.jpg", "line-seabourn": "img/line-seabourn.jpg", "line-silversea": "img/line-silversea.jpg", "line-regent": "img/line-regent.jpg", "line-scenic": "img/line-scenic.jpg", "line-seabournexp": "img/line-seabournexp.jpg", "line-silverseaexp": "img/line-silverseaexp.jpg", "line-emeraldexp": "img/line-emeraldexp.jpg", "line-scenicexp": "img/line-scenicexp.jpg", "png": "img/png.jpg", "iceland": "img/iceland.jpg", "world": "img/world.jpg", "raja": "img/raja.jpg", "line-ponant": "img/line-ponant.jpg", "line-fourseasons": "img/line-fourseasons.jpg", "line-aman": "img/line-aman.jpg", "h-greece": "img/h-greece.jpg", "h-whisper": "img/h-whisper.jpg", "monaco": "img/monaco.jpg", "games": "img/games.jpg", "masters": "img/masters.jpg", "wimbledon": "img/wimbledon.jpg", "theopen": "img/theopen.jpg", "ryder": "img/ryder.jpg", "rwc": "img/rwc.jpg", "f1": "img/f1.jpg", "h-japan": "img/h-japan.jpg", "h-myanmar": "img/h-myanmar.jpg", "bernina": "img/bernina.jpg", "glacier": "img/glacier.jpg"};
 /* Set to the Apps Script /exec address for the live page. Empty means mockup: nothing is sent. */
 const POST_URL = "https://script.google.com/macros/s/AKfycbyv7xT2j1bM6QDyDUiOwkM-MWs8dij4KIOGrJlBYOrYbscEC9w5iYWtmwl9qugxaCTsaQ/exec";
 const LIVE = POST_URL !== "";
@@ -412,18 +445,19 @@ const CAT = [
   ["h-greece","Greece intensive","Azamara Onward, Venice to Athens, 17 to 27 September 2028","2028","Sep"],
   ["h-myanmar","Myanmar, Malaysia and Thailand","Azamara Pursuit, 23 October to 4 November 2028, round trip from Singapore","2028","Oct,Nov"],
   ["h-anywhere","Anywhere with Captain James","Tell me first when you plan the next one"]]]]},
- {k:"cruise", name:"Cruises", eg:"The Med, Tahiti, Antarctica, European rivers", groups:[
+ {k:"cruise", name:"Cruises", eg:"The Med, Tahiti, Antarctica, rivers", groups:[
   ["Ocean",[["med","The Mediterranean"],["greek","The Greek Islands"],["croatia","Croatia and the Adriatic"],["norway","Norway and the fjords"],["neurope","Northern Europe and the British Isles"],["japan","Japan"],["seasia","South East Asia"],["ausnz","Australia and New Zealand"],["tahiti","Tahiti and the Pacific islands"],["alaska","Alaska"],["caribbean","The Caribbean and Bahamas"],["world","World cruises and grand voyages","Three or four months, unpack once"],["repo","Repositioning voyages","Longer runs between regions, often the best value"],["oe-yacht","Orient Express sailing yacht"]]],
   ["Expedition",[["antarctica","Antarctica"],["southgeorgia","South Georgia and the Falklands"],["galapagos","The Galapagos"],["kimberley","The Kimberley"],["arctic","The Arctic and Svalbard"],["iceland","Iceland and Greenland"],["nlights","Northern lights"],["png","Papua New Guinea"],["raja","Raja Ampat and the Spice Islands"]]],
   ["River",[["euroriver","European rivers"],["xmas","Christmas markets","AmaWaterways, late November and December"],["nile","The Nile"],["mekong","The Mekong"],["amazon","The Amazon"],["zambezi","The Zambezi"]]]]},
- {k:"train", name:"Trains", eg:"Orient Express, the Ghan, Rocky Mountaineer", groups:[["",[
-  ["vsoe","Venice Simplon Orient Express"],["ghan","The Ghan"],["bluetrain","The Blue Train"],["rovos","Rovos Rail"],["eando","Eastern and Oriental Express"],["andean","Andean Explorer"],["dolcevita","La Dolce Vita Orient Express"],["scotsman","Royal Scotsman"],["indpac","Indian Pacific"],["rocky","Rocky Mountaineer"]]]]},
+ {k:"train", name:"Trains", eg:"Orient Express, Glacier Express, Bernina Express", groups:[["",[
+  ["vsoe","Venice Simplon Orient Express"],["glacier","Glacier Express"],["bernina","Bernina Express"],["rocky","Rocky Mountaineer"],["ghan","The Ghan"],["rovos","Rovos Rail"],
+  ["bluetrain","The Blue Train"],["eando","Eastern and Oriental Express"],["andean","Andean Explorer"],["dolcevita","La Dolce Vita Orient Express"],["scotsman","Royal Scotsman"],["indpac","Indian Pacific"]]]]},
  {k:"sport", name:"Big sporting events", eg:"Formula 1, golf, Los Angeles 2028, Wimbledon, rugby", groups:[
   ["The big ones",[["games","Los Angeles Summer Games","14 to 30 July 2028","2028","Jul"],["wimbledon","Wimbledon","28 June to 11 July 2027","2027","Jun,Jul"],["rwc","Rugby World Cup, Australia","1 October to 13 November 2027","2027","Oct,Nov"],["sport","Another big sporting event","Super Bowl, Kentucky Derby, French Open"]]],
   ["Formula 1",[["monaco","Monaco Grand Prix","4 to 6 June 2027","2027","Jun"],["f1","Another Formula 1 race","Melbourne, Singapore, Silverstone and more"]]],
   ["Golf",[["golf","A golf cruise","Play as you sail, 2027 and 2028"],["theopen","The Open, St Andrews","15 to 18 July 2027","2027","Jul"],["ryder","Ryder Cup, Ireland","17 to 19 September 2027","2027","Sep"],["masters","The Masters, Augusta","5 to 11 April 2027","2027","Apr"]]]]},
  {k:"bucket", name:"Other bucket list adventures", eg:"Mountain gorillas, safari, Machu Picchu", groups:[["",[
-  ["gorillas","Mountain gorillas"],["safari","An African safari"],["machu","Machu Picchu"],["vicfalls","Victoria Falls"],["egypt","Egypt and the pyramids"],["maldives","The Maldives"]]]]},
+  ["gorillas","Mountain gorillas"],["safari","An African safari"],["villas","Luxury villas"],["machu","Machu Picchu"],["vicfalls","Victoria Falls"],["egypt","Egypt and the pyramids"],["maldives","The Maldives"]]]]},
  {k:"other", name:"Something else", eg:"Not here? Tell me", groups:[]}
 ];
 const ITEM = {};
@@ -467,7 +501,9 @@ const PLACES = [
 
 /* Pictures open the page. Hosted voyages are mixed through, so it reads as ideas and not as a sales run.
    Most people stop early, so what matters most to James sits in the first dozen. */
-const ORDER="antarctica h-tahiti gorillas med h-pitcairn kimberley vsoe h-shanghai h-anywhere safari h-danube monaco japan h-galapagos games norway h-greece h-japan h-kimberley tahiti h-hongkong golf nile ghan xmas galapagos h-whisper machu".split(" ");
+/* The first ten are the whole first round. The rest wait behind "Show me more pictures". */
+const FIRST=10, lim=()=>S.lim||FIRST;
+const ORDER="antarctica h-tahiti gorillas med h-galapagos vsoe kimberley h-pitcairn safari h-anywhere h-shanghai h-danube monaco japan games norway h-greece h-japan h-kimberley tahiti h-hongkong golf nile ghan xmas galapagos h-whisper machu".split(" ");
 const DECK=ORDER.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
 
 /* sell:0 means asked about on the sailed screen, never offered as a dream line. */
@@ -490,7 +526,7 @@ const LINE = Object.fromEntries(LINES.map(l=>[l.id,l]));
 
 const YEARS=["2027","2028","2029","Later"], ANY="Any month", BUDGET=["Under $3,000","$3,000 to $5,000","$5,000 to $10,000","$10,000 to $20,000","Over $20,000"];
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fresh=()=>({stage:"s-deck",hist:[],picks:[],meta:{},openWish:null,touched:[],open:["hosted"],other:"",solo:false,line:"",pi:0,deckYes:[],seen:[],
+const fresh=()=>({stage:"s-start",way:"",lim:0,all:[],fullLines:false,hist:[],picks:[],meta:{},openWish:null,touched:[],open:[],other:"",solo:false,line:"",pi:0,deckYes:[],seen:[],
   sailed:{},otherLine:"",keen:{},lineGroups:[],openLine:"",offers:"",order:[],detail:{},name:"",email:"",trade:"",share:false,offered:false});
 let S=fresh(), busy=false;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -501,25 +537,25 @@ const TICK='<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg>';
 const FLOW=["s-deck","s-form","s-when","s-sailed","s-save"];
 function show(id){
   S.stage=id; $$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));
-  const f=FLOW, at=f.indexOf(id);
+  const f=FLOW, at=id==="s-own"?1:f.indexOf(id);
   const E=!!S.editing;
-  $("#q-next").textContent=E?"Save changes":$("#q-next").textContent; $("#w-next").textContent=$("#sail-next").textContent=E?"Save changes":"Next"; $("#save-btn").textContent=E?"Save changes":"Save and see my wish list";
-  $("#rail").style.visibility=E?"hidden":""; $("#sail-skip").hidden=E;
-  $("#top").hidden = id==="s-done"||(id==="s-deck"&&!S.pi);
+  $("#q-next").textContent=E?"Save changes":$("#q-next").textContent; $("#w-next").textContent=E?"Save changes":"Next"; $("#save-btn").textContent=E?"Save changes":"Save and see my wish list";
+  $("#rail").style.visibility=E?"hidden":"";
+  $("#top").hidden = id==="s-done"||id==="s-start";
   $("#rail").innerHTML=f.map((x,i)=>`<i class="${i<=at?"done":""}"></i>`).join("");
   window.scrollTo(0,0);
 }
 function go(id){ if(S.stage!==id) S.hist.push(S.stage); show(id); }
 $("#back").onclick=()=>{
-  if(S.stage==="s-deck"){ land(); undoCard(); return; }   /* on the pictures, Back takes back the last swipe */
-  const p=S.hist.pop()||"s-deck";
+  if(S.stage==="s-deck"&&S.pi>(S.lim>FIRST?FIRST:0)){ land(); undoCard(); return; }   /* on the pictures, Back takes back the last swipe */
+  const p=S.hist.pop()||"s-start";
   if(p==="s-done"){ if(S.stage==="s-save"&&!OK.test(S.email)){ S.hist=["s-done"]; return; } if(S.stage==="s-sailed")syncOrder(); finishEdit(); return; }
-  if(p==="s-deck"&&S.pi>=DECK.length) undoCard();
+  if(p==="s-deck"&&S.pi>=lim()) undoCard();
   draw(p); show(p);
 };
-function draw(id){ ({"s-deck":drawPlaces,"s-form":drawAcc,"s-when":drawWhen,"s-sailed":paintSail,"s-save":drawSave}[id]||(()=>{}))(); }
+function draw(id){ ({"s-start":drawStart,"s-own":drawOwn,"s-deck":drawPlaces,"s-form":drawAcc,"s-when":drawWhen,"s-sailed":paintSail,"s-save":drawSave}[id]||(()=>{}))(); }
 
-function toList(){ S.open=S.picks.length?[]:["hosted"]; drawAcc(); go("s-form"); }
+function toList(){ S.open=[]; drawAcc(); go("s-form"); }
 
 /* ---------- more info pop ups: hosted voyages, trains and sport ----------
    f: facts, t: a line or two from James, ask: [line, ship, departs, nights] fills in the enquiry form, link: [words, address].
@@ -544,7 +580,7 @@ const INFO={
  antarctica:{f:[["Season","November to March"],["Trip length","From about a week, up to three weeks or more with South Georgia"],["Where from","Mostly Ushuaia, at the foot of South America"]],t:["Zodiac landings, ice and penguins. I have been, and nothing prepares you for it.","My guide covers the detail. The price index shows what every line is charging, checked every week."]},
  southgeorgia:{f:[["Season","November to March"],["Trip length","Usually around three weeks, with the Antarctic Peninsula as well"],["You will see","King penguins in their thousands, elephant seals and Shackleton's grave"]],t:["If you can spare the extra week or so, take it.","Both links below cover South Georgia and the Falklands as well as Antarctica."]},
  galapagos:{f:[["Season","All year"],["Trip length","Usually about a week"],["Good to know","Small ships only, and you go ashore with a naturalist guide"]],t:["Wildlife that has never learned to be afraid of you.","My guide covers the detail. The price index tracks every sailing, month by month."]},
- kimberley:{f:[["Season","The dry, roughly April to October"],["Trip length","Usually 10 nights or so"],["Route","Broome to Darwin, or the reverse"],["The trade","Waterfalls early in the season, whales later on"]],t:["You will probably only cruise the Kimberley once, so it pays to get the ship and the month right.","My guide and price index will help with both."]},
+ kimberley:{f:[["Season","Late May to late October, at its best from June to September"],["Trip length","Usually 10 nights or so"],["Route","Broome to Darwin, or the reverse"],["The trade","Waterfalls early in the season, whales later on"]],t:["You will probably only cruise the Kimberley once, so it pays to get the ship and the month right.","My guide and price index will help with both."]},
  alaska:{f:[["Season","May to September"],["Trip length","Usually a week, longer if you add land"],["Where from","Mostly Vancouver or Seattle"]],t:["Glaciers, whales and bears, and it goes beautifully with the Rocky Mountaineer."]},
  tahiti:{f:[["Season","All year, with the drier months from May to October"],["Trip length","Usually 7 to 11 nights"],["Where from","Mostly round trip from Papeete"]],t:["The best cruising in the world, in my book. Small ship, warm lagoons, nowhere you have to be."]},
 
@@ -557,6 +593,8 @@ const INFO={
  dolcevita:{f:[["Route","Around Italy, mostly from Rome"],["Nights","One to four"],["Goes to","Venice, Tuscany, Portofino, Matera and Sicily, depending on the trip"],["On board","12 deluxe cabins, 18 suites and one signature suite"]],t:["1960s Italian style, long lunches and Italy going by the window. A good way to start or finish a Mediterranean cruise."]},
  scotsman:{f:[["Route","Round trip from Edinburgh"],["Nights","Two to seven"],["Included","Meals, drinks and excursions"],["On board","18 cabins, two dining cars, an observation car and a spa"]],t:["Lochs, castles and a dram by the open deck at the back. It fits neatly with a British Isles cruise."]},
  indpac:{f:[["Route","Sydney to Perth, or the reverse"],["Nights","Three heading west"],["Distance","4,352 km"],["Stops","Broken Hill, Adelaide, Cook and Rawlinna heading west"],["Included","Meals, wines and off train experiences"]],t:["Ocean to ocean, with the whole of the Nullarbor in between."]},
+ glacier:{f:[["Route","Zermatt to St Moritz, or the reverse"],["Time on board","About eight hours, all in daylight"],["You will see","The Matterhorn end of the Alps, the Rhine Gorge and the Landwasser Viaduct"],["Good to know","A day train, not a sleeper. Excellence Class has a window seat for everyone"]],t:["They call it the slowest express train in the world, and that is the whole point.","It pairs beautifully with the Bernina Express, or a river cruise that starts in Basel."]},
+ bernina:{f:[["Route","Chur or St Moritz to Tirano in Italy, or the reverse"],["Time on board","About four hours from Chur"],["You will see","Glaciers, lakes, the Brusio spiral viaduct, then palm trees at the other end"],["Good to know","A day train, not a sleeper"]],t:["Swiss glaciers in the morning, lunch in Italy.","The line itself is World Heritage listed."]},
  rocky:{f:[["Best known route","Vancouver to Lake Louise or Banff, or the reverse"],["Days","Two, all in daylight"],["Overnight","In a hotel at Kamloops, not on the train"],["Other routes","To Jasper, and by way of Whistler"]],t:["No sleeping cars, because you do not want to miss any of it in the dark. It goes beautifully before or after an Alaska cruise from Vancouver."]},
 
  games:{f:[["When","14 to 30 July 2028"],["Where","Los Angeles, California"],["Ways to go","Tickets and hotel, or a cruise either side"]],t:["The biggest show in sport, and rooms will go early. Tell me now and you will hear first."]},
@@ -573,21 +611,32 @@ const INFO={
 /* James's own pages. Every pop up below opens the page he already has, so nothing is written twice.
    DEALS is the month folder of the golf and sport pages: change it when make_golf_sport_pages.py writes a new month. */
 const DEALS="https://6star4less.github.io/6s4l-assets/deals/2026-12/", SITE6="https://www.6star4less.com/";
-const GUIDE={ant:["Read my Antarctica guide",SITE6+"post/antarctic_ultimate_discount_guide"],gal:["Read my Galapagos guide",SITE6+"post/galapagos-cruise-guide-best-discounts"],kim:["Read my Kimberley guide",SITE6+"post/kimberley-guide-best-priced-kimberley-cruises"],ala:["Read my Alaska guide",SITE6+"post/alaska-cruise-guide-all-you-need-to-know"],tah:["Read my Tahiti guide",SITE6+"post/tahiti-the-ultimate-cruise-guide"]};
-const PRICES={ant:["Antarctica price index",SITE6+"antarctica-cruise-deals"],gal:["Galapagos price index",SITE6+"galapagos-price-index"],kim:["Kimberley price index",SITE6+"kimberley-price-index"]};
+const GUIDE={ant:["Read my Antarctica guide",SITE6+"post/antarctic_ultimate_discount_guide"],gal:["Read my Galapagos guide",SITE6+"post/galapagos-guide-best-discounts"],kim:["Read my Kimberley guide",SITE6+"post/kimberley-guide-best-priced-kimberley-cruises"],ala:["Read my Alaska guide",SITE6+"post/alaska-cruise-guide-all-you-need-to-know"],tah:["Read my Tahiti guide",SITE6+"post/tahiti-the-ultimate-cruise-guide"]};
+const PRICES={all:["Lowest prices across all brands",SITE6],ant:["Lowest Antarctica prices, all brands",SITE6+"antarctica-cruise-deals"],gal:["Lowest Galapagos prices, all brands",SITE6+"galapagos-price-index"],kim:["Lowest Kimberley prices, all brands",SITE6+"kimberley-price-index"]};
 const evt=(id,w)=>[[w||"See cruises around this event",DEALS+"sport-calendar.html#"+id],["All sporting events",DEALS+"sport-calendar.html"]], allEvt=[["Sport events calendar",DEALS+"sport-calendar.html"]];
-const MORE={antarctica:[GUIDE.ant,PRICES.ant],southgeorgia:[GUIDE.ant,PRICES.ant],galapagos:[GUIDE.gal,PRICES.gal],"h-galapagos":[GUIDE.gal,PRICES.gal],kimberley:[GUIDE.kim,PRICES.kim],"h-kimberley":[GUIDE.kim,PRICES.kim],alaska:[GUIDE.ala],tahiti:[GUIDE.tah],"h-tahiti":[GUIDE.tah],"h-whisper":[GUIDE.tah],
+const MORE={antarctica:[GUIDE.ant,PRICES.ant],southgeorgia:[GUIDE.ant,PRICES.ant],galapagos:[GUIDE.gal,PRICES.gal],"h-galapagos":[GUIDE.gal,PRICES.gal],kimberley:[GUIDE.kim,PRICES.kim],"h-kimberley":[GUIDE.kim,PRICES.kim],alaska:[GUIDE.ala,PRICES.all],tahiti:[GUIDE.tah,PRICES.all],"h-tahiti":[GUIDE.tah,PRICES.all],"h-whisper":[GUIDE.tah,PRICES.all],
  monaco:evt("monaco-grand-prix","See cruises around this race"),wimbledon:evt("wimbledon"),theopen:evt("the-open"),rwc:evt("rugby-world-cup"),f1:allEvt,games:allEvt,ryder:allEvt,masters:allEvt,sport:allEvt,golf:[["Cruise fares for all 17",DEALS+"golf-cruises.html"]]};
 /* Railbookers luxury rail brochure. The buttons only show once the file itself is live, so pushing or deleting the file is the on and off switch.
    Numbers are the page where each train starts. The Ghan, Indian Pacific, Blue Train and Andean Explorer are not in it. */
-const RAILPDF="../trains/Luxury_Rail_Journeys_2027_2028.pdf", RAIL={vsoe:8,dolcevita:20,scotsman:34,eando:46,rocky:70,rovos:88}; let railOn=false;
+const RAILPDF="../trains/Luxury_Rail_Journeys_2027_2028.pdf", RAIL={vsoe:8,glacier:30,dolcevita:20,scotsman:34,eando:46,rocky:70,rovos:88}; let railOn=false;
 if(LIVE)fetch(RAILPDF,{method:"HEAD"}).then(x=>{railOn=x.ok;}).catch(()=>{});
+/* ---------- the bucket under each hosted voyage ----------
+   Fills from real saved lists only: the script sends a level from 0 to 4 for each trip, never a number, a name or a target.
+   No answer from the script (not deployed yet, or down) and there is simply no bucket. Not on Whisper, sold out, or Anywhere with James. */
+let BK=LIVE?null:{"h-tahiti":3,"h-pitcairn":2,"h-galapagos":1,"h-kimberley":4};
+const BKSAY=["Be the first in","The first drops are in","Filling up nicely","Nearly full","Full. I am on to it"];
+const bkOn=id=>!!BK&&id.startsWith("h-")&&id!=="h-whisper"&&id!=="h-anywhere"&&!!ITEM[id];
+const bkLevel=id=>Math.min(4,Math.max(Number(BK[id])||0,S.picks.includes(id)?1:0));
+function bkSVG(v){ const f=[0,.24,.5,.76,1][v], top=37-25*f, w=y=>5+(y-12)/25*3.5;
+  return `<svg viewBox="0 0 40 42" aria-hidden="true">${f?`<path class="f" d="M${w(top)} ${top}H${40-w(top)}L31.5 37H8.5Z"/>`:""}<path class="w" d="M5 12H35L31.5 37H8.5Z"/><path class="w" d="M6 12C8-1 32-1 34 12"/>${v===4?'<path class="k" d="M13.5 24.5l4.5 4.5 8.500-9"/>':""}</svg>`; }
+const bucket=(id,big)=>!bkOn(id)?"":`<div class="bk${big?" big":""}">${bkSVG(bkLevel(id))}<span>${S.picks.includes(id)&&bkLevel(id)<4?"You are in. ":""}${S.picks.includes(id)&&bkLevel(id)===1?"Bring a friend":BKSAY[bkLevel(id)]}${big?"<small>The fuller the bucket, the stronger my hand when I ask the cruise line for a group deal.</small>":""}</span></div>`;
+if(LIVE)setTimeout(()=>ask({bk:1}).then(a=>{ if(a&&a.ok&&a.b){ BK=a.b; if(S.stage==="s-form")drawAcc(); } }),900);
 const infoLink=id=>INFO[id]?`<button class="lnk inf" type="button" data-info="${id}" aria-label="More info on ${ITEM[id].name}">More info</button>`:"";
 const askUrl=a=>a?`https://www.6star4less.com/form-specific-enquiry?line=${encodeURIComponent(a[0])}&ship=${encodeURIComponent(a[1])}&depart=${encodeURIComponent(a[2])}&nights=${a[3]}&source=wish-list`:"https://www.6star4less.com/general-enquiry-form?source=wish-list";
 function openInfo(id){
   const x=INFO[id],it=ITEM[id],im=photo(id),d=$("#info"),on=S.picks.includes(id),pick=S.stage==="s-deck"||S.stage==="s-form";
   const kick={hosted:NOT_JAMES.has(id)?"Hosted voyage":"Sail with me",train:"Train",sport:"Big sporting event",cruise:"Cruise"}[it.cat]||"";
-  d.innerHTML=`<div class="x"><button type="button" data-shut="1" aria-label="Close">×</button></div>${im?`<img class="im" src="${im}" alt="">`:""}<div class="bd"><span class="kick">${kick}</span><h2 id="info-h">${it.name}</h2><dl>${x.f.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${x.t.map(p=>`<p>${p}</p>`).join("")}${x.golf?golfHTML():""}<div class="go">${pick?`<button type="button" class="btn" data-add="${id}">${on?"Take it off my list":"Add to my list"}</button>`:""}${(MORE[id]||[]).map(l=>`<a class="btn ghost" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}${railOn&&RAIL[id]?`<a class="btn ghost" href="${RAILPDF}#page=${RAIL[id]}" target="_blank" rel="noopener">Luxury rail brochure, page ${RAIL[id]}</a>`:""}${x.link?`<a class="btn ghost" href="${x.link[1]}" target="_blank" rel="noopener">${x.link[0]}</a>`:""}${x.faq?faqLink(x.faq,"btn ghost"):""}<a class="btn ghost" href="${askUrl(x.ask)}" target="_blank" rel="noopener">Ask me about this</a></div></div>`;
+  d.innerHTML=`<div class="x"><button type="button" data-shut="1" aria-label="Close">×</button></div>${im?`<img class="im" src="${im}" alt="">`:""}<div class="bd"><span class="kick">${kick}</span><h2 id="info-h">${it.name}</h2>${bucket(id,1)}<dl>${x.f.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${x.t.map(p=>`<p>${p}</p>`).join("")}${x.golf?golfHTML():""}<div class="go">${pick?`<button type="button" class="btn" data-add="${id}">${on?"Take it off my list":"Add to my list"}</button>`:""}${(MORE[id]||[]).map(l=>`<a class="btn ghost" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}${railOn&&RAIL[id]?`<a class="btn ghost" href="${RAILPDF}#page=${RAIL[id]}" target="_blank" rel="noopener">Luxury rail brochure, page ${RAIL[id]}</a>`:""}${x.link?`<a class="btn ghost" href="${x.link[1]}" target="_blank" rel="noopener">${x.link[0]}</a>`:""}${x.faq?faqLink(x.faq,"btn ghost"):""}<a class="btn ghost" href="${askUrl(x.ask)}" target="_blank" rel="noopener">Ask me about this</a></div></div>`;
   d.querySelectorAll(".gc img").forEach(i=>i.onerror=()=>i.remove());
   d.showModal(); d.scrollTop=0;
 }
@@ -620,31 +669,43 @@ function wantGolf(i){ const x=GOLF[i],m=S.meta.golf||(S.meta.golf=blank()),y=x[1
   if(!S.picks.includes("golf"))S.picks.push("golf"); touch("golf"); m.years=m.years.filter(v=>v!=="No date yet"); if(!m.years.includes(y))m.years.push(y); if(!m.note.includes(s))m.note=[m.note.trim(),s].filter(Boolean).join(". "); }
 
 /* ---------- the list: accordion ---------- */
+/* Each group opens with its first six. The rest sit behind one button, and anything already ticked always shows. */
+const FEW=6, HEAD={"h":["h-tahiti","h-japan","h-pitcairn","h-shanghai","h-galapagos","h-kimberley"],"Ocean":["med","norway","tahiti","japan","alaska","greek"],"Expedition":["antarctica","galapagos","kimberley","arctic","iceland","southgeorgia"]};
+function some(k,name,items){
+  const key=k+name, h=HEAD[k==="hosted"?"h":name], l=h?h.map(id=>items.find(i=>i[0]===id)).concat(items.filter(i=>!h.includes(i[0]))):items;
+  if(l.length<=FEW+1||S.all.includes(key))return [l,""];
+  const show=l.filter((i,n)=>n<FEW||S.picks.includes(i[0])), left=l.length-show.length;
+  return [show,left?`<button class="showall" type="button" data-all="${key}">Show ${left} more</button>`:""];
+}
 function toggle(id){ const i=S.picks.indexOf(id); if(i<0) S.picks.push(id); else S.picks.splice(i,1); }
 function drawAcc(){
   $("#acc").innerHTML=CAT.map(c=>{
-    const n=c.k==="other"?(S.other.trim()?1:0):S.picks.filter(p=>ITEM[p]&&ITEM[p].cat===c.k).length, open=S.open.includes(c.k);
+    const n=c.k==="other"?(S.other.trim()?1:0)+ownIds().length:S.picks.filter(p=>ITEM[p]&&ITEM[p].cat===c.k).length, open=S.open.includes(c.k);
     const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;
     const inner=c.k==="other"
-      ? `<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="EXAMPLE: Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
-         <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" placeholder="EXAMPLE: Seabourn" value="${esc(S.line)}"></div>`
+      ? `${ownIds().map(id=>`<div class="ownrow"><span>${esc(ITEM[id].name)}</span><button class="lnk" type="button" data-pick="${id}">Remove</button></div>`).join("")}<button class="showall" type="button" data-typein="1" style="margin:0 0 10px">Type in a cruise or a trip</button>${S.other.trim()?`<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="EXAMPLE: Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
+         <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" placeholder="EXAMPLE: Seabourn" value="${esc(S.line)}"></div>`:""}`
       : c.k==="hosted"
-      ? `<div class="pics">${c.groups[0][1].map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b><small>${i[2]}</small></button>${infoLink(i[0])}</div>`;}).join("")}</div>`
-      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${g[1].map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:g[1].map(opt).join(""))).join("");
+      ? (([its,btn])=>`<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b><small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
+      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
     return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small>${c.eg}</small></span>${n?`<em>${n} ${c.k==="hosted"?"potential":"picked"}</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
-  $("#form-sub").textContent=y?`Your ${y===1?"yes is":y+" yeses are"} already ticked. Open a section to add more, or tap next.`:"Open anything that interests you and tick as many as you like.";
+  $("#form-sub").textContent=y?`Your ${y===1?"yes is":y+" yeses are"} already ticked. Add more if you like, or just tap next.`:"One is fine. Open a section and tick what you like.";
+  $("#more-pics").hidden=!!S.editing||S.pi>=DECK.length||S.way==="own";
   $("#q-next").textContent=S.editing?"Save changes":t?`Next, with ${t} picked`:"Next";
 }
 $("#acc").addEventListener("click",e=>{
+  const al=e.target.closest("[data-all]");
+  if(al){ S.all.push(al.dataset.all); drawAcc(); return; }
+  if(e.target.closest("[data-typein]")){ drawOwn(); go("s-own"); return; }
   const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"); let f="";
   if(mm){const d=mm.dataset,m=S.meta[d.mm]||(S.meta[d.mm]=blank());touch(d.mm);pickMulti(m.rivers,d.v,soloOf("rivers",d.mm));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
   else if(s){const k=s.dataset.sec,i=S.open.indexOf(k); if(i<0)S.open.push(k); else S.open.splice(i,1); f=`[data-sec="${k}"]`;}
   else if(p){toggle(p.dataset.pick); f=`[data-pick="${p.dataset.pick}"]`;}
   else return;
-  drawAcc(); $("#acc "+f).focus({preventScroll:true});
+  drawAcc(); const el=$("#acc "+f); if(el)el.focus({preventScroll:true});
 });
 $("#acc").addEventListener("input",e=>{ if(e.target.id==="q-other")S.other=e.target.value; if(e.target.id==="q-line")S.line=e.target.value; });
 $("#q-next").onclick=()=>S.editing?finishEdit():afterPicks();
@@ -818,26 +879,62 @@ function bind(card,pick){
 }
 function placePick(yes){ const p=DECK[S.pi]; if(!p)return; S.seen.push(p.id); if(yes){S.deckYes.push(p.id); if(!S.picks.includes(p.id))S.picks.push(p.id);} S.pi++; drawPlaces(); }
 function drawPlaces(){
-  $("#deck-h").hidden=S.pi>0; $("#with-note").hidden=!WITH||S.pi>0; if(WITH)$("#with-note").textContent=`${theirs()} has made a list. Make yours, then see how they compare.`; $("#top").hidden=S.stage==="s-deck"&&!S.pi;
-  $("#d-count").textContent=S.pi?`${S.pi+1} of ${DECK.length}${S.picks.length?`, ${S.picks.length} on your list`:""}`:"";
-  $("#enough").textContent=S.pi?"That is enough, show me the list":"Skip straight to the list";
-  mountDeck($("#deck"),DECK,S.pi,cardHTML,toList,placePick);
+  const a=S.lim>FIRST?FIRST:0,n=lim()-a;
+  $("#d-count").textContent=`${Math.min(S.pi-a+1,n)} of ${n}${S.picks.length?`, ${S.picks.length} on your list`:""}`;
+  $("#enough").textContent="That is enough, show me the list";
+  mountDeck($("#deck"),DECK.slice(0,lim()),S.pi,cardHTML,toList,placePick);
 }
+/* ---------- the front screen: pictures, a list, or type it in ---------- */
+function drawStart(){
+  $("#with-note").hidden=!WITH; if(WITH)$("#with-note").textContent=`${theirs()} has made a list. Make yours, then see how they compare.`;
+  $("#fan").innerHTML=["h-tahiti","antarctica","vsoe"].map(photo).filter(Boolean).map(u=>`<img src="${u}" alt="">`).join("");
+}
+$$("[data-start]").forEach(b=>b.onclick=()=>{ S.way=b.dataset.start; if(S.way==="pics"){drawPlaces();go("s-deck");} else if(S.way==="list")toList(); else {drawOwn();go("s-own");} });
+$("#more-pics").onclick=()=>{ S.lim=DECK.length; S.pi=Math.max(S.pi,S.seen.length?FIRST:0); drawPlaces(); go("s-deck"); };
+/* ---------- type it in: each one is an ordinary trip with an id of its own (own-1, own-2), so it sorts, saves, edits and reports like the rest ---------- */
+let OY=[];
+const ownIds=()=>S.picks.filter(id=>id.startsWith("own-"));
+const ownItem=(id,name)=>ITEM[id]={id,name,sub:"",year:"",month:"",cat:"other"};
+function drawOwn(){
+  $("#o-years").innerHTML=YEARS.map(v=>`<button type="button" class="chip${OY.includes(v)?" on":""}" data-oy="${v}" aria-pressed="${OY.includes(v)}">${v}</button>`).join("");
+  $("#own-list").innerHTML=ownIds().map(id=>`<div class="ownrow"><span>${esc(ITEM[id].name)}</span><button class="lnk" type="button" data-ownx="${id}">Remove</button></div>`).join("");
+  $("#own-next").textContent=S.editing?"Save changes":"Next"; $("#own-err").hidden=true;
+}
+function addOwn(){
+  const v=k=>$("#o-"+k).value.trim().replace(/\s+/g," "), what=v("what"), line=v("line"), date=v("date"), nt=v("note");
+  if(!what&&!line)return !(date||nt||OY.length);
+  let n=1; while(ITEM["own-"+n]&&S.picks.includes("own-"+n))n++;
+  const id="own-"+n, m=blank(), name=[what,line].filter(Boolean).join(", ");
+  ownItem(id,name); m.years=OY.slice(); const yr=(date.match(/\b20(27|28|29)\b/)||[])[0]; if(yr&&!m.years.includes(yr))m.years.push(yr); m.months=MONTHS.filter(x=>new RegExp("\\b"+x,"i").test(date)); m.note=[date?"Departs "+date:"",nt].filter(Boolean).join(". "); if(m.years.some(y=>y==="2027"||y==="2028"))m.soon=true;
+  S.meta[id]=m; S.picks.push(id); touch(id); OY=[]; ["what","line","date","note"].forEach(k=>$("#o-"+k).value=""); drawOwn(); return true;
+}
+const ownErr=s=>{ $("#own-err").textContent=s; $("#own-err").hidden=false; $("#o-what").focus(); };
+$("#s-own").addEventListener("click",e=>{ const y=e.target.closest("[data-oy]"),x=e.target.closest("[data-ownx]");
+  if(y){ pickMulti(OY,y.dataset.oy,""); drawOwn(); $(`[data-oy="${y.dataset.oy}"]`).focus({preventScroll:true}); }
+  else if(x){ S.picks=S.picks.filter(i=>i!==x.dataset.ownx); drawOwn(); } });
+$("#own-more").onclick=()=>{ const n=ownIds().length; if(!addOwn()||ownIds().length===n){ownErr("Tell me what the trip is first.");return;} window.scrollTo(0,0); $("#o-what").focus(); };
+$("#own-next").onclick=()=>{ if(!addOwn()||!(S.editing||ownIds().length)){ownErr("Tell me what you would like, and I will put it on your list.");return;}
+  if(S.editing){finishEdit();return;}
+  if(S.hist.includes("s-form")){ toList(); return; }
+  drawSave(); go("s-save"); };
 $("#enough").onclick=()=>{ land(); if(S.stage==="s-deck")toList(); };
-$$("[data-sw]").forEach(b=>b.onclick=()=>{ land(); if(!DECK[S.pi])return; const y=b.dataset.sw==="1"; say(y,S.pi); answer(y); });
+$$("[data-sw]").forEach(b=>b.onclick=()=>{ land(); if(!DECK[S.pi]||S.pi>=lim())return; const y=b.dataset.sw==="1"; say(y,S.pi); answer(y); });
 
 /* Lines with an ocean and an expedition row are asked about twice. In expedition country the expedition answer counts first. */
 const EXP_REG=new Set(["Antarctica","Arctic & Norway","Galapagos","Kimberley"]);
 const keenFor=(line,region)=>{ const id=lineId(line); return (EXP_REG.has(region)&&S.keen[id+"exp"])||S.keen[id]||0; };
 /* James's own FAQ posts, the same list the price index uses. No post, no link: add the line here when he writes one.
-   None yet: Scenic, Emerald, HX, Ritz-Carlton, SeaDream, Orient Express, Four Seasons, Aman, AmaWaterways, Uniworld, Princess, Virgin, Holland America, Viking, Quark, Lindblad, Carnival, Norwegian, MSC */
-const FAQ={silversea:"silversea",silverseaexp:"silversea",seabourn:"seabourn",seabournexp:"seabourn",oceania:"oceania",regent:"regent",azamara:"azamara",atlas:"atlas",crystal:"crystal",explora:"explora",celebrity:"celebrity",ponant:"ponant",ponantexp:"ponant",windstar:"windstar",cunard:"cunard",royal:"royal-caribbean"};
+   None yet: Scenic, Emerald, HX, Ritz-Carlton, SeaDream, Orient Express, Four Seasons, Aman, AmaWaterways, Uniworld, Princess, Holland America, Viking, Quark, Lindblad, Carnival, Norwegian, MSC */
+const FAQ={silversea:"silversea",silverseaexp:"silversea",seabourn:"seabourn",seabournexp:"seabourn",oceania:"oceania",regent:"regent",azamara:"azamara",atlas:"atlas",crystal:"crystal",explora:"explora",celebrity:"celebrity",ponant:"ponant",ponantexp:"ponant",windstar:"windstar",cunard:"cunard",virgin:"virgin",royal:"royal-caribbean"};
+/* James's own Scenic or Emerald comparison cards, 31 Dec 2026 */
+const SIDE={scenic:"ocean",scenicexp:"ocean",emerald:"ocean",emeraldexp:"ocean",scenicriver:"river",emeraldriver:"river"};
+const sideLink=id=>SIDE[id]?`<a class="lnk" target="_blank" rel="noopener" href="cards/scenic-or-emerald-${SIDE[id]}.jpg">Scenic or Emerald, side by side</a>`:"";
 const faqLink=(id,cls)=>FAQ[id]?`<a class="${cls}" target="_blank" rel="noopener" href="https://www.6star4less.com/post/${FAQ[id]}-faqs-all-you-need-to-know">Read my ${LINE[id].name.replace(/ (ocean|expedition)$/,"")} FAQs</a>`:"";
 /* ---------- cruise lines: history and how keen, one row a line ---------- */
 function lineText(id){ const n=S.sailed[id]||0,k=S.keen[id]||0; return [n?`Sailed ${n===1?"once":n===2?"twice":n+" times"}`:"",KEEN[k]].filter(Boolean).join(". "); }
 function lineBody(l){
   const n=S.sailed[l.id]||0,k=S.keen[l.id]||0;
-  return `<div class="body">${faqLink(l.id,"lnk")}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I only pass this on if you say so on the last page, and never with your name.</p></div>`;
+  return `<div class="body">${faqLink(l.id,"lnk")}${sideLink(l.id)}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I only pass this on if you say so on the last page, and never with your name.</p></div>`;
 }
 const msgOf=id=>((S.detail[id]||{}).msg||"").trim();
 const lineTag=id=>[lineText(id),msgOf(id)?"Message added":""].filter(Boolean).join(". ");
@@ -851,11 +948,20 @@ function paintSail(){
     const open=S.lineGroups.includes(g[0]), ls=LINES.filter(l=>g[2].includes(l.tier)), n=groupCount(g);
     return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineTag(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineTag(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
   }).join("");
-  $("#f-otherline").value=S.otherLine; sailCount();
+  $("#f-otherline").value=S.otherLine; drawQuick(); sailCount();
 }
+/* One or two taps is enough: a chip is the same as "I wish" on that line. The full rows open for anyone with a minute to spare. */
+const QUICK=[["seabourn","Seabourn"],["silversea","Silversea"],["regent","Regent"],["ponant","Ponant"],["scenic","Scenic"],["explora","Explora"],["crystal","Crystal"],["oceania","Oceania"],["azamara","Azamara"],["windstar","Windstar"],["emerald","Emerald"],["ama","AmaWaterways"]];
+function drawQuick(){
+  $("#quick-lines").innerHTML=QUICK.map(q=>{const on=(S.keen[q[0]]||0)>=WANT;return `<button type="button" class="chip${on?" on":""}" data-ql="${q[0]}" aria-pressed="${on}">${q[1]}</button>`;}).join("");
+  const full=S.fullLines||S.editing; $("#lines-full").hidden=!full; $("#lines-offer").hidden=!!full;
+}
+$("#quick-lines").addEventListener("click",e=>{ const b=e.target.closest("[data-ql]"); if(!b)return; const id=b.dataset.ql; if((S.keen[id]||0)>=WANT)delete S.keen[id]; else S.keen[id]=WANT; paintSail(); $(`[data-ql="${id}"]`).focus({preventScroll:true}); });
+$("#lines-more").onclick=()=>{ S.fullLines=true; drawQuick(); };
 function sailCount(){
   const t=Object.values(S.sailed).reduce((a,b)=>a+b,0),w=wanted().length;
-  $("#sail-count").textContent=[t?`${t} sailing${t>1?"s":""}`:"",w?`${w} line${w>1?"s":""} you want to sail`:""].filter(Boolean).join(", ")||"New to cruising? Tap one you would love to try";
+  $("#sail-count").textContent=[t?`${t} sailing${t>1?"s":""}`:"",w?`${w} line${w>1?"s":""} you want to sail`:""].filter(Boolean).join(", ");
+  $("#sail-next").textContent=S.editing?"Save changes":t||w||S.otherLine.trim()||Object.keys(S.keen).length?"Next":"Skip this";
 }
 $("#linelist").addEventListener("click",e=>{
   const g=e.target.closest("[data-lg]"),o=e.target.closest("[data-ol]"),n=e.target.closest("[data-n]"),kv=e.target.closest("[data-kv]"); let f="";
@@ -874,19 +980,18 @@ $("#linelist").addEventListener("input",e=>{
   lt.textContent=lineTag(id); if(lt.parentNode.classList.contains("pic"))lt.parentNode.classList.toggle("has",!!lt.textContent);
   sec.classList.toggle("has",n>0); sec.querySelector("em").textContent=n?`${n} added`:""; sailCount();
 });
-$("#f-otherline").addEventListener("input",e=>S.otherLine=e.target.value);
+$("#f-otherline").addEventListener("input",e=>{S.otherLine=e.target.value;sailCount();});
 /* I wish, or My dream. Keenest first. */
 function wanted(){ return LINES.map(l=>l.id).filter(id=>(S.keen[id]||0)>=WANT).sort((a,b)=>S.keen[b]-S.keen[a]); }
 /* the scale is the order: dreams first, then wishes. Lines rated the same keep any order they had before */
 function syncOrder(){ const old=S.order.slice(),at=id=>{const i=old.indexOf(id);return i<0?99:i;}; S.order=wanted().sort((a,b)=>S.keen[b]-S.keen[a]||at(a)-at(b)); }
 $("#sail-next").onclick=()=>{ syncOrder(); if(S.editing){ finishEdit(); return; } drawSave(); go("s-save"); };
 
-$("#sail-skip").onclick=()=>$("#sail-next").click();
 
 /* ---------- save ---------- */
 const OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function drawSave(){
-  $("#browse-offer").hidden=S.seen.length>0||S.offered;
+  $("#browse-offer").hidden=true;   /* one less thing to decide before saving */
   $("#f-name").value=S.name;$("#f-email").value=S.email;$("#f-trade").value=S.trade;
   $("#save-btn").disabled=!OK.test(S.email); $("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share)); $("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo)); nudge(); $("#save-err").hidden=true;
 }
@@ -898,7 +1003,7 @@ function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
-  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?"list":S.seen.length<DECK.length?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:S.name.trim(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
@@ -1089,7 +1194,7 @@ function drawList(p){
   $("#wl-title").textContent=S.name.trim()?`${S.name.trim()}: my wish list`:"My wish list";
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
-  else $("#done-sub").textContent=note?note:LIVE?(mailed?"Saved. I have emailed you a private link, so you can open it on any device.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
+  else $("#done-sub").textContent=note?note:LIVE?(mailed?"Thank you. Your list is saved. Check your email for your private link and what fits your list today. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
   drawOffers(p); drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
   $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${soonBtn(w.id,w.soon)}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   if(held){const b=$(`[data-soon="${held}"]`);if(b)b.focus({preventScroll:true});}
@@ -1122,7 +1227,7 @@ function openSaved(o){
   S=fresh(); const by=n=>LINES.find(l=>l.name===n);
   Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
   (o.wishes||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(w=>{
-    if(w.id==="other")S.other=w.name||""; else if(!ITEM[w.id])return;
+    if(w.id==="other")S.other=w.name||""; else if(/^own-\d+$/.test(w.id))ownItem(w.id,String(w.name||"My trip")); else if(!ITEM[w.id])return;
     const it=ITEM[w.id]||{cat:"other",year:""},m=blank(),how=w.how||[]; S.picks.push(w.id);
     if(setDates(it)){ m.nohost=how.length===1&&how[0]==="Independent"; m.own=how.includes("Independent"); m.years=(w.own_years||[]).slice(); m.months=(w.own_months||[]).slice(); }
     else { m.years=(w.years||[]).slice(); m.months=(w.months||[]).slice(); m.how=HOW.filter(x=>how.includes(HOWS[x])); }
@@ -1132,10 +1237,10 @@ function openSaved(o){
   (o.dream_lines||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(x=>{const l=by(x.line);if(!l)return;S.order.push(l.id);S.detail[l.id]={where:x.where||"",years:(x.years||[]).slice(),months:(x.months||[]).slice(),budget:x.budget_aud||"",msg:x.message||""};});
   savedSig=sigNow(); note="This is your saved list. Change anything you like."; drawList(payload()); show("s-done");
 }
-$("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; sharing=""; $$("input,textarea").forEach(i=>i.value=""); drawPlaces(); show("s-deck"); };
+$("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; sharing=""; $$("input,textarea").forEach(i=>i.value=""); drawStart(); show("s-start"); };
 $$(".mock").forEach(e=>e.hidden=LIVE); $("#wl-saved-box").hidden=LIVE;   /* until the hearts on the search page are sent to the script */
-drawPlaces(); show("s-deck");
-try{ const o=location.hash==="#edit"&&JSON.parse(sessionStorage.getItem("s6edit")||"null"); if(o&&OK.test(o.email||""))openSaved(o); }catch(e){ S=fresh(); drawPlaces(); show("s-deck"); }
+drawStart(); show("s-start");
+try{ const o=location.hash==="#edit"&&JSON.parse(sessionStorage.getItem("s6edit")||"null"); if(o&&OK.test(o.email||""))openSaved(o); }catch(e){ S=fresh(); drawStart(); show("s-start"); }
 window.claude?.hot?.snapshot(()=>S);
 
 </script>
