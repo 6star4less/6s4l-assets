@@ -124,6 +124,7 @@ h2{margin:0 0 4px;font:800 19px/1.25 Raleway,sans-serif;letter-spacing:-.01em}
 .ownrow{display:flex;gap:10px;align-items:center;border:1.5px solid var(--yes);border-radius:12px;background:var(--card);padding:10px 13px;margin:0 0 9px} .ownrow span{flex:1;min-width:0;font:700 14.5px/1.4 Raleway,sans-serif;overflow-wrap:anywhere} .ownrow .lnk{padding:6px 0;margin:0}
 .showall{display:block;width:100%;margin:12px 0 2px;padding:11px;border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);color:var(--blue);font:700 14px/1.3 Raleway,sans-serif;cursor:pointer}
 .bk{display:flex;align-items:center;gap:8px;margin:7px 0 0;font:700 12.5px/1.3 Raleway,sans-serif;color:var(--ink)} .bk svg{width:34px;height:36px;flex:none;overflow:visible} .bk .w{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round} .bk .f{fill:var(--blue)} .bk .k{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.summary.life{border:2px solid var(--blue)} .summary.life h3{font:800 19px/1.25 Raleway,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 8px} .life p{margin:0 0 8px;font:600 14px/1.5 Raleway,sans-serif} .life ul{margin:4px 0 14px;padding-left:18px;font:600 14px/1.5 Raleway,sans-serif;color:var(--muted)} .life li{margin-bottom:6px} .life li b{color:var(--ink)}
 .cell.hc{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start} .cell.hc .pic+*{margin-top:auto} .cell.hc .bk{padding-top:8px;min-height:45px;width:100%}
 .swipe .cap .noinfo{display:block;height:34px}
 .pic:focus-visible{outline:none} .pic:focus-visible .ph2{outline-color:var(--blue)}
@@ -408,6 +409,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <p style="font:700 13px/1.4 Raleway,sans-serif;color:var(--blue);margin:22px 0 0">Where in the World</p>
   <h1 id="wl-title" style="margin-top:3px">My wish list</h1>
   <p class="sub" id="done-sub" role="status" style="margin-bottom:12px"></p>
+  <div class="summary life" id="wl-life"><h3>You have created the ultimate to do list for life</h3><p>Well, at least the most enjoyable parts of life.</p><p>This is not a one off. It is a living, breathing thing that will change and evolve as you do.</p><ul><li><b>It is saved.</b> Your private link is in your email, and opens your list on any device.</li><li><b>Keep it alive.</b> Add, change and remove trips whenever you like.</li><li><b>Share it</b> with your loved ones, and the people you holiday with, or would like to.</li></ul><button class="btn" type="button" id="life-share">Share my list</button></div>
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
   <div class="summary" id="wl-offers" hidden></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-focus"></div><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
@@ -472,7 +474,7 @@ const NOT_JAMES=new Set(["h-danube","h-whisper","h-greece","h-japan","h-myanmar"
 
 /* Deck cards. Same ids as the list above. */
 const CARD={antarctica:["A polar expedition","Antarctica, ice and more penguins than people"],safari:["An African safari"],med:["A Mediterranean cruise"],vsoe:["Epic trains","The Orient Express, with more on the list"],gorillas:["A gorilla encounter"],
-  tahiti:["A South Pacific escape","Tahiti, blue lagoons and island time"],nile:["A Nile cruise"],galapagos:["A Galapagos adventure","Tortoises, frigatebirds and iguanas"],kimberley:["A Kimberley expedition"],norway:["A Norwegian fjords cruise"],alaska:["Cool Alaska"],xmas:["A Christmas river cruise","Mulled wine, markets and old squares"],seasia:["An Asian spice adventure"],yachts:["Super yachts","Orient Express, Ritz-Carlton, Four Seasons"]};
+  tahiti:["A South Pacific escape","Tahiti, blue lagoons and island time"],nile:["A Nile cruise"],galapagos:["A Galapagos adventure","Tortoises, frigatebirds and iguanas"],kimberley:["A Kimberley expedition"],norway:["A Norwegian fjords cruise"],alaska:["Cool Alaska"],xmas:["A Christmas river cruise","Mulled wine, markets and old squares"],seasia:["Exotic Asia"],yachts:["Super yachts","Orient Express, Ritz-Carlton, Four Seasons"]};
 const PLACES = [
  ["h-tahiti","hosted","The best cruising in the world, in my book","#0e5a7a","#49b7cd"],
  ["h-whisper","hosted","Moorea, Raiatea, Huahine and Bora Bora in one easy week","#0e5a7a","#49b7cd"],
@@ -623,7 +625,7 @@ const DEALS="https://6star4less.github.io/6s4l-assets/deals/2026-12/", SITE6="ht
 const GUIDE={ant:["Read my Antarctica guide",SITE6+"post/antarctic_ultimate_discount_guide"],gal:["Read my Galapagos guide",SITE6+"post/galapagos-guide-best-discounts"],kim:["Read my Kimberley guide",SITE6+"post/kimberley-guide-best-priced-kimberley-cruises"],ala:["Read my Alaska guide",SITE6+"post/alaska-cruise-guide-all-you-need-to-know"],tah:["Read my Tahiti guide",SITE6+"post/tahiti-the-ultimate-cruise-guide"]};
 const PRICES={all:["Lowest prices across all brands",SITE6],ant:["Lowest Antarctica prices, all brands",SITE6+"antarctica-cruise-deals"],gal:["Lowest Galapagos prices, all brands",SITE6+"galapagos-price-index"],kim:["Lowest Kimberley prices, all brands",SITE6+"kimberley-price-index"]};
 const evt=(id,w)=>[[w||"See cruises around this event",DEALS+"sport-calendar.html#"+id],["All sporting events",DEALS+"sport-calendar.html"]], allEvt=[["Sport events calendar",DEALS+"sport-calendar.html"]];
-const MORE={antarctica:[GUIDE.ant,PRICES.ant],southgeorgia:[GUIDE.ant,PRICES.ant],galapagos:[GUIDE.gal,PRICES.gal],"h-galapagos":[GUIDE.gal,PRICES.gal],kimberley:[GUIDE.kim,PRICES.kim],"h-kimberley":[GUIDE.kim,PRICES.kim],alaska:[GUIDE.ala,PRICES.all],tahiti:[GUIDE.tah,PRICES.all],"h-tahiti":[GUIDE.tah,PRICES.all],"h-whisper":[GUIDE.tah,PRICES.all],
+const MORE={antarctica:[GUIDE.ant,PRICES.ant],southgeorgia:[GUIDE.ant,PRICES.ant],galapagos:[GUIDE.gal,PRICES.gal],"h-galapagos":[GUIDE.gal,PRICES.gal],kimberley:[GUIDE.kim,PRICES.kim],"h-shanghai":[["Sail with me in Asia: full details","https://www.6star4less.com/so/beQ0cVx_o"]],"h-hongkong":[["Sail with me in Asia: full details","https://www.6star4less.com/so/beQ0cVx_o"]],"h-kimberley":[["The Kimberley offer and itinerary","https://www.6star4less.com/so/29P-eAkXR?languageTag=en"],GUIDE.kim,PRICES.kim],alaska:[GUIDE.ala,PRICES.all],tahiti:[GUIDE.tah,PRICES.all],"h-tahiti":[GUIDE.tah,PRICES.all],"h-whisper":[GUIDE.tah,PRICES.all],
  monaco:evt("monaco-grand-prix","See cruises around this race"),wimbledon:evt("wimbledon"),theopen:evt("the-open"),rwc:evt("rugby-world-cup"),f1:allEvt,games:allEvt,ryder:allEvt,masters:allEvt,sport:allEvt,golf:[["Cruise fares for all 17",DEALS+"golf-cruises.html"]]};
 /* Railbookers luxury rail brochure. The buttons only show once the file itself is live, so pushing or deleting the file is the on and off switch.
    Numbers are the page where each train starts. The Ghan, Indian Pacific, Blue Train and Andean Explorer are not in it. */
@@ -632,13 +634,16 @@ if(LIVE)fetch(RAILPDF,{method:"HEAD"}).then(x=>{railOn=x.ok;}).catch(()=>{});
 /* ---------- the bucket under each hosted voyage ----------
    Fills from real saved lists only: the script sends a level from 0 to 4 for each trip, never a number, a name or a target.
    No answer from the script (not deployed yet, or down) and there is simply no bucket. Not on Whisper, sold out, or Anywhere with James. */
-let BK=LIVE?null:{"h-tahiti":3,"h-pitcairn":2,"h-galapagos":1,"h-kimberley":4};
-const BKSAY=["Be first to jump in","Started. Jump in","Filling up. Jump in","Big demand already. Don’t miss out","Full. I am on to it"];
+let BK=LIVE?null:{};
+const BKSAY=["Be first to jump in","Started. Jump in","Filling up. Jump in","Big demand. Don’t miss out","Full. I am on to it"];
 const bkOn=id=>!!BK&&id.startsWith("h-")&&id!=="h-whisper"&&id!=="h-anywhere"&&!!ITEM[id];
-const bkLevel=id=>Math.min(4,Math.max(Number(BK[id])||0,S.picks.includes(id)?1:0));
+/* Where a bucket starts, from people James already has on that trip outside this page. His words, 31 Dec 2026. Real saves lift it from there. */
+const BKMIN={"h-shanghai":2,"h-pitcairn":1,"h-galapagos":2,"h-kimberley":3,"h-hongkong":3};
+const BKOWN={"h-pitcairn":"A few already in. Jump in","h-galapagos":"Strong demand. Jump in","h-kimberley":"Nearly full, but I can get you on","h-hongkong":"Nearly full. Jump in"};
+const bkLevel=id=>Math.min(4,Math.max(Number(BK[id])||0,BKMIN[id]||0,S.picks.includes(id)?1:0));
 function bkSVG(v){ const f=[0,.24,.5,.76,1][v], top=37-25*f, w=y=>5+(y-12)/25*3.5;
   return `<svg viewBox="0 0 40 42" aria-hidden="true">${f?`<path class="f" d="M${w(top)} ${top}H${40-w(top)}L31.5 37H8.5Z"/>`:""}<path class="w" d="M5 12H35L31.5 37H8.5Z"/><path class="w" d="M6 12C8-1 32-1 34 12"/>${v===4?'<path class="k" d="M13.5 24.5l4.5 4.5 8.500-9"/>':""}</svg>`; }
-const bucket=(id,big)=>!bkOn(id)?"":`<div class="bk${big?" big":""}">${bkSVG(bkLevel(id))}<span>${S.picks.includes(id)?"You are in. "+["Just started","Just started","Filling up","Nearly full","It is full"][bkLevel(id)]:BKSAY[bkLevel(id)]}${big?"<small>This is the threshold bucket. It fills as people save this trip to their wish list. The fuller it gets, the stronger my hand with the cruise line.</small>":""}</span></div>`;
+const bucket=(id,big)=>!bkOn(id)?"":`<div class="bk${big?" big":""}">${bkSVG(bkLevel(id))}<span>${S.picks.includes(id)?"You are in. "+["Just started","Just started","Filling up","Nearly full","It is full"][bkLevel(id)]:bkLevel(id)===BKMIN[id]&&BKOWN[id]||BKSAY[bkLevel(id)]}${big?"<small>This is the threshold bucket. It fills as people save this trip to their wish list. The fuller it gets, the stronger my hand with the cruise line.</small>":""}</span></div>`;
 if(LIVE)setTimeout(()=>ask({bk:1}).then(a=>{ if(a&&a.ok&&a.b){ BK=a.b; if(S.stage==="s-form")drawAcc(); } }),900);
 const infoLink=id=>INFO[id]?`<button class="lnk inf" type="button" data-info="${id}" aria-label="More info on ${ITEM[id].name}">More info</button>`:"";
 const askUrl=a=>a?`https://www.6star4less.com/form-specific-enquiry?line=${encodeURIComponent(a[0])}&ship=${encodeURIComponent(a[1])}&depart=${encodeURIComponent(a[2])}&nights=${a[3]}&source=wish-list`:"https://www.6star4less.com/general-enquiry-form?source=wish-list";
@@ -681,12 +686,16 @@ function wantGolf(i){ const x=GOLF[i],m=S.meta.golf||(S.meta.golf=blank()),y=x[1
 /* Each group opens with its first six. The rest sit behind one button, and anything already ticked always shows. */
 const FEW=6, HEAD={"h":["h-tahiti","h-japan","h-pitcairn","h-shanghai","h-galapagos","h-kimberley"],"Ocean":["med","yachts","norway","tahiti","japan","alaska","greek"],"Expedition":["antarctica","galapagos","kimberley","arctic","iceland","southgeorgia"]};
 function some(k,name,items){
-  const key=k+name, h=HEAD[k==="hosted"?"h":name], l=h?h.map(id=>items.find(i=>i[0]===id)).concat(items.filter(i=>!h.includes(i[0]))):items;
+  const key=k+name, h=HEAD[k==="hosted"?"h":name]; let l=h?h.map(id=>items.find(i=>i[0]===id)).concat(items.filter(i=>!h.includes(i[0]))):items;
+  if(k==="hosted")l=l.slice().sort((a,b)=>hFits(b[0])-hFits(a[0]));
+  if(k==="hosted")return [l,""];   /* James: never hide a hosted trip */
   if(l.length<=FEW+1||S.all.includes(key))return [l,""];
   const show=l.filter((i,n)=>n<FEW||S.picks.includes(i[0])), left=l.length-show.length;
   return [show,left?`<button class="showall" type="button" data-all="${key}">Show ${left} more</button>`:""];
 }
 function toggle(id){ const i=S.picks.indexOf(id); if(i<0) S.picks.push(id); else S.picks.splice(i,1); }
+const HMATCH={"h-tahiti":["tahiti"],"h-pitcairn":["tahiti"],"h-galapagos":["galapagos"],"h-kimberley":["kimberley"],"h-danube":["xmas","euroriver"],"h-greece":["med","greek"],"h-japan":["japan"],"h-myanmar":["seasia"],"h-shanghai":["seasia"],"h-hongkong":["seasia"]};
+const hFits=id=>(HMATCH[id]||[]).some(x=>S.picks.includes(x));
 function drawAcc(){
   $("#acc").innerHTML=CAT.map(c=>{
     const n=c.k==="other"?(S.other.trim()?1:0)+ownIds().length:S.picks.filter(p=>ITEM[p]&&ITEM[p].cat===c.k).length, open=S.open.includes(c.k);
@@ -695,9 +704,9 @@ function drawAcc(){
       ? `${ownIds().map(id=>`<div class="ownrow"><span>${esc(ITEM[id].name)}</span><button class="lnk" type="button" data-pick="${id}">Remove</button></div>`).join("")}<button class="showall" type="button" data-typein="1" style="margin:0 0 10px">Type in a cruise or a trip</button>${S.other.trim()?`<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="EXAMPLE: Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
          <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" placeholder="EXAMPLE: Seabourn" value="${esc(S.line)}"></div>`:""}`
       : c.k==="hosted"
-      ? (([its,btn])=>`${BK?`<div class="bkin">${bkSVG(2)}<span><b>The threshold bucket. Jump in.</b>Most hosted trips need enough people to make them happen. Tick one and you are in its bucket. The more people who jump in, the closer it gets.</span></div>`:""}<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell hc"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b><small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
+      ? (([its,btn])=>`${BK?`<div class="bkin">${bkSVG(2)}<span><b>The threshold bucket. Jump in.</b>Most hosted trips need enough people to make them happen. Tick one and you are in its bucket. The more people who jump in, the closer it gets.</span></div>`:""}<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell hc"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b>${hFits(i[0])?'<small style="color:var(--blue);font-weight:700">Matches your picks</small>':""}<small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
       : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
-    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small>${c.eg}</small></span>${n?`<em>${n} ${c.k==="hosted"?"potential":"picked"}</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small${c.k==="hosted"&&Object.keys(HMATCH).some(hFits)?' style="color:var(--blue);font-weight:700"':""}>${(h=>c.k==="hosted"&&h?`Potentially ${h} that match${h===1?"es":""} what you have selected so far`:c.eg)(Object.keys(HMATCH).filter(hFits).length)}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${inner}</div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
   $("#form-h").textContent=y?"Anything to add?":"What is on your list?";
@@ -899,6 +908,7 @@ function drawStart(){
   $("#fan").innerHTML=["h-tahiti","antarctica","vsoe"].map(photo).filter(Boolean).map(u=>`<img src="${u}" alt="">`).join("");
 }
 $$("[data-start]").forEach(b=>b.onclick=()=>{ S.way=b.dataset.start; if(S.way==="pics"){drawPlaces();go("s-deck");} else if(S.way==="list")toList(); else {drawOwn();go("s-own");} });
+$("#life-share").onclick=()=>$("#wl-share").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 $("#undo").onclick=()=>{ if(S.pi>(S.lim>FIRST?FIRST:0)){ land(); undoCard(); } };
 $("#more-pics").onclick=()=>{ S.lim=DECK.length; S.pi=Math.max(S.pi,S.seen.length?FIRST:0); drawPlaces(); go("s-deck"); };
 /* ---------- type it in: each one is an ordinary trip with an id of its own (own-1, own-2), so it sorts, saves, edits and reports like the rest ---------- */
@@ -1142,7 +1152,7 @@ function shareText(k){
 }
 function drawShare(){
   const box=(k,h,p,b)=>`<div class="li"><span><b>${h}</b><small>${p}</small>${sharing===k?`<textarea class="inv" id="inv" readonly aria-label="Message to send">${esc(shareText(k))}</textarea><button class="chip" type="button" data-copy="1">Copy message</button>${navigator.share?` <button class="chip" type="button" data-send="1">Send</button>`:""}`:`<button class="lnk" type="button" data-sh="${k}">${b}</button>`}</span></div>`;
-  const real=S.picks.some(id=>ITEM[id]); $("#wl-share").hidden=!real;
+  const real=S.picks.some(id=>ITEM[id]); $("#wl-share").hidden=!real; $("#life-share").hidden=!real;
   $("#wl-share").innerHTML=`<h3>Share my list</h3>${box("partner","Compare with your spouse or best mate","Ask them to make their own list, then compare the two. See what you agree on, and what you don't. They see your trips, never your notes or budget.","Ask them")}${box("others","Who else would come?","Invite friends or family who might like to join you.","Invite others")}`;
   const c=WITH&&real?compared():null, el=$("#wl-with"); el.hidden=!c; if(!c)return;
   const part=(h,a,n)=>`<div class="li"><span><b>${h}</b><small>${a.length?esc(listed(a)):n}</small></span></div>`;
