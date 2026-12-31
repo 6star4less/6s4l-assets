@@ -423,8 +423,6 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <button class="consent" id="c-weekly" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Send me your weekly wrap</b>My best deals and news, once a week. This is on top of your wish list emails. Stop any time.</p></button>
   <button class="consent" id="c-solo" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>I travel solo</b>Send me the best solo fares.</p></button>
   <div class="field"><label for="f-comment" style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Anything else you would like me to know?</label><textarea id="f-comment" class="cmt" data-cmt="1" maxlength="1500" placeholder="EXAMPLE: Small ships only, not too many sea days, and we would love to be away for our anniversary in June"></textarea><p class="hint">This is for me and my team, never the cruise lines.</p></div>
-  <button class="consent" id="c-share" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span>
-    <p><b>Pass my wishes on</b>Tick this and I will pass on your wishes, and any message you wrote for a cruise line, to them. I will never share your name, email, phone number or anything else that identifies you. They will simply hear that I have someone interested in a certain cruise on a certain date.<span style="display:block;margin-top:7px;color:var(--muted)">Leave it blank and your answers only count towards my totals.</span><span id="msg-nudge" style="display:block;margin-top:7px;color:var(--blue)" hidden></span></p></button>
   <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
   <div class="foot"><p class="err" id="save-err" role="alert" hidden></p><button class="btn" id="save-btn" disabled>Save and see my wish list</button></div>
 </section>
@@ -1011,7 +1009,7 @@ const faqLink=(id,cls)=>FAQ[id]?`<a class="${cls}" target="_blank" rel="noopener
 function lineText(id){ const n=S.sailed[id]||0,k=S.keen[id]||0; return [n?`Sailed ${n===1?"once":n===2?"twice":n+" times"}`:"",KEEN[k]].filter(Boolean).join(". "); }
 function lineBody(l){
   const n=S.sailed[l.id]||0,k=S.keen[l.id]||0;
-  return `<div class="body">${faqLink(l.id,"lnk")}${sideLink(l.id)}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}${vipRow(l)}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I only pass this on if you say so on the last page, and never with your name.</p></div>`;
+  return `<div class="body">${faqLink(l.id,"lnk")}${sideLink(l.id)}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}${vipRow(l)}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I pass this on to them, but never with your name.</p></div>`;
 }
 /* the VIP event list, by line. On the list with nothing picked means everything, so taking one line off keeps the rest */
 /* trips with an information session: trip id to [name on the list, how the tick says it] */
@@ -1063,6 +1061,7 @@ $("#linelist").addEventListener("input",e=>{
   if(e.target.dataset.vcity){ S.city=e.target.value; return; }
   const id=e.target.dataset.msg; if(!id)return;
   (S.detail[id]||(S.detail[id]={where:"",years:[],months:[],budget:"",msg:""})).msg=e.target.value;
+  if(!S.keepPrivate)S.share=LINES.some(l=>msgOf(l.id));
   const lt=$(`#linelist [data-lt="${id}"]`),sec=e.target.closest(".sec"),n=groupCount(GROUPS.find(g=>g[0]===sec.dataset.g));
   lt.textContent=lineTag(id); if(lt.parentNode.classList.contains("pic"))lt.parentNode.classList.toggle("has",!!lt.textContent);
   sec.classList.toggle("has",n>0); sec.querySelector("em").textContent=n?`${n} added`:""; sailCount();
@@ -1080,7 +1079,7 @@ const OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function drawSave(){
   $("#browse-offer").hidden=true;   /* one less thing to decide before saving */
   $("#f-name").value=S.name;$("#f-email").value=S.email;$("#f-trade").value=S.trade; $("#f-city").value=S.city; drawBits(); drawVip(); $("#f-comment").value=S.comment;
-  $("#save-btn").disabled=!OK.test(S.email); $("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share)); $("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo)); nudge(); $("#save-err").hidden=true;
+  $("#save-btn").disabled=!OK.test(S.email); $("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo)); $("#save-err").hidden=true;
 }
 $("#f-name").addEventListener("input",e=>S.name=e.target.value);
 $("#f-trade").addEventListener("input",e=>S.trade=e.target.value);
@@ -1097,10 +1096,7 @@ function drawBits(){ $$("[data-bk]").forEach(b=>{b.classList.toggle("on",S.booke
 $("#f-booked").onclick=e=>{ const b=e.target.closest("[data-bk]"); if(b){ S.booked=S.booked===b.dataset.bk?"":b.dataset.bk; drawBits(); } };
 $("#c-weekly").onclick=()=>{ S.weekly=!S.weekly; drawBits(); };
 $("#f-email").addEventListener("input",e=>{S.email=e.target.value.trim();$("#save-btn").disabled=!OK.test(S.email);});
-/* they wrote to a line but have not said I may pass it on */
-function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg-nudge"); el.hidden=!n.length||S.share; el.textContent=n.length?`You wrote a message for ${n.length>1?n.slice(0,-1).join(", ")+" and "+n[n.length-1]:n[0]}. Tick this and I will pass it on.`:""; }
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
-$("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
   return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,postcard:S.postcard?1:0,city:S.city,booked:S.booked,weekly:S.weekly?1:0,comment:S.comment.trim(),vip:S.vip?1:0,events:S.vip?EVENTS.filter(x=>S.events.includes(x)):[],came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
@@ -1344,6 +1340,7 @@ function openSaved(o){
     m.budget=w.budget_aud||""; m.party=Number(w.party)||0; m.others=Number(w.others)||0; m.note=w.note||""; m.soon=!!Number(w.soon); S.meta[w.id]=m; });
   (o.sailed||[]).forEach(x=>{const l=by(x.line);if(l&&x.n)S.sailed[l.id]=Number(x.n);}); (o.lines||[]).forEach(x=>{const l=by(x.line);if(l&&x.keen)S.keen[l.id]=Number(x.keen);});
   (o.dream_lines||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(x=>{const l=by(x.line);if(!l)return;S.order.push(l.id);S.detail[l.id]={where:x.where||"",years:(x.years||[]).slice(),months:(x.months||[]).slice(),budget:x.budget_aud||"",msg:x.message||""};});
+  S.keepPrivate=!S.share&&LINES.some(l=>msgOf(l.id));
   savedSig=sigNow(); note="This is your saved list. Change anything you like."; drawList(payload()); show("s-done");
 }
 $("#again").onclick=()=>{ S=fresh(); note=""; savedSig=""; openCheck=""; asked=[]; shown={}; said={}; sharing=""; $$("input,textarea").forEach(i=>i.value=""); drawStart(); show("s-start"); };
