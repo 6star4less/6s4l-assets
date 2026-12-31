@@ -54,6 +54,9 @@ button{font-family:inherit;cursor:pointer}
 .rail i.done{background:var(--blue)}
 
 /* info pop up: a sheet from the bottom of the phone */
+.cmt{display:block;width:100%;min-height:104px;resize:vertical;border:1.5px solid var(--rule);border-radius:11px;background:var(--card);color:var(--ink);padding:12px 13px;font:600 16px/1.45 Raleway,sans-serif}
+.fbl{margin:22px 0 0;font:600 13px/1.5 Raleway,sans-serif;color:var(--muted);text-align:center} .fbl button{border:0;background:none;padding:6px 4px;color:var(--blue);font:700 13px/1.4 Raleway,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#tell{border:0;border-radius:20px;padding:22px 20px;width:calc(100% - 32px);max-width:420px;background:var(--card);color:var(--ink)} #tell::backdrop{background:rgba(5,10,24,.62)} #tell h2{font-size:22px;margin:0 0 8px} #tell p{margin:0 0 14px;font:600 14.5px/1.55 Raleway,sans-serif} #tell .btn{display:block;text-align:center;text-decoration:none;margin:0 0 9px} #tell .hint{font-size:13px;text-align:center;margin:4px 0 12px;user-select:text;-webkit-user-select:text}
 #web{border:0;padding:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--bg);overflow:hidden} #web[open]{display:flex;flex-direction:column}
 #web-back{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:max(14px,env(safe-area-inset-top,0px)) 16px 14px;border:0;background:#1B2E6B;color:#fff;font:800 16px/1.2 Raleway,sans-serif} #web-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #web-back:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -346,6 +349,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <button class="way" type="button" data-start="own"><b>I know what I want</b><small>Type in one cruise or one trip. 30 seconds.</small></button>
   <div class="mine" id="mine" hidden><p class="ask" style="margin:20px 0 10px">Already have a wish list?</p><a class="way" id="mine-go" href="../wishlist/" hidden><b>Open my wish list</b><small>It is saved on this device.</small></a><button class="lnk" type="button" id="mine-other" hidden>Not yours? Send me my link</button><form id="mine-form" hidden><label for="mine-e" style="display:block;font:600 14px/1.5 Raleway,sans-serif;margin-bottom:8px">Type your email and I will send you your private link.</label><input id="mine-e" type="email" required autocomplete="email" placeholder="Your email"><button class="btn" type="submit" style="margin-top:10px">Send me my link</button><p id="mine-say" role="status" style="font:600 14px/1.5 Raleway,sans-serif;margin:10px 0 0"></p></form></div>
   <div class="note mock" style="margin-top:14px"><b>Mockup</b>Nothing you enter here is saved.</div>
+  <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
 </section>
 
 <section class="stage" id="s-own">
@@ -375,6 +379,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <p class="sub" id="form-sub"></p>
   <div class="acc" id="acc"></div>
   <button class="btn ghost" id="more-pics" type="button" style="margin-top:12px" hidden>Show me some pictures</button>
+  <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
   <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="q-next">Next</button></div>
 </section>
 
@@ -383,6 +388,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div id="when-sub"></div>
   <p class="sub"><b style="color:var(--ink)">Refine what it is you want. Optional.</b> The more you tell me, the more likely it is that I can source a deal that closely matches what you want.</p>
   <div class="rank" id="whenlist"></div>
+  <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
   <div class="foot"><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="w-next">Next</button></div>
 </section>
 
@@ -396,6 +402,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
     <div class="acc" id="linelist"></div>
     <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text" placeholder="EXAMPLE: Hapag-Lloyd, twice"></div>
   </div>
+  <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
   <div class="foot"><div class="count" id="sail-count"></div><button class="btn more" type="button">More below, keep scrolling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button class="btn" id="sail-next">Next</button></div>
 </section>
 
@@ -415,8 +422,10 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div class="field"><label id="bk-l">Have you booked with me before?</label><div class="chips" id="f-booked" role="group" aria-labelledby="bk-l"><button class="chip" type="button" data-bk="yes">Yes</button><button class="chip" type="button" data-bk="no">Not yet</button></div></div>
   <button class="consent" id="c-weekly" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Send me your weekly wrap</b>My best deals and news, once a week. This is on top of your wish list emails. Stop any time.</p></button>
   <button class="consent" id="c-solo" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>I travel solo</b>Send me the best solo fares.</p></button>
+  <div class="field"><label for="f-comment" style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Anything else you would like me to know?</label><textarea id="f-comment" class="cmt" data-cmt="1" maxlength="1500" placeholder="EXAMPLE: Small ships only, not too many sea days, and we would love to be away for our anniversary in June"></textarea><p class="hint">This is for me and my team, never the cruise lines.</p></div>
   <button class="consent" id="c-share" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span>
-    <p><b>Pass my wishes on</b>Tick this and I will pass your wishes and any comments on to the cruise line. I will never share your name, email, phone number or anything else that identifies you. They will simply hear that I have someone interested in a certain cruise on a certain date.<span style="display:block;margin-top:7px;color:var(--muted)">Leave it blank and your answers only count towards my totals.</span><span id="msg-nudge" style="display:block;margin-top:7px;color:var(--blue)" hidden></span></p></button>
+    <p><b>Pass my wishes on</b>Tick this and I will pass on your wishes, and any message you wrote for a cruise line, to them. I will never share your name, email, phone number or anything else that identifies you. They will simply hear that I have someone interested in a certain cruise on a certain date.<span style="display:block;margin-top:7px;color:var(--muted)">Leave it blank and your answers only count towards my totals.</span><span id="msg-nudge" style="display:block;margin-top:7px;color:var(--blue)" hidden></span></p></button>
+  <p class="fbl">Something not working, or an idea for something better? <button type="button" data-tell="1">Tell me</button></p>
   <div class="foot"><p class="err" id="save-err" role="alert" hidden></p><button class="btn" id="save-btn" disabled>Save and see my wish list</button></div>
 </section>
 
@@ -427,6 +436,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div class="summary" id="wl-board" hidden></div>
   <div class="summary life" id="wl-life"><h3>You have created the ultimate to do list for life</h3><p>Well, at least the most enjoyable parts of life.</p><p>This is not a one off. It is a living, breathing thing that will change and evolve as you do.</p><ul><li><b>It is saved.</b> Your private link is in your email, and opens your list on any device.</li><li><b>Keep it alive.</b> Add, change and remove trips whenever you like.</li><li><b>Share it</b> with your loved ones, and the people you holiday with, or would like to.</li></ul><button class="btn" type="button" id="life-share">Share my list</button><button class="btn ghost" type="button" id="life-match" style="margin-top:9px">See cruises that match</button></div>
   <div class="summary" id="wl-card"><h3>Want to make it happen?</h3><p style="margin:0 0 12px;font:600 14.5px/1.5 Raleway,sans-serif"><b style="font-weight:800">Vision boards work.</b> Want a free glossy postcard to put up on your fridge? I will send you a glamorous, high quality one.</p><button class="consent" id="c-card" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Yes please, count me in</b><span id="card-say"></span></p></button></div>
+  <div class="summary" id="wl-cmt"><h3>Tell me more about what you want</h3><textarea id="d-comment" class="cmt" data-cmt="1" maxlength="1500" aria-label="Anything else you would like me to know?" placeholder="EXAMPLE: Small ships only, not too many sea days, and we would love to be away for our anniversary in June"></textarea><p class="hint" id="cmt-say" role="status">This is for me and my team, never the cruise lines. It saves by itself.</p></div>
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details and events</button></div></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-focus"></div><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
   <div class="summary" id="wl-with" hidden></div>
@@ -437,11 +447,13 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div class="summary" id="wl-offers" hidden></div>
   <div class="summary life" id="wl-back"><h3>How to save it, and how to come back</h3><ul><li><b>It is already saved.</b> Every change you make here saves too. There is no button to press.</li><li><b>To come back any time,</b> tap Open my wish list in the email from james@6star4less.com. Keep that email.</li><li><b>Lost the email?</b> Open <a href="https://6star4less.github.io/6s4l-assets/where-next/" style="color:var(--blue)">my wish list page</a> and I will send you your link again.</li></ul></div>
   <div class="summary life" id="wl-now"><h3>What to do now</h3><ul><li><b>Hunting for the cheapest deal?</b> Open my price index and use the filters to pick your destination, cruise line and dates.</li><li><b>Get your people together.</b> Send your list to anyone you would like to travel with.</li></ul><p>Then leave it with me. I will be in touch when something new fits your list.</p><img src="img/james_sign.png" alt="Fleet Captain James, 6 Star 4 Less" width="880" height="320" style="display:block;width:100%;max-width:300px;height:auto;margin:4px 0 14px"><button class="btn" type="button" data-share-now="1">Share my list</button><a class="btn ghost" href="https://www.6star4less.com" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:9px">Find the cheapest deals on my price index</a></div>
+  <div class="summary" id="wl-tell"><h3>Comments, bugs and ideas</h3><p style="margin:0 0 12px;font:600 14.5px/1.5 Raleway,sans-serif">Something not working, or an idea for something better? I read every one.</p><button class="btn ghost" type="button" data-tell="1">Tell me</button></div>
   <div class="summary mock"><h3>What James gets (mockup only)</h3><div id="sum-raw" style="font:600 12px/1.7 ui-monospace,Menlo,monospace;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere"></div></div>
   <div class="foot mock"><button class="btn ghost" id="again">Start again</button></div>
 </section>
 </div>
 <dialog id="info" aria-labelledby="info-h"></dialog>
+<dialog id="tell" aria-labelledby="tell-h"><h2 id="tell-h">Tell me what you think</h2><p>Something not working, or an idea for something better? I read every one. A screenshot helps if something looks wrong.</p><a class="btn" id="tell-mail" href="mailto:james@6star4less.com">Email me</a><a class="btn ghost" id="tell-sms" href="sms:+61430200535">Text me</a><p class="hint">james@6star4less.com or 0430 200 535</p><button class="btn ghost" type="button" id="tell-x">Close</button></dialog>
 <dialog id="web" aria-label="More from 6 Star 4 Less"><button type="button" id="web-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to my wish list</button><div id="web-in"></div></dialog>
 
 <script>
@@ -558,7 +570,7 @@ const LINE = Object.fromEntries(LINES.map(l=>[l.id,l]));
 const YEARS=["2027","2028","2029","Later"], ANY="Any month", BUDGET=["Under $3,000","$3,000 to $5,000","$5,000 to $10,000","$10,000 to $20,000","Over $20,000"];
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fresh=()=>({stage:"s-start",way:"",lim:0,all:[],fullLines:false,hist:[],picks:[],meta:{},openWish:null,touched:[],open:[],other:"",solo:false,line:"",pi:0,deckYes:[],seen:[],
-  sailed:{},otherLine:"",keen:{},lineGroups:[],openLine:"",offers:"",postcard:false,city:"",booked:"",weekly:false,vip:false,events:[],order:[],detail:{},name:"",email:"",trade:"",share:false,offered:false});
+  sailed:{},otherLine:"",keen:{},lineGroups:[],openLine:"",offers:"",postcard:false,city:"",booked:"",weekly:false,vip:false,events:[],comment:"",order:[],detail:{},name:"",email:"",trade:"",share:false,offered:false});
 let S=fresh(), busy=false;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -685,6 +697,11 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-info]"); 
 /* My own pages (golf, sport) open here. Links inside them that would replace the wish list go to a new tab instead. */
 function openWeb(u){ const d=$("#web"),f=document.createElement("iframe"); f.title="More from 6 Star 4 Less"; f.addEventListener("load",()=>{ try{ f.contentDocument.querySelectorAll("a[href]").forEach(a=>{ if(a.getAttribute("href")[0]!=="#"){ a.target="_blank"; a.rel="noopener"; } }); }catch(x){} }); f.src=u; $("#web-in").replaceChildren(f); if(!d.open)d.showModal(); try{ history.pushState({web:1},""); }catch(x){} }
 $("#web").addEventListener("close",()=>{ $("#web-in").replaceChildren(); try{ if(history.state&&history.state.web)history.back(); }catch(x){} });
+/* says which screen they were on, so a bug is easy to find */
+const WHEREAMI={"s-start":"Front page","s-form":"Trips","s-when":"Order and dates","s-sailed":"Cruise lines","s-save":"Last page","s-done":"My finished list"};
+document.addEventListener("click",e=>{ if(!e.target.closest||!e.target.closest("[data-tell]"))return; const w=WHEREAMI[S.stage]||"Wish list"; $("#tell-mail").href="mailto:james@6star4less.com?subject="+encodeURIComponent("Wish list: comment, bug or idea")+"&body="+encodeURIComponent("Hi James,\n\n\n\n(I was on: "+w+")"); $("#tell").showModal(); });
+$("#tell-x").onclick=()=>$("#tell").close();
+document.addEventListener("input",e=>{ if(!e.target.dataset||!e.target.dataset.cmt)return; S.comment=e.target.value; if(S.stage==="s-done"){ clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); } });
 $("#web-back").onclick=()=>$("#web").close();
 addEventListener("popstate",()=>{ if($("#web").open)$("#web").close(); });
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[href]"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||!/\/6s4l-assets\/deals\/.+\.html/.test(a.href))return; e.preventDefault(); openWeb(a.href); });
@@ -1062,7 +1079,7 @@ $("#sail-next").onclick=()=>{ syncOrder(); if(S.editing){ finishEdit(); return; 
 const OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function drawSave(){
   $("#browse-offer").hidden=true;   /* one less thing to decide before saving */
-  $("#f-name").value=S.name;$("#f-email").value=S.email;$("#f-trade").value=S.trade; $("#f-city").value=S.city; drawBits(); drawVip();
+  $("#f-name").value=S.name;$("#f-email").value=S.email;$("#f-trade").value=S.trade; $("#f-city").value=S.city; drawBits(); drawVip(); $("#f-comment").value=S.comment;
   $("#save-btn").disabled=!OK.test(S.email); $("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share)); $("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo)); nudge(); $("#save-err").hidden=true;
 }
 $("#f-name").addEventListener("input",e=>S.name=e.target.value);
@@ -1085,7 +1102,7 @@ function nudge(){ const n=LINES.filter(l=>msgOf(l.id)).map(l=>l.name),el=$("#msg
 $("#c-solo").onclick=()=>{S.solo=!S.solo;$("#c-solo").classList.toggle("on",S.solo);$("#c-solo").setAttribute("aria-pressed",String(S.solo));};
 $("#c-share").onclick=()=>{S.share=!S.share;$("#c-share").classList.toggle("on",S.share);$("#c-share").setAttribute("aria-pressed",String(S.share));nudge();};
 function payload(){
-  return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,postcard:S.postcard?1:0,city:S.city,booked:S.booked,weekly:S.weekly?1:0,vip:S.vip?1:0,events:S.vip?EVENTS.filter(x=>S.events.includes(x)):[],came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
+  return {action:"wishlist",email:S.email,name:nm(),trade:S.trade,solo:S.solo?1:0,share:S.share?1:0,postcard:S.postcard?1:0,city:S.city,booked:S.booked,weekly:S.weekly?1:0,comment:S.comment.trim(),vip:S.vip?1:0,events:S.vip?EVENTS.filter(x=>S.events.includes(x)):[],came_by:S.cameBy?S.cameBy:(!S.seen.length?(S.way==="own"?"typed it in":"list"):S.seen.length<FIRST?"some pictures":"all pictures")+(WITH?", invited":""),line_note:S.line.trim(),
     wishes:S.picks.map((id,i)=>{const it=ITEM[id]||{cat:"other",year:"",month:""},m=S.meta[id]||blank();return {rank:i+1,id,name:wname(id),cat:it.cat,years:it.year&&!m.nohost?[it.year]:inOrder(m.years,YEARS),months:it.month&&!m.nohost?(id==="h-tahiti"&&riversOf(id).length?riversOf(id).flatMap(v=>WIN[v].split(",")):it.month.split(",")):inOrder(m.months,[ANY].concat(MONTHS)),budget_aud:m.budget,party:m.party||"",others:m.others||"",note:m.note.trim(),soon:m.soon?1:0,how:howOf(it,m),own_years:setDates(it)&&m.own?inOrder(m.years,YEARS):[],own_months:setDates(it)&&m.own?inOrder(m.months,[ANY].concat(MONTHS)):[]};}),
     declined:S.seen.filter(id=>!S.picks.includes(id)),
     sailed:Object.entries(S.sailed).map(([id,n])=>({line:LINE[id].name,n})),sailed_other:S.otherLine.trim(),
@@ -1287,7 +1304,7 @@ function drawList(p){
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
   else $("#done-sub").textContent=note?note:LIVE?(mailed?"You have put it out there to the universe. Now let us make it happen. Your list is saved, so check your email for your private link. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
-  drawOffers(p); $("#life-match").hidden=$("#wl-offers").hidden; drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
+  { const c=$("#d-comment"); if(document.activeElement!==c)c.value=S.comment; } drawOffers(p); $("#life-match").hidden=$("#wl-offers").hidden; drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
   $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${soonBtn(w.id,w.soon)}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   if(held){const b=$(`[data-soon="${held}"]`);if(b)b.focus({preventScroll:true});}
   const saved=LIVE?[]:SAMPLE;
@@ -1317,7 +1334,7 @@ async function pushChanges(){
 /* the private link page hands the saved list over in this tab only, never in the address */
 function openSaved(o){
   S=fresh(); const by=n=>LINES.find(l=>l.name===n);
-  Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),postcard:!!Number(o.postcard),city:o.city||"",booked:o.booked||"",weekly:!!Number(o.weekly),vip:!!Number(o.vip),events:(o.events||[]).filter(x=>EVENTS.includes(x)),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
+  Object.assign(S,{name:o.name||"",email:o.email||"",trade:o.trade||"",solo:!!Number(o.solo),share:!!Number(o.share),postcard:!!Number(o.postcard),city:o.city||"",booked:o.booked||"",weekly:!!Number(o.weekly),vip:!!Number(o.vip),comment:o.comment||"",events:(o.events||[]).filter(x=>EVENTS.includes(x)),cameBy:o.came_by||"",line:o.line_note||"",otherLine:o.sailed_other||"",offered:true,editing:true,seen:(o.declined||[]).filter(id=>ITEM[id])});
   (o.wishes||[]).slice().sort((a,b)=>a.rank-b.rank).forEach(w=>{
     if(w.id==="other")S.other=w.name||""; else if(/^own-\d+$/.test(w.id))ownItem(w.id,String(w.name||"My trip")); else if(!ITEM[w.id])return;
     const it=ITEM[w.id]||{cat:"other",year:""},m=blank(),how=w.how||[]; S.picks.push(w.id);
