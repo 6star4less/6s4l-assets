@@ -405,9 +405,9 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <div class="field"><label for="f-trade">Airline or travel industry?</label>
     <select id="f-trade"><option value="">No connection</option><option>Airline staff, current</option><option>Airline staff, retired</option><option>Parent of airline staff</option><option>Friend of airline staff</option><option>Cruise line staff</option><option>Travel agent</option><option>ATC 5</option><option>Other</option></select>
     <p class="hint">You may qualify for special rates.</p></div>
-  <div class="field"><label for="f-city">Nearest city</label><select id="f-city"><option value="">Choose if you like</option><option>Sydney</option><option>Melbourne</option><option>Brisbane</option><option>Gold Coast</option><option>Perth</option><option>Adelaide</option><option>Hobart</option><option>Canberra</option><option>Darwin</option><option>Cairns</option><option>Newcastle</option><option>Somewhere else in Australia</option><option>Auckland</option><option>Wellington</option><option>Christchurch</option><option>Somewhere else in New Zealand</option><option>Another country</option></select></div>
   <button class="consent" id="c-vip" type="button" aria-pressed="false" aria-expanded="false" aria-controls="vip-box" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Add me to your VIP event list</b>Be invited to cruise line events and information sessions. You choose which ones.</p></button>
-  <div class="summary" id="vip-box" hidden style="margin:0 0 14px"><p class="hint" style="margin:0 0 12px">Tap the ones you want. Leave them all blank and I will invite you to everything.</p><div class="field" style="margin-bottom:14px"><label id="ev-l1">Cruise lines</label><div class="chips" id="ev-lines" role="group" aria-labelledby="ev-l1"></div></div><div class="field" style="margin-bottom:8px"><label id="ev-l2">Information sessions</label><div class="chips" id="ev-topics" role="group" aria-labelledby="ev-l2"></div></div><p class="hint" id="ev-city" style="color:var(--blue)" hidden>Pick your nearest city above, so I know which events to invite you to.</p></div>
+  <div class="summary" id="vip-box" hidden style="margin:0 0 14px"><p class="hint" style="margin:0 0 12px">Tap the ones you want. Leave them all blank and I will invite you to everything.</p><div class="field" style="margin-bottom:14px"><label id="ev-l1">Cruise lines</label><div class="chips" id="ev-lines" role="group" aria-labelledby="ev-l1"></div></div><div class="field" style="margin-bottom:8px"><label id="ev-l2">Information sessions</label><div class="chips" id="ev-topics" role="group" aria-labelledby="ev-l2"></div></div></div>
+  <div class="field"><label for="f-city">Nearest city</label><select id="f-city"><option value="">Choose if you like</option><option>Sydney</option><option>Melbourne</option><option>Brisbane</option><option>Gold Coast</option><option>Perth</option><option>Adelaide</option><option>Hobart</option><option>Canberra</option><option>Darwin</option><option>Cairns</option><option>Newcastle</option><option>Somewhere else in Australia</option><option>Auckland</option><option>Wellington</option><option>Christchurch</option><option>Somewhere else in New Zealand</option><option>Another country</option></select><p class="hint" id="ev-city" style="color:var(--blue)" hidden>Pick one, so I know which events to invite you to.</p></div>
   <div class="field"><label id="bk-l">Have you booked with me before?</label><div class="chips" id="f-booked" role="group" aria-labelledby="bk-l"><button class="chip" type="button" data-bk="yes">Yes</button><button class="chip" type="button" data-bk="no">Not yet</button></div></div>
   <button class="consent" id="c-weekly" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Send me your weekly wrap</b>My best deals and news, once a week. This is on top of your wish list emails. Stop any time.</p></button>
   <button class="consent" id="c-solo" type="button" aria-pressed="false" style="margin-bottom:10px"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>I travel solo</b>Send me the best solo fares.</p></button>
@@ -720,13 +720,13 @@ const hFits=id=>(HMATCH[id]||[]).some(x=>S.picks.includes(x));
 function drawAcc(){
   $("#acc").innerHTML=CAT.map(c=>{
     const n=c.k==="other"?(S.other.trim()?1:0)+ownIds().length:S.picks.filter(p=>ITEM[p]&&(ITEM[p].cat===c.k||(p==="golf"&&c.k==="cruise"))).length, open=S.open.includes(c.k);
-    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;
+    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv">${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;
     const inner=c.k==="other"
       ? `${ownIds().map(id=>`<div class="ownrow"><span>${esc(ITEM[id].name)}</span><button class="lnk" type="button" data-pick="${id}">Remove</button></div>`).join("")}<button class="showall" type="button" data-typein="1" style="margin:0 0 10px">Type in a cruise or a trip</button>${S.other.trim()?`<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="EXAMPLE: Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
          <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" placeholder="EXAMPLE: Seabourn" value="${esc(S.line)}"></div>`:""}`
       : c.k==="hosted"
       ? (([its,btn])=>`${BK?`<div class="bkin">${bkSVG(2)}<span><b>The threshold bucket. Jump in.</b>Most hosted trips need enough people to make them happen. Tick one and you are in its bucket. The more people who jump in, the closer it gets.</span></div>`:""}<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell hc"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b>${hFits(i[0])?'<small style="color:var(--blue);font-weight:700">Matches your picks</small>':""}<small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
-      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&RIVERS[i[0]]?`<div class="riv">${riverPick(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
+      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map(i=>{const on=S.picks.includes(i[0]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv">${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
     return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small${c.k==="hosted"&&Object.keys(HMATCH).some(hFits)?' style="color:var(--blue);font-weight:700"':""}>${(h=>c.k==="hosted"&&h?`Potentially ${h} that match${h===1?"es":""} what you have selected so far`:c.eg)(Object.keys(HMATCH).filter(hFits).length)}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><i class="shx">${open?"Close":""}</i></button><div class="in"${open?"":" hidden"}>${c.k==="sport"?`<a class="railtop" href="${DEALS}sport-calendar.html" target="_blank" rel="noopener"><b>Open the sport events calendar</b><span>The big events of 2027 and 2028, with dates, packages and the cruises that are in town at the time. Tick the ones you want here.</span></a><a class="railtop" href="${DEALS}golf-cruises.html" target="_blank" rel="noopener"><b>See all 17 golf cruises</b><span>Play as you sail with Azamara, 2027 and 2028. Maps, ports and golf prices.</span></a>`:""}${c.k==="train"&&railOn?`<a class="railtop" href="${RAILPDF}" target="_blank" rel="noopener"><b>Open the luxury rail brochure</b><span>94 pages of train trips for 2027 and 2028, from Railbookers. Find one you love, tick it here and I will arrange it for you.</span></a>`:""}${inner}<button class="shut" type="button" data-shut="1">Close ${c.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button></div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
@@ -739,14 +739,15 @@ $("#acc").addEventListener("click",e=>{
   const al=e.target.closest("[data-all]");
   if(al){ S.all.push(al.dataset.all); drawAcc(); return; }
   if(e.target.closest("[data-typein]")){ drawOwn(); go("s-own"); return; }
-  const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"); let f="";
+  const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"),vp=e.target.closest("[data-vip]"); let f="";
+  if(vp){ vipSet(vp.dataset.vip); f=`[data-vip="${vp.dataset.vip}"]`; } else
   if(mm){const d=mm.dataset,m=S.meta[d.mm]||(S.meta[d.mm]=blank());touch(d.mm);pickMulti(m.rivers,d.v,soloOf("rivers",d.mm));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
   else if(s){const k=s.dataset.sec,i=S.open.indexOf(k); if(i<0)S.open.push(k); else S.open.splice(i,1); f=`[data-sec="${k}"]`;}
   else if(p){toggle(p.dataset.pick); f=`[data-pick="${p.dataset.pick}"]`;}
   else return;
   drawAcc(); const el=$("#acc "+f); if(el)el.focus({preventScroll:true});
 });
-$("#acc").addEventListener("input",e=>{ if(e.target.id==="q-other")S.other=e.target.value; if(e.target.id==="q-line")S.line=e.target.value; });
+$("#acc").addEventListener("input",e=>{ if(e.target.dataset.vcity)S.city=e.target.value; if(e.target.id==="q-other")S.other=e.target.value; if(e.target.id==="q-line")S.line=e.target.value; });
 $("#q-next").onclick=()=>S.editing?finishEdit():afterPicks();
 const wishes=()=>S.picks.concat(S.other.trim()&&!S.picks.includes("other")?["other"]:[]).filter(id=>id!=="other"||S.other.trim());
 function afterPicks(){
@@ -755,11 +756,11 @@ function afterPicks(){
 }
 
 /* ---------- order, dates and price ---------- */
-const ANYR="Any river", SPT=["On a cruise","Tickets and hotel only"], WIN={"March to June":"Mar,Apr,May,Jun","July to September":"Jul,Aug,Sep"}, RIVERS={"h-tahiti":Object.keys(WIN),games:SPT,monaco:SPT,theopen:SPT,ryder:SPT,wimbledon:SPT,rwc:SPT,f1:["Melbourne","Miami","Silverstone","Singapore","Abu Dhabi","Any race"],euroriver:["Danube","Rhine","Moselle","Main","Rhône and Saône","Seine","Douro","Garonne, Bordeaux","Elbe",ANYR],xmas:["Danube","Rhine","Moselle","Main",ANYR]};
+const ANYR="Any river", SPT=["On a cruise","Tickets and hotel only"], WIN={"March to June":"Mar,Apr,May,Jun","July to September":"Jul,Aug,Sep"}, RIVERS={antarctica:["Standard","Extended with the Falklands and South Georgia"],"h-tahiti":Object.keys(WIN),games:SPT,monaco:SPT,theopen:SPT,ryder:SPT,wimbledon:SPT,rwc:SPT,f1:["Melbourne","Miami","Silverstone","Singapore","Abu Dhabi","Any race"],euroriver:["Danube","Rhine","Moselle","Main","Rhône and Saône","Seine","Douro","Garonne, Bordeaux","Elbe",ANYR],xmas:["Danube","Rhine","Moselle","Main",ANYR]};
 const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOrder(p,RIVERS[id]):[]; };
 /* the rivers travel in the trip name, so the sheet, the email page and the summary all carry them */
 const wname=id=>{ if(id==="other")return S.other.trim(); const v=riversOf(id); return ITEM[id].name+(v.length?": "+v.map(x=>x.replace(",","")).join(", "):""); };
-const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),id==="h-tahiti"?"When in 2027? Pick both if either suits":RIVERS[id]===SPT?"Cruise or land? Pick both if either suits":id==="f1"?"Which races? Pick all that suit":"Which rivers? Pick all that suit"):"";
+const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),id==="h-tahiti"?"When in 2027? Pick both if either suits":RIVERS[id]===SPT?"Cruise or land? Pick both if either suits":id==="antarctica"?"Which voyage? Standard is 7 to 15 nights, extended is 16 to 25. Pick both if either suits":id==="f1"?"Which races? Pick all that suit":"Which rivers? Pick all that suit"):"";
 const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false,nohost:false,soon:false});
 /* Tick as many as you like. "Any month" and "No date yet" stand alone, so they clear the rest. */
 function pickMulti(list,v,solo){ const i=list.indexOf(v); if(i>-1){list.splice(i,1);return;} if(v===solo)list.length=0; else {const s=list.indexOf(solo);if(s>-1)list.splice(s,1);} list.push(v); }
@@ -800,13 +801,14 @@ function drawWhen(){
     const body=open?`<div class="more">${infoLink(id)}${quick&&!askDate?`<div class="lb">Which years? Only if you know</div>`+yearsFor(YEARS,"yrs"):""}${id==="h-tahiti"?"":riverPick(id)}${it.year?"":multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")}${howBox(id,it,m)}
       <div class="lb">Who is coming?</div>${count(id,"party",m.party,"People in my party","")}${count(id,"others",m.others,"Others who might be interested","Friends, family, the couple you met on your last cruise")}
       <div class="lb">Rough budget per person, in Australian dollars</div><div class="chips">${BUDGET.map(v=>`<button type="button" class="chip${m.budget===v?" on":""}" data-bd="${id}" data-v="${v}" aria-pressed="${m.budget===v}">${v}</button>`).join("")}</div>
-      <label class="lb" for="nt-${id}">My notes</label><textarea id="nt-${id}" data-m="${id}" data-f="note" placeholder="${eg(EG_NOTE,i)}">${esc(m.note)}</textarea></div>`:"";
+      ${vipTrip(id)}<label class="lb" for="nt-${id}">My notes</label><textarea id="nt-${id}" data-m="${id}" data-f="note" placeholder="${eg(EG_NOTE,i)}">${esc(m.note)}</textarea></div>`:"";
     return `<div class="wish"><div class="rankrow"><span class="pos">${i+1}</span><button type="button" class="hd" data-ow="${id}" aria-expanded="${open}"><b>${esc(wname(id))}</b>${line?`<small>${esc(line)}</small>`:""}<u>${open?"Close":"Refine what it is you want"}</u>${open?"":' <i class="optl">Optional</i>'}</button><span class="mv"><button type="button" data-mv="${i}" data-by="-1" ${i?"":"disabled"} aria-label="Move up">↑</button><button type="button" data-mv="${i}" data-by="1" ${i<S.picks.length-1?"":"disabled"} aria-label="Move down">↓</button></span></div>${many?soonBtn(id,m.soon):""}${years}${body}</div>`;
   }).join("");
 }
 function touch(id){ if(!S.touched.includes(id))S.touched.push(id); }
 $("#whenlist").addEventListener("click",e=>{
-  const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"),ow2=e.target.closest("[data-own]"),so=e.target.closest("[data-soon]"); let f="";
+  const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"),ow2=e.target.closest("[data-own]"),so=e.target.closest("[data-soon]"),vp=e.target.closest("[data-vip]"); let f="";
+  if(vp){ vipSet(vp.dataset.vip); f=`[data-vip="${vp.dataset.vip}"]`; } else
   if(mv){const a=+mv.dataset.mv,c=a+(+mv.dataset.by);[S.picks[a],S.picks[c]]=[S.picks[c],S.picks[a]];}
   else if(so){const i=so.dataset.soon;touch(i);S.meta[i].soon=!S.meta[i].soon;f=`[data-soon="${i}"]`;}
   else if(ow){S.openWish=S.openWish===ow.dataset.ow?"":ow.dataset.ow;f=`[data-ow="${ow.dataset.ow}"]`;}
@@ -817,7 +819,7 @@ $("#whenlist").addEventListener("click",e=>{
   else return;
   drawWhen(); const el=f&&$("#whenlist "+f); if(el)el.focus({preventScroll:true});
 });
-$("#whenlist").addEventListener("input",e=>{const d=e.target.dataset;if(d.m){touch(d.m);S.meta[d.m][d.f]=e.target.value;}});
+$("#whenlist").addEventListener("input",e=>{const d=e.target.dataset;if(d.vcity)S.city=e.target.value;if(d.m){touch(d.m);S.meta[d.m][d.f]=e.target.value;}});
 $("#w-next").onclick=()=>S.editing?finishEdit():afterWhen();
 function afterWhen(){ if(S.picks.length>=MANY){ const k=id=>S.meta[id]&&S.meta[id].soon?0:1; S.picks.sort((a,b)=>k(a)-k(b)); }   /* short list first, their own order kept */
   if(S.offered){ drawSave(); go("s-save"); } else { paintSail(); go("s-sailed"); } }
@@ -981,10 +983,17 @@ const faqLink=(id,cls)=>FAQ[id]?`<a class="${cls}" target="_blank" rel="noopener
 function lineText(id){ const n=S.sailed[id]||0,k=S.keen[id]||0; return [n?`Sailed ${n===1?"once":n===2?"twice":n+" times"}`:"",KEEN[k]].filter(Boolean).join(". "); }
 function lineBody(l){
   const n=S.sailed[l.id]||0,k=S.keen[l.id]||0;
-  return `<div class="body">${faqLink(l.id,"lnk")}${sideLink(l.id)}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I only pass this on if you say so on the last page, and never with your name.</p></div>`;
+  return `<div class="body">${faqLink(l.id,"lnk")}${sideLink(l.id)}<div class="cnt"><span><b>Times sailed</b><small>Everything, not just with me</small></span><button type="button" data-n="-1" aria-label="One fewer on ${l.name}">−</button><em>${n}</em><button type="button" data-n="1" aria-label="One more on ${l.name}">+</button></div>${l.sell?`<div class="keen"><div class="lb">${n?"Would you sail with them again?":"How much do you want to try them?"}</div><div class="four" role="group" aria-label="How keen are you on ${l.name}">${KEEN.slice(1).map((w,i)=>`<button type="button" data-kv="${i+1}" class="chip${k===i+1?" on":""}" aria-pressed="${k===i+1}">${w}</button>`).join("")}</div></div>`:""}${vipRow(l)}<label class="lb" for="mg-${l.id}">A message for them, if you have one</label><textarea class="mg" id="mg-${l.id}" data-msg="${l.id}" placeholder="${eg(EG_MSG,LINES.indexOf(l))}">${esc((S.detail[l.id]||{}).msg||"")}</textarea><p class="hint">I only pass this on if you say so on the last page, and never with your name.</p></div>`;
 }
+/* the VIP event list, by line. On the list with nothing picked means everything, so taking one line off keeps the rest */
+/* trips with an information session: trip id to [name on the list, how the tick says it] */
+const EV_TRIP={antarctica:["Antarctica","Antarctica"],southgeorgia:["Antarctica","Antarctica"],galapagos:["The Galapagos","Galapagos"],"h-galapagos":["The Galapagos","Galapagos"],kimberley:["The Kimberley","Kimberley"],"h-kimberley":["The Kimberley","Kimberley"],gorillas:["Mountain gorillas","mountain gorilla"],safari:["African safaris","safari"],golf:["Golf cruises","golf cruise"]};
+const evOf=id=>EV_TRIP[id]?EV_TRIP[id][0]:(EV_LINES.find(x=>x.slice(1).includes(id))||[""])[0], vipOn=id=>S.vip&&!!evOf(id)&&(!S.events.length||S.events.includes(evOf(id)));
+function vipSet(id){ const n=evOf(id); if(!S.vip){ S.vip=true; S.events=[n]; } else if(vipOn(id)){ S.events=(S.events.length?S.events:EVENTS).filter(x=>x!==n); if(!S.events.length)S.vip=false; } else S.events=S.events.concat(n); }
+function vipRow(l){ const n=evOf(l.id),on=vipOn(l.id); return n?`<button class="consent${on?" on":""}" type="button" data-vip="${l.id}" aria-pressed="${on}" style="margin:14px 0 4px"><span class="box">${TICK}</span><p><b>Add me to the VIP list for ${EV_TRIP[l.id]?EV_TRIP[l.id][1]:n} events</b>I will invite you when there is one near you.</p></button>${on?`<div class="field" style="margin:10px 0 4px"><label for="vc-${l.id}">Nearest city</label><select id="vc-${l.id}" data-vcity="1">${[...$("#f-city").options].map(o=>`<option value="${o.value}"${o.value===S.city?" selected":""}>${o.text}</option>`).join("")}</select></div>`:""}`:""; }
+const vipTrip=id=>EV_TRIP[id]?vipRow({id}):"";
 const msgOf=id=>((S.detail[id]||{}).msg||"").trim();
-const lineTag=id=>[lineText(id),msgOf(id)?"Message added":""].filter(Boolean).join(". ");
+const lineTag=id=>[lineText(id),msgOf(id)?"Message added":"",vipOn(id)&&S.events.length?"VIP events":""].filter(Boolean).join(". ");
 const groupCount=g=>LINES.filter(l=>g[2].includes(l.tier)&&lineTag(l.id)).length;
 /* Every hint starts with EXAMPLE, so nobody thinks it is already filled in and will be sent. They vary from box to box. */
 const EG_MSG=["The single supplement has always stopped me","I would book tomorrow with flights included","More short voyages close to home, please","Loved the crew, now I want a new itinerary","We would bring another couple for the right deal"];
@@ -1008,10 +1017,11 @@ $("#lines-more").onclick=()=>{ S.fullLines=true; if(!S.lineGroups.length)S.lineG
 function sailCount(){
   const t=Object.values(S.sailed).reduce((a,b)=>a+b,0),w=wanted().length;
   $("#sail-count").textContent=[t?`${t} sailing${t>1?"s":""}`:"",w?`${w} line${w>1?"s":""} you want to sail`:""].filter(Boolean).join(", ");
-  $("#sail-next").textContent=S.editing?"Save changes":t||w||S.otherLine.trim()||Object.keys(S.keen).length?"Next":"Skip this";
+  $("#sail-next").textContent=S.editing?"Save changes":t||w||S.otherLine.trim()||S.vip||Object.keys(S.keen).length?"Next":"Skip this";
 }
 $("#linelist").addEventListener("click",e=>{
-  const g=e.target.closest("[data-lg]"),o=e.target.closest("[data-ol]"),n=e.target.closest("[data-n]"),kv=e.target.closest("[data-kv]"); let f="";
+  const g=e.target.closest("[data-lg]"),o=e.target.closest("[data-ol]"),n=e.target.closest("[data-n]"),kv=e.target.closest("[data-kv]"),vp=e.target.closest("[data-vip]"); let f="";
+  if(vp){ vipSet(vp.dataset.vip); f=`[data-vip="${vp.dataset.vip}"]`; } else
   if(kv){const id=kv.closest("[data-line]").dataset.line,v=+kv.dataset.kv;if(S.keen[id]===v)delete S.keen[id];else S.keen[id]=v;f=`[data-line="${id}"] [data-kv="${v}"]`;}   /* tap again to clear */
   else if(g){const k=g.dataset.lg,i=S.lineGroups.indexOf(k);if(i<0)S.lineGroups.push(k);else S.lineGroups.splice(i,1);f=`[data-lg="${k}"]`;}
   else if(o){S.openLine=S.openLine===o.dataset.ol?"":o.dataset.ol;f=`[data-ol="${o.dataset.ol}"]`;}
@@ -1022,6 +1032,7 @@ $("#linelist").addEventListener("click",e=>{
 });
 /* the message is updated in place: redrawing the row would close the keyboard */
 $("#linelist").addEventListener("input",e=>{
+  if(e.target.dataset.vcity){ S.city=e.target.value; return; }
   const id=e.target.dataset.msg; if(!id)return;
   (S.detail[id]||(S.detail[id]={where:"",years:[],months:[],budget:"",msg:""})).msg=e.target.value;
   const lt=$(`#linelist [data-lt="${id}"]`),sec=e.target.closest(".sec"),n=groupCount(GROUPS.find(g=>g[0]===sec.dataset.g));
@@ -1048,9 +1059,9 @@ $("#f-trade").addEventListener("input",e=>S.trade=e.target.value);
 $("#f-city").addEventListener("input",e=>{S.city=e.target.value;drawVip();});
 /* [name on the button and in the report, the line ids that count as loving it] */
 const EV_LINES=[["Seabourn","seabourn","seabournexp"],["Silversea","silversea","silverseaexp"],["Regent Seven Seas","regent"],["Scenic","scenic","scenicexp","scenicriver"],["Emerald","emerald","emeraldexp","emeraldriver"],["Oceania","oceania"],["Azamara","azamara"],["Windstar","windstar"],["HX","hx"],["Ponant","ponant","ponantexp"],["Explora Journeys","explora"],["Crystal","crystal"],["Orient Express","oe"],["Ritz-Carlton","ritz"]];
-const EV_TOPICS=["Antarctica","The Galapagos","The Kimberley","Golf cruises","Luxury trains with Railbookers","Major sports events"], EVENTS=EV_LINES.map(l=>l[0]).concat(EV_TOPICS);
+const EV_TOPICS=["Antarctica","The Galapagos","The Kimberley","Mountain gorillas","African safaris","Golf cruises","Luxury trains with Railbookers","Major sports events"], EVENTS=EV_LINES.map(l=>l[0]).concat(EV_TOPICS);
 function drawVip(){ const love=l=>l.slice(1).some(id=>(S.keen[id]||0)>=WANT)?0:1, chip=n=>{const on=S.events.includes(n);return `<button type="button" class="chip${on?" on":""}" data-ev="${esc(n)}" aria-pressed="${on}">${esc(n)}</button>`;};
-  $("#c-vip").classList.toggle("on",S.vip); $("#c-vip").setAttribute("aria-pressed",String(S.vip)); $("#c-vip").setAttribute("aria-expanded",String(S.vip)); $("#vip-box").hidden=!S.vip; $("#ev-city").hidden=!!S.city;
+  $("#c-vip").classList.toggle("on",S.vip); $("#c-vip").setAttribute("aria-pressed",String(S.vip)); $("#c-vip").setAttribute("aria-expanded",String(S.vip)); $("#vip-box").hidden=!S.vip; $("#ev-city").hidden=!S.vip||!!S.city;
   $("#ev-lines").innerHTML=EV_LINES.slice().sort((a,b)=>love(a)-love(b)).map(l=>chip(l[0])).join(""); $("#ev-topics").innerHTML=EV_TOPICS.map(chip).join(""); }
 $("#c-vip").onclick=()=>{ S.vip=!S.vip; drawVip(); };
 $("#vip-box").addEventListener("click",e=>{ const b=e.target.closest("[data-ev]"); if(!b)return; const n=b.dataset.ev; S.events=S.events.includes(n)?S.events.filter(x=>x!==n):S.events.concat(n); drawVip(); const f=$(`[data-ev="${n}"]`); if(f)f.focus({preventScroll:true}); });
