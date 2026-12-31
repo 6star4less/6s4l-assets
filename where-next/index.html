@@ -414,16 +414,17 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
   <p style="font:700 13px/1.4 Raleway,sans-serif;color:var(--blue);margin:22px 0 0">Where in the World</p>
   <h1 id="wl-title" style="margin-top:3px">My wish list</h1>
   <p class="sub" id="done-sub" role="status" style="margin-bottom:12px"></p>
-  <div class="summary life" id="wl-life"><h3>You have created the ultimate to do list for life</h3><p>Well, at least the most enjoyable parts of life.</p><p>This is not a one off. It is a living, breathing thing that will change and evolve as you do.</p><ul><li><b>It is saved.</b> Your private link is in your email, and opens your list on any device.</li><li><b>Keep it alive.</b> Add, change and remove trips whenever you like.</li><li><b>Share it</b> with your loved ones, and the people you holiday with, or would like to.</li></ul><button class="btn" type="button" id="life-share">Share my list</button></div>
+  <div class="summary life" id="wl-life"><h3>You have created the ultimate to do list for life</h3><p>Well, at least the most enjoyable parts of life.</p><p>This is not a one off. It is a living, breathing thing that will change and evolve as you do.</p><ul><li><b>It is saved.</b> Your private link is in your email, and opens your list on any device.</li><li><b>Keep it alive.</b> Add, change and remove trips whenever you like.</li><li><b>Share it</b> with your loved ones, and the people you holiday with, or would like to.</li></ul><button class="btn" type="button" id="life-share">Share my list</button><button class="btn ghost" type="button" id="life-match" style="margin-top:9px">See cruises that match</button></div>
   <div class="summary" id="wl-card"><h3>Want to make it happen?</h3><p style="margin:0 0 12px;font:600 14.5px/1.5 Raleway,sans-serif"><b style="font-weight:800">Vision boards work.</b> Want a free glossy postcard to put up on your fridge? I will send you a glamorous, high quality one.</p><button class="consent" id="c-card" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p><b>Yes please, count me in</b><span id="card-say"></span></p></button></div>
   <div class="summary" id="wl-change"><h3>Change my list</h3><div class="chips"><button class="chip" type="button" data-ed="s-form">Trips</button><button class="chip" type="button" data-ed="s-when">Order and dates</button><button class="chip" type="button" data-ed="s-sailed">Cruise lines</button><button class="chip" type="button" data-ed="s-save">My details</button></div></div>
-  <div class="summary" id="wl-offers" hidden></div>
   <div class="summary"><h3>Trips I want</h3><div id="wl-focus"></div><div id="wl-trips"></div><button class="lnk" type="button" data-ed="s-form">Add or remove trips</button><button class="lnk" type="button" data-ed="s-when">Change order and dates</button></div>
   <div class="summary" id="wl-with" hidden></div>
   <div class="summary" id="wl-share" hidden></div>
   <div class="summary" id="wl-saved-box"><h3>Cruises I have saved</h3><div id="wl-saved"></div><a class="lnk" href="https://www.6star4less.com" target="_blank" rel="noopener">Find more on the price index</a></div>
   <div class="summary"><h3>Lines I want to sail</h3><div id="wl-dream"></div><button class="lnk" type="button" data-ed="s-sailed">Add or change lines</button></div>
   <div class="summary"><h3>My sailing record</h3><div id="wl-sailed"></div><button class="lnk" type="button" data-ed="s-sailed">Update my sailings</button></div>
+  <div class="summary" id="wl-offers" hidden></div>
+  <div class="summary life" id="wl-now"><h3>What to do now</h3><ul><li><b>Check your email.</b> Your private link comes from james@6star4less.com.</li><li><b>Like the look of a cruise?</b> Tap “Ask me about this one” and it comes straight to me.</li><li><b>Get your people together.</b> Send your list to anyone you would like to travel with.</li></ul><p>Then leave it with me. I will be in touch when something new fits your list.</p><img src="img/james_sign.png" alt="Fleet Captain James, 6 Star 4 Less" width="880" height="320" style="display:block;width:100%;max-width:300px;height:auto;margin:4px 0 14px"><button class="btn" type="button" data-share-now="1">Share my list</button><a class="btn ghost" href="https://www.6star4less.com" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:9px">See the price index</a></div>
   <div class="summary mock"><h3>What James gets (mockup only)</h3><div id="sum-raw" style="font:600 12px/1.7 ui-monospace,Menlo,monospace;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere"></div></div>
   <div class="foot mock"><button class="btn ghost" id="again">Start again</button></div>
 </section>
@@ -1087,24 +1088,24 @@ const lineId=n=>({Seabourn:"seabourn",Silversea:"silversea",Ponant:"ponant",Rege
 /* Every sailing for one trip, each marked match or close with the reason. */
 function sailings(w){
   const W=WHERE[w.id], D=SAIL; if(!W||!D||!D.rows) return [];
-  const ys=w.years.filter(y=>/^20\d\d$/.test(y)).map(Number); if(!ys.length) return [];
+  const ys=w.years.filter(y=>/^20\d\d$/.test(y)).map(Number), anyDate=!ys.length, last=iso(TWO_YEARS); if(anyDate){ const y=+iso(new Date()).slice(0,4); ys.push(y,y+1,y+2); }
   const ms=w.months.filter(m=>m!==ANY).map(m=>MONTHS.indexOf(m)), top=TOP[w.budget_aud]||Infinity, today=iso(new Date());
   const want=new Set(); ys.forEach(y=>(ms.length?ms:MONTHS.map((_,i)=>i)).forEach(m=>want.add(y*12+m)));
   const out=[];
   for(const x of D.rows){
-    if(x[2]<=today||!W.r.includes(D.regions[x[11]])||(W.n&&x[3]<W.n)) continue;
+    if(x[2]<=today||(anyDate&&x[2]>last)||!W.r.includes(D.regions[x[11]])||(W.n&&x[3]<W.n)) continue;
     const line=D.lines[x[0]], from=D.ports[x[4]], to=D.ports[x[5]], ship=D.ships[x[1]][1];
     if((D.notsold||[]).includes(line)||(W.p&&!W.p.includes(from)&&!W.p.includes(to))) continue;
     const keen=keenFor(line,D.regions[x[11]]);
     if(keen===1||((D.mid||[]).includes(line)&&keen<WANT)) continue;   /* not for me, or a cruise only line they did not ask for */
     const fix=(D.afix||{})[ship+"|"+x[2]], aud=fix?fix[0]:Math.round(x[7]*D.aud); if(!aud) continue;
     const mi=(+x[2].slice(0,4))*12+(+x[2].slice(5,7))-1, onDate=want.has(mi), near=!onDate&&(want.has(mi-1)||want.has(mi+1));
-    let why=""; if(onDate&&aud<=top) why=""; else if(near&&aud<=top) why="A month outside your dates"; else if(onDate&&aud<=top*OVER) why="Your dates, a little over your budget"; else continue;
-    const f=x[9]||"", deal=f.includes("p")?"Captain\u2019s Pick":/[sbmg]/.test(f)?"Special offer":x[8]<0?`Down US$${(-x[8]).toLocaleString("en-AU")} this week`:"";
-    out.push({line,ship,date:x[2],nights:x[3],from,to,aud,usd:fix?0:x[7],why,deal,keen,ref:x[14]||"",region:D.regions[x[11]],cabin:fix?fix[1]:D.cabins[x[6]]});
+    let why=""; if(onDate&&aud<=top) why=""; else if(near&&aud<=top) why="A month outside your dates"; else if(onDate&&aud<=top*OVER) why=anyDate?"A little over your budget":"Your dates, a little over your budget"; else continue;
+    const f=x[9]||"", deal=f.includes("p")?"Captain\u2019s Pick":x[8]<0?`Fell US$${(-x[8]).toLocaleString("en-AU")} at the last check`:"", hot=/[psbmg]/.test(f)||x[8]<0;   /* specials rank higher but are not named: some may have ended */
+    out.push({hot,anyDate,line,ship,date:x[2],nights:x[3],from,to,aud,usd:fix?0:x[7],why,deal,keen,ref:x[14]||"",region:D.regions[x[11]],cabin:fix?fix[1]:D.cabins[x[6]]});
   }
   const seen=new Set();
-  return out.sort((a,b)=>(a.why?1:0)-(b.why?1:0)||b.keen-a.keen||(b.deal?1:0)-(a.deal?1:0)||a.aud/a.nights-b.aud/b.nights)
+  return out.sort((a,b)=>(a.why?1:0)-(b.why?1:0)||b.keen-a.keen||(b.hot?1:0)-(a.hot?1:0)||a.aud/a.nights-b.aud/b.nights)
     .filter(x=>{const k=x.ship+x.date+x.nights;if(seen.has(k))return false;seen.add(k);return true;});
 }
 const oneShip=(l,n)=>{const s=new Set();return l.filter(x=>!s.has(x.ship)&&s.add(x.ship)).slice(0,n);};
@@ -1197,15 +1198,13 @@ $("#wl-trips").addEventListener("click",async e=>{
 /* Asked once the list is saved. Offers are sailings with a reason to look: a pick, a special, or a fall this week.
    Two a trip and five in all. If none has a reason, the best fitting sailings show instead, and it says so. */
 function offersFor(p){
-  const all=p.wishes.filter(w=>WHERE[w.id]).flatMap(w=>oneShip(sailings(w),40).map(x=>Object.assign({w},x))), pick=l=>{const n={};return l.filter(x=>(n[x.w.id]=(n[x.w.id]||0)+1)<=2).slice(0,5);};
-  const deals=pick(all.filter(x=>x.deal)); return deals.length?{l:deals,real:true}:{l:pick(all),real:false};
+  const all=p.wishes.filter(w=>WHERE[w.id]).sort((a,b)=>b.soon-a.soon||a.rank-b.rank).flatMap(w=>oneShip(sailings(w),40).map(x=>Object.assign({w},x))), pick=l=>{const n={};return l.filter(x=>(n[x.w.id]=(n[x.w.id]||0)+1)<=2).slice(0,5);};
+  const deals=pick(all.filter(x=>x.hot)); return deals.length?{l:deals,real:true}:{l:pick(all),real:false};
 }
 function drawOffers(p){
   const el=$("#wl-offers"); el.hidden=!(SAIL&&SAIL.rows); if(el.hidden)return;
-  if(!S.offers){ el.innerHTML=`<h3>Your list is done</h3><p class="ask">Want to see any offers that match your wish list, or come close?</p><div class="chips"><button class="chip" type="button" data-of="yes">Yes, show me</button><button class="chip" type="button" data-of="no">Not now</button></div>`; return; }
-  if(S.offers==="no"){ el.innerHTML=`<button class="lnk" type="button" data-of="yes" style="padding-top:0">See offers that match my wish list</button>`; return; }
   const o=offersFor(p), dated=p.wishes.some(w=>WHERE[w.id]&&w.years.some(y=>/^20/.test(y)));
-  el.innerHTML=`<h3>Offers for you</h3>${o.l.length?(o.real?"":`<p class="hint" style="margin:0 0 8px">No specials on your dates this week. These sailings fit your list.</p>`)+o.l.map(x=>`<div class="li"><span><b>${esc(x.ship)}: ${esc(x.w.name.replace(/^The /,"the "))}</b><small>${esc(sailText(x))}</small><small>${esc(fareText(x))}</small><small>${esc([x.deal,x.why].filter(Boolean).join(". "))}</small><a class="lnk" href="${esc(enquire(x))}" target="_blank" rel="noopener">Ask me about this one</a></span><span class="fare"><small class="${x.why?"":"dn"}">${x.why?"Close":"Match"}</small></span></div>`).join("")+`<p class="hint">Lowest cabin, per person sharing, checked ${esc(SAIL.built||"")}. Fares move, so check with me before you decide.</p>`:dated?`<p class="hint" style="margin:0">Nothing fits your dates and budget right now. I will let you know when something does.</p>`:p.wishes.some(w=>WHERE[w.id])?`<p class="ask" style="margin-bottom:10px">When would you like to go?</p><p class="hint" style="margin:0 0 12px">Tap a year or two on your trips and I will show you what matches.</p><button class="chip" type="button" data-ed="s-when">Add my dates</button>`:`<p class="hint" style="margin:0">I will send you ideas for these myself.</p>`}`;
+  el.innerHTML=`<h3>Cruises that match your list today</h3>${o.l.length?(o.l.some(x=>x.anyDate)?`<p class="hint" style="margin:0 0 8px">Where you have not picked a year, I have looked at any date in the next two years. <button class="lnk" type="button" data-ed="s-when" style="padding:0">Add my dates</button></p>`:"")+o.l.map(x=>`<div class="li"><span><b>${esc(x.ship)}: ${esc(x.w.name.replace(/^The /,"the "))}</b><small>${esc(sailText(x))}</small><small>${esc(fareText(x))}</small><small>${esc([x.deal,x.why].filter(Boolean).join(". "))}</small><a class="lnk" href="${esc(enquire(x))}" target="_blank" rel="noopener">Ask me about this one</a></span><span class="fare"><small class="${x.why?"":"dn"}">${x.why?"Close":"Match"}</small></span></div>`).join("")+`<p class="hint">Lowest cabin, per person sharing, checked ${esc(SAIL.built||"")}. Fares move, so check with me before you decide.</p>`:dated?`<p class="hint" style="margin:0">Nothing fits your dates and budget right now. I will let you know when something does.</p>`:p.wishes.some(w=>WHERE[w.id])?`<p class="ask" style="margin-bottom:10px">When would you like to go?</p><p class="hint" style="margin:0 0 12px">Tap a year or two on your trips and I will show you what matches.</p><button class="chip" type="button" data-ed="s-when">Add my dates</button>`:`<p class="hint" style="margin:0">I will send you ideas for these myself.</p>`}`;
 }
 $("#wl-offers").addEventListener("click",e=>{const b=e.target.closest("[data-of]");if(b){S.offers=b.dataset.of;drawOffers(payload());}});
 const SAMPLE=[{ship:"Example ship one",line:"Seabourn",when:"14 Oct 2027",n:14,was:7200,now:6750,cabins:"9 balcony cabins left"},{ship:"Example ship two",line:"Azamara",when:"3 Jun 2027",n:10,was:3100,now:3250,cabins:""}];
@@ -1223,6 +1222,8 @@ $("#wl-trips").addEventListener("click",e=>{ const b=e.target.closest("[data-soo
   m.soon=!m.soon; b.setAttribute("aria-pressed",String(m.soon)); b.querySelector("span").textContent=soonText(m.soon); drawFocus(payload()); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); });
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&soonT)saveSoon(); });
 const drawCard=()=>{ $("#c-card").classList.toggle("on",S.postcard); $("#c-card").setAttribute("aria-pressed",String(S.postcard)); $("#card-say").textContent=S.postcard?"You are in. I will be in touch when I am ready to launch this.":"I will be in touch when I am ready to launch this. No address needed now."; };
+$("#life-match").onclick=()=>$("#wl-offers").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+$("[data-share-now]").onclick=()=>$("#life-share").click();
 $("#c-card").onclick=()=>{ S.postcard=!S.postcard; drawCard(); clearTimeout(soonT); soonT=setTimeout(saveSoon,2500); };
 const nm=()=>S.name.trim().replace(/[\s.,;:!]+$/,"");
 function drawList(p){
@@ -1232,7 +1233,7 @@ function drawList(p){
   $("#wl-change").querySelector('[data-ed="s-when"]').hidden=!p.wishes.length;
   if(note==="BAD")$("#done-sub").innerHTML=`<span class="err">Your changes did not save. They are still here.</span> <button class="lnk" type="button" data-again="1" style="padding:0">Try again</button>`;
   else $("#done-sub").textContent=note?note:LIVE?(mailed?"You have put it out there to the universe. Now let us make it happen. Your list is saved, so check your email for your private link and what fits your list today. It comes from james@6star4less.com. If it is not there in a few minutes, look in Junk or Promotions.":"Your list is saved. I will be in touch when something fits it."):"On the live page this opens from a private link, on any device.";
-  drawOffers(p); drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
+  drawOffers(p); $("#life-match").hidden=$("#wl-offers").hidden; drawShare(); drawFocus(p); const held=document.activeElement&&document.activeElement.dataset.soon;
   $("#wl-trips").innerHTML=p.wishes.map(w=>`<div class="li"><i class="pos" style="font-style:normal">${w.rank}</i><span><b>${esc(w.name)}</b><small>${[tripWhen(w),w.cat==="hosted"&&!alone(w)&&!NOT_JAMES.has(w.id)?"Hosted by James":"",howText(w),whoText(w),w.budget_aud?`Budget ${w.budget_aud.replace("U","u").replace("O","o")} each`:""].filter(Boolean).join(". ")}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:""}${soonBtn(w.id,w.soon)}${checkBox(w)}<button class="lnk" type="button" data-edt="${w.id}">Edit</button>${INFO[w.id]?`<button class="lnk" type="button" data-info="${w.id}">More info</button>`:""}</span></div>`).join("")||none("Nothing here yet.");
   if(held){const b=$(`[data-soon="${held}"]`);if(b)b.focus({preventScroll:true});}
   const saved=LIVE?[]:SAMPLE;
