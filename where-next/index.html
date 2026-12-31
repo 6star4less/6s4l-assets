@@ -157,7 +157,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 .pic[aria-pressed=true] .ph2{outline-color:var(--blue)}
 .pics.sq{grid-auto-flow:dense} .pics.sq .ph2{aspect-ratio:4/5} .pics.wide{grid-auto-flow:dense} .pics.wide .ph2{aspect-ratio:4/3}
 .pics .riv,.pics .pan{grid-column:1/-1;padding:0 0 4px}
-.pan .top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--rule)} .pan .top b{font:800 15px/1.3 Raleway,sans-serif}
+.pics .pan,.ln .body{scroll-margin:70px 0 120px} .pics .pan{background:#F4F7FC;border:2px solid var(--blue);border-radius:14px;padding:4px 14px 12px} .pic[aria-expanded=true]>b::after{content:" \25BE";color:var(--blue)} .pan .top{display:flex;justify-content:space-between;align-items:center;gap:10px} .pan .top b{font:800 15px/1.3 Raleway,sans-serif}
 .pan .top button{border:0;background:none;min-height:44px;padding:0 4px;font:700 13px/1 Raleway,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .pic.has .ph2,.pic[aria-expanded=true] .ph2{outline-color:var(--blue)} .pic.has .bx{background:#4A78D4} .pic.has .bx svg{opacity:1}
 .ph2 .nm{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:34px 12px 14px;color:#fff;font:800 17px/1.25 Raleway,sans-serif;letter-spacing:.01em}
@@ -327,7 +327,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 <div class="top" id="top" hidden><button class="back" id="back" type="button">Back</button><div class="rail" id="rail"></div></div>
 
 <section class="stage on" id="s-start">
-  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish List Generator</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, but for trips.</span></small></h1>
+  <h1 id="deck-h" style="padding-top:20px;font-size:27px;margin-bottom:3px">Where in the World<small style="display:block;font:700 15px/1.4 Raleway,sans-serif;color:var(--blue);margin-top:3px"><span class="tw">Wish List Generator</span></small><small style="display:block;font:600 14px/1.4 Raleway,sans-serif;letter-spacing:0;color:var(--muted);margin-top:2px"><span class="tw">Like a dating app, for trips not tricks.</span></small></h1>
   <p class="sub" id="with-note" style="margin:8px 0 0;color:var(--blue)" hidden></p>
   <div class="fan" id="fan" aria-hidden="true"></div>
   <p class="ask" style="margin:16px 0 10px">How would you like to start?</p>
@@ -376,12 +376,12 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 </section>
 
 <section class="stage" id="s-sailed">
-  <h2>Your cruise lines</h2>
-  <p class="sub"><b style="color:var(--ink)">Just tap one or two</b> you love, or would love to try. That is plenty.</p>
+  <h2>My sailing pedigree and aspirations</h2>
+  <p class="sub"><b style="color:var(--ink)">Tap those you love or would love to try.</b> Just one or two, or as many as you want.</p>
   <div class="chips" id="quick-lines"></div>
   <div class="offer" id="lines-offer" style="margin-top:18px"><p><b>Got a minute or two to spare?</b>The more you tell me, the better I can match you with cruises available now or in the future.</p><button class="btn ghost" id="lines-more" type="button">Tell you more</button></div>
   <div id="lines-full" hidden>
-    <p class="sub" style="margin-top:18px">Open a line to add how often you have sailed with them, how keen you are, or a message.</p>
+    <p class="sub" style="margin-top:18px">Tap a line. A few quick questions open just below it: how often you have sailed with them, how keen you are, and a message if you like.</p>
     <div class="acc" id="linelist"></div>
     <div class="field" style="margin-top:14px"><label for="f-otherline">Any other line, and how many times</label><input id="f-otherline" type="text" placeholder="EXAMPLE: Hapag-Lloyd, twice"></div>
   </div>
@@ -950,7 +950,7 @@ const eg=(list,i)=>"EXAMPLE: "+list[i%list.length];
 function paintSail(){
   $("#linelist").innerHTML=GROUPS.map(g=>{
     const open=S.lineGroups.includes(g[0]), ls=LINES.filter(l=>g[2].includes(l.tier)), n=groupCount(g);
-    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineTag(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineTag(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
+    return `<div class="sec${open?" open":""}${n?" has":""}" data-g="${g[0]}"><button type="button" data-lg="${g[0]}" aria-expanded="${open}"><span><b>${g[1]}</b><small>${g[3]||""}${ls.slice(0,3).map(l=>l.name).join(", ")}${ls.length>3?` and ${ls.length-3} more`:""}</small></span><em>${n?`${n} added`:""}</em><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="in"${open?"":" hidden"}>${picsOn(ls.map(l=>"line-"+l.id))?`<div class="pics wide">${ls.map(l=>{const o=S.openLine===l.id,x=lineTag(l.id);return `<button class="pic${x?" has":""}" type="button" data-ol="${l.id}" aria-expanded="${o}">${face("line-"+l.id)}<b>${l.name}</b><small class="lt" data-lt="${l.id}">${x}</small></button>${o?`<div class="pan" data-line="${l.id}"><div class="top"><b>Tell me about ${l.name}</b><button type="button" data-ol="${l.id}">Close</button></div>${lineBody(l)}</div>`:""}`;}).join("")}</div>`:ls.map(l=>{const o=S.openLine===l.id;return `<div class="ln" data-line="${l.id}"><button type="button" data-ol="${l.id}" aria-expanded="${o}"><span><b>${l.name}</b><small data-lt="${l.id}">${lineTag(l.id)}</small></span><i aria-hidden="true"${o?' class="cl"':""}>${o?"Close":"+"}</i></button>${o?lineBody(l):""}</div>`;}).join("")}</div></div>`;
   }).join("");
   $("#f-otherline").value=S.otherLine; drawQuick(); sailCount();
 }
@@ -961,7 +961,7 @@ function drawQuick(){
   const full=S.fullLines||S.editing; $("#lines-full").hidden=!full; $("#lines-offer").hidden=!!full;
 }
 $("#quick-lines").addEventListener("click",e=>{ const b=e.target.closest("[data-ql]"); if(!b)return; const id=b.dataset.ql; if((S.keen[id]||0)>=WANT)delete S.keen[id]; else S.keen[id]=WANT; paintSail(); $(`[data-ql="${id}"]`).focus({preventScroll:true}); });
-$("#lines-more").onclick=()=>{ S.fullLines=true; drawQuick(); };
+$("#lines-more").onclick=()=>{ S.fullLines=true; if(!S.lineGroups.length)S.lineGroups.push(GROUPS[0][0]); paintSail(); $("#lines-full").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
 function sailCount(){
   const t=Object.values(S.sailed).reduce((a,b)=>a+b,0),w=wanted().length;
   $("#sail-count").textContent=[t?`${t} sailing${t>1?"s":""}`:"",w?`${w} line${w>1?"s":""} you want to sail`:""].filter(Boolean).join(", ");
@@ -975,6 +975,7 @@ $("#linelist").addEventListener("click",e=>{
   else if(n){const id=n.closest("[data-line]").dataset.line,v=(S.sailed[id]||0)+(+n.dataset.n);if(v>0)S.sailed[id]=Math.min(v,500);else delete S.sailed[id];f=`[data-line="${id}"] [data-n="${n.dataset.n}"]`;}
   else return;
   paintSail(); const el=$("#linelist "+f); if(el)el.focus({preventScroll:true});
+  if(o&&S.openLine){ const pn=$(`#linelist .pan[data-line="${S.openLine}"], #linelist .ln[data-line="${S.openLine}"] .body`); if(pn)pn.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 });
 /* the message is updated in place: redrawing the row would close the keyboard */
 $("#linelist").addEventListener("input",e=>{
