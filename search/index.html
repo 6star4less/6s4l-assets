@@ -309,9 +309,10 @@ a{color:var(--blue);text-decoration:none}
 .pill.ozb{display:inline-flex;align-items:center;gap:6px}.pill.ozb .ozs{color:var(--blue);animation:ozp 2.4s ease-in-out infinite}
 .pill.ozb.on{border:2px solid var(--navy);background:#E4EBFA;font-weight:700;padding:3px 9px}
 .cthb{border:2px solid var(--navy);border-radius:14px;padding:14px;margin:12px 0;background:#F6F8FE}
+.cthh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ctht{display:flex;gap:8px;margin-left:auto}.ctht button{display:inline-flex;align-items:center;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:700;padding:5px 14px;cursor:pointer}
 .cthb h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:20px;color:var(--navy)}
 .cthb h2 .oz{display:inline-flex;color:var(--blue)}.cthb h2 .ozs{width:30px;height:28px}
-.cthb>p{margin:0 0 12px;font-size:13px;color:var(--navy);line-height:1.5}
+.cthc>p{margin:0 0 12px;font-size:13px;color:var(--navy);line-height:1.5}
 .cthg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .ctt1{background:#fff;border:1px solid #CFD7E8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:var(--navy)}
 .ctt1>img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block;background:#DCE6F8}
@@ -792,8 +793,13 @@ function cthStart(){const b=$('ozb');if(b&&!b.querySelector('svg'))b.insertAdjac
  const tile=(p,i)=>{const x=ROWS.find(r=>r.ship===p.ship&&r.iso===p.iso);if(!x)return '';const home=x.home;
   const L=[['Inside',p.I],['Ocean view',p.O],['Balcony',p.B],['Suite',p.S]],low=Math.min(...L.filter(c=>c[1][1]).map(c=>c[1][0]));
   return `<article class="ctt1"${i>2?' data-more="1" hidden':''}>${D.maps[p.ship+'|'+p.iso]?`<img src="${esc(D.maps[p.ship+'|'+p.iso])}" alt="Route map, ${esc(p.from)} to ${esc(p.to)}" loading="lazy">`:''}<div class="b"><div class="n">${home?`<span class="oz ozl" data-tip="Close to home" tabindex="0">${I.oz}</span>`:''}${esc(p.ship)}</div><div class="l">${esc(p.line)} &middot; ${p.n} nights &middot; ${dl(p.iso)}</div><div class="v">${p.from===p.to?esc(p.from)+' return':esc(p.from)+' to '+esc(p.to)}, via ${esc(p.via)}</div><div class="p">US${usd(low)}<small>approx ${aud(low)}</small></div><div class="lad">${L.map(([n,c])=>`<span class="${c[1]?'':'r'}">${n}<b>${usd(c[0])}${c[1]?'':'*'}</b></span>`).join('')}</div><div class="a">${live(x)?`<a href="${esc(live(x))}" target="_blank" rel="noopener">Live price</a>`:''}<a href="${esc(ask(x).replace('intent=ask','intent=book'))}" target="_blank" rel="noopener">Book</a></div></div></article>`};
- el.innerHTML=`<h2><span class="oz ozl">${I.oz}</span>${esc(C.title)}</h2><p>My interline picks for airline staff, checked ${esc(C.checked)}. US$ per person, twin share. * is the open fare, not an interline one. Royal Caribbean fares need a non-refundable deposit. Cruise Only Fare: Budget $100 pp pd for drinks/tips/wifi.</p><div class="cthg">${list.map(tile).join('')}</div>${list.length>3?`<button type="button" class="cthm">Show all ${list.length} picks</button>`:''}`;
- el.hidden=false;const m=el.querySelector('.cthm');if(m)m.addEventListener('click',()=>{const o=m.dataset.o==='1';el.querySelectorAll('[data-more]').forEach(a=>a.hidden=o);m.dataset.o=o?'0':'1';m.textContent=o?`Show all ${list.length} picks`:'Show fewer'})}
+ /* S6-CTHCLOSE: close, or show fewer, from the top of the panel */
+ el.innerHTML=`<div class="cthh"><h2><span class="oz ozl">${I.oz}</span>${esc(C.title)}</h2><div class="ctht">${list.length>3?'<button type="button" class="cthf" hidden>Show fewer</button>':''}<button type="button" class="cthx" aria-expanded="true">Close</button></div></div><div class="cthc"><p>My interline picks for airline staff, checked ${esc(C.checked)}. US$ per person, twin share. * is the open fare, not an interline one. Royal Caribbean fares need a non-refundable deposit. Cruise Only Fare: Budget $100 pp pd for drinks/tips/wifi.</p><div class="cthg">${list.map(tile).join('')}</div>${list.length>3?`<button type="button" class="cthm">Show all ${list.length} picks</button>`:''}</div>`;
+ el.hidden=false;const m=el.querySelector('.cthm'),f=el.querySelector('.cthf'),x=el.querySelector('.cthx'),body=el.querySelector('.cthc');let ALL=false;
+ const more=v=>{ALL=v;el.querySelectorAll('[data-more]').forEach(a=>a.hidden=!v);if(m)m.textContent=v?'Show fewer':`Show all ${list.length} picks`;if(f)f.hidden=!v};
+ const top=()=>{if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})};
+ if(m)m.addEventListener('click',()=>{more(!ALL);if(!ALL)top()});if(f)f.addEventListener('click',()=>{more(false);top()});
+ x.addEventListener('click',()=>{const shut=!body.hidden;body.hidden=shut;x.textContent=shut?'Open':'Close';x.setAttribute('aria-expanded',!shut);if(f)f.hidden=shut||!ALL;top()})}
 function start(d){D=d;prep();try{migrateWL()}catch(e){console.log('S6 wish list carry-over skipped',e)}
  try{cthStart()}catch(e){console.log('S6 close to home',e)}
  try{wishPromo()}catch(e){console.log('S6 wish promo skipped',e)}
