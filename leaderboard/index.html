@@ -50,6 +50,22 @@ select{font:600 15px Raleway,Arial,sans-serif;color:var(--ink);border:1px solid 
 .pic{font-size:12.5px;line-height:1.45;color:var(--mute);margin:8px 2px 0;padding-top:8px;border-top:1px solid var(--line)}.pic summary{cursor:pointer;list-style:none}.pic b{color:var(--ink)}.uns{font-size:12px;color:var(--red);margin-top:3px}.pic summary::-webkit-details-marker{display:none}.pic .more{text-decoration:underline;margin-left:4px}.pic[open] .more{display:none}.pic p{margin:6px 0 0}.big{grid-column:1/-1;display:none;margin-top:4px}.big{position:relative}.mclose{position:absolute;top:8px;right:8px;z-index:2;font:700 13px Raleway,Arial,sans-serif;color:#1B2E6B;background:#fff;border:1px solid #dde3ed;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}.big.on{display:block}.big img{width:100%;height:auto;border-radius:10px;display:block}.big .cap{font-size:12.5px;color:var(--mute);margin-top:4px}
 footer{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:var(--mute);font-size:12.5px}
 @media(max-width:620px){h1{font-size:25px}.row{grid-template-columns:36px 84px 1fr;}.mp{width:84px;height:56px}.pr{grid-column:3;text-align:left}.rk{width:30px;height:30px;font-size:13px}.acts{justify-content:flex-start}select{max-width:none}}
+/* S6-LBGRID, 2 Jan 2027. James: "better with larger maps and muti cards across, 2 x 5 or 5 x 2". Two across, map on top of each card. Layout only. */
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#list>.empty{grid-column:1/-1}
+#list .row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"map map" "rk txt" "pr pr";gap:10px;align-items:start;margin:0;padding:10px}
+#list .row>.mp{grid-area:map;width:100%;height:auto;aspect-ratio:8/5}
+#list .row>.rk{grid-area:rk;width:34px;height:34px}
+#list .row>div:not(.rk):not(.pr):not(.big){grid-area:txt}
+#list .row>.pr{grid-area:pr;text-align:left;white-space:normal;border-top:1px solid var(--line);padding-top:8px}
+#list .pr b{font-size:22px}
+#list .acts{justify-content:flex-start;flex-wrap:wrap}
+#list .row:has(>.big.on){grid-column:1/-1;grid-template-rows:auto auto auto;grid-template-areas:"big big" "rk txt" "pr pr"}
+#list .row:has(>.big.on)>.mp{display:none}
+#list .row>.big{grid-area:big;margin:0}
+#list .row>.big:not(.on){display:none}
+#list>.uwarn{grid-column:1/-1;margin:0}
+@media(max-width:620px){main{padding:12px 8px}#list{gap:8px}#list .row{padding:7px;grid-template-columns:24px minmax(0,1fr);gap:7px}#list .row>.rk{width:24px;height:24px;font-size:12px}#list .ship{font-size:14px;line-height:1.25}#list .sub{font-size:12px}#list .grp{font-size:10.5px}#list .pr b{font-size:19px}#list .acts{gap:6px}#list .live{padding:6px 8px}}
 </style>
 </head>
 <body>
