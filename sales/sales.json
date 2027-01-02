@@ -1,0 +1,101 @@
+[
+ {
+  "line": "Oceania Cruises",
+  "headline": "New Year Sale: save up to 40%",
+  "points": [
+   "Plus US$500 shipboard credit per stateroom",
+   "Selected voyages and stateroom categories"
+  ],
+  "book_by": "2027-01-10",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/oceania.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Ponant",
+  "headline": "Festif Superlatif: an extra 10% off",
+  "points": [
+   "New bookings on selected voyages",
+   "Cannot be used with the solo offer"
+  ],
+  "book_by": "2027-01-31",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/ponant.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Emerald yachts",
+  "headline": "Two free hotel nights in the Med",
+  "points": [
+   "One night before and one after your cruise",
+   "Selected 8 and 15 day cruises, July and August 2027"
+  ],
+  "book_by": "2027-01-31",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/emerald_yachts.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Emerald river cruises",
+  "headline": "Save up to A$3,500 per person",
+  "points": [
+   "Super Earlybird fares on 2027 European rivers",
+   "Selected departures, while they last"
+  ],
+  "book_by": "2027-01-31",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/emerald_river.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Seabourn",
+  "headline": "Save up to 25%",
+  "points": [
+   "Plus up to US$1,000 shipboard credit per suite",
+   "15% deposit, selected 2027 and 2028 voyages"
+  ],
+  "book_by": "2027-02-09",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/seabourn.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Cunard",
+  "headline": "The Destination Showcase",
+  "points": [
+   "A 5% deposit on selected 2027 and 2028 voyages",
+   "The deposit is non-refundable"
+  ],
+  "book_by": "2027-03-01",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/cunard.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Silversea",
+  "headline": "Save up to A$10,000 per suite",
+  "points": [
+   "The saving depends on your departure date",
+   "Deposits from 15% on some fares"
+  ],
+  "book_by": "2027-03-02",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/silversea.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "Princess Cruises",
+  "headline": "The 3 for Free Sale",
+  "points": [
+   "Up to A$300 per stateroom to spend on board",
+   "Free location upgrade and specialty dining voucher"
+  ],
+  "book_by": "2027-03-03",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/princess.jpg",
+  "checked": "2027-01-01"
+ },
+ {
+  "line": "HX Expeditions",
+  "headline": "Wave Sale: save up to 20%",
+  "points": [
+   "Antarctica, Galapagos, Greenland, Norway and more",
+   "Extra A$1,500 per person off selected Antarctica voyages when HX books your flights"
+  ],
+  "book_by": "2027-03-31",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/hx.jpg",
+  "checked": "2027-01-01"
+ }
+]
