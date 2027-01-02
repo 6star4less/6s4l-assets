@@ -213,7 +213,7 @@ a{color:var(--blue);text-decoration:none}
 .ilbd{border-radius:12px;margin:0 0 6px}
 .ilbd.on{position:sticky;top:0;z-index:5;border:3px solid var(--navy);border-bottom-width:1px;border-radius:12px 12px 0 0;margin:0}
 .ilband button,.ilbd button{display:inline-flex;align-items:center;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:700;padding:5px 14px;cursor:pointer}
-.flb{display:flex;align-items:center;gap:2px;min-width:0}.ilbd .flb{flex:1 1 300px}.flb .sp{flex:0 1 16px}
+.flb{display:flex;align-items:center;gap:2px;min-width:0}.ilbd .flb,.ilband .flb{flex:1 1 300px}.flb .sp{flex:0 1 16px}
 .flb i{position:relative;display:flex;align-items:center;justify-content:center;flex:0 1 19px;min-width:0;height:29px;border-radius:3px;background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(27,46,107,.35);font:700 16px/1 "Roboto Condensed","Arial Narrow",Menlo,monospace;font-style:normal}
 .flb i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(27,46,107,.28)}
 .flb i b,.ilt1 i b{display:block;font-weight:inherit;line-height:1}
@@ -228,7 +228,7 @@ a{color:var(--blue);text-decoration:none}
 .ilt1 i{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 min(42px,calc((100% - (var(--n) - 1)*3px)/var(--n)));aspect-ratio:2/3;border-radius:4px;background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(27,46,107,.35);font:700 clamp(15px,3vw,32px)/1 "Roboto Condensed","Arial Narrow",Menlo,monospace;font-style:normal}
 .ilt1 i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(27,46,107,.28)}
 @media(max-width:640px){.ilt1 .rw{gap:2px;margin-bottom:5px}.ilt1 i{flex-basis:min(30px,calc((100% - (var(--n) - 1)*2px)/var(--n)));border-radius:3px;font-size:18px}}
-@media(max-width:640px){.ilsw{gap:8px}.ilsw button{font-size:14.5px;padding:10px 4px;flex-direction:column}.ilsw button[aria-pressed=true]{padding:8px 2px}.ilsw button svg{width:16px;height:16px}.ilsw button span{font-size:12.5px}.flb{gap:1.5px}.flb .sp{flex-basis:7px}.flb i{height:26px;font-size:13px;flex-basis:17px}.ilbd,.ilband{padding:8px;justify-content:center}.ilbd .flb{flex-basis:100%;justify-content:center}}
+@media(max-width:640px){.ilsw{gap:8px}.ilsw button{font-size:14.5px;padding:10px 4px;flex-direction:column}.ilsw button[aria-pressed=true]{padding:8px 2px}.ilsw button svg{width:16px;height:16px}.ilsw button span{font-size:12.5px}.flb{gap:1.5px}.flb .sp{flex-basis:7px}.flb i{height:26px;font-size:13px;flex-basis:17px}.ilbd,.ilband{padding:8px;justify-content:center}.ilbd .flb,.ilband .flb{flex-basis:100%;justify-content:center}}
 .sh2{display:none}
 .tag{display:inline-block;font-size:11px;line-height:17px;padding:0 6px;border:1px solid #CFD7E8;border-radius:4px;color:var(--navy);margin-left:6px;vertical-align:1px;font-weight:500}
 .ab{all:unset;cursor:pointer;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#7C869B}
@@ -577,7 +577,7 @@ const wform=(id,trip,btn)=>`<form class="wf" data-trip="${esc(trip)}"><input typ
 const ILONLY=()=>IL&&A.ft.has('I');
 const ILTXT=['RETAIL + INTERLINE','  INTERLINE ONLY  '];
 const ilTile=c=>`<i><b>${c===' '?'':c}</b></i>`;
-const ilStatic=()=>`<span class="flb" role="img" aria-label="Interline fares only">${ilTile('a').replace('>a<','>'+I.plane+'<')}<span class="sp"></span>${[...'INTERLINE'].map(c=>ilTile(c)).join('')}<span class="sp"></span>${[...'ONLY'].map(c=>ilTile(c)).join('')}</span>`;
+const ilStatic=()=>`<span class="flb" role="img" aria-label="Interline fares only">${ilTile('a').replace('>a<','>'+I.plane+'<')}<span class="sp"></span>${[...ILTXT[1]].map(c=>ilTile(c)).join('')}</span>`; /* S6-ILBAND: same tiles as the top board */
 const ilBand=()=>`<div class="ilband">${ilStatic()}<button data-ilm="all" data-jump="1">Show all cruises</button></div>`;
 const ilRows=r=>r.slice(0,SHOWN).map((x,i)=>(ILONLY()&&i&&i%6===0?ilBand():'')+rowHTML(x,i)).join('');
 /* the main board: flips letter by letter when the mode changes */
