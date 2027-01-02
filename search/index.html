@@ -230,6 +230,7 @@ a{color:var(--blue);text-decoration:none}
 @media(max-width:640px){.ilt1 .rw{gap:2px;margin-bottom:5px}.ilt1 i{flex-basis:min(30px,calc((100% - (var(--n) - 1)*2px)/var(--n)));border-radius:3px;font-size:18px}}
 @media(max-width:640px){.ilsw{gap:8px}.ilsw button{font-size:14.5px;padding:10px 4px;flex-direction:column}.ilsw button[aria-pressed=true]{padding:8px 2px}.ilsw button svg{width:16px;height:16px}.ilsw button span{font-size:12.5px}.flb{gap:1.5px}.flb .sp{flex-basis:7px}.flb i{height:26px;font-size:13px;flex-basis:17px}.ilbd,.ilband{padding:8px;justify-content:center}.ilbd .flb,.ilband .flb{flex-basis:100%;justify-content:center}}
 .sh2{display:none}
+@media(max-width:640px){.ilbd .flb,.ilband .flb{display:grid;grid-template-columns:repeat(9,minmax(0,23px));justify-content:center;gap:3px 2px}.flb .sp,.flb i:first-of-type{display:none}.flb i{height:24px;font-size:14px}}
 .tag{display:inline-block;font-size:11px;line-height:17px;padding:0 6px;border:1px solid #CFD7E8;border-radius:4px;color:var(--navy);margin-left:6px;vertical-align:1px;font-weight:500}
 .ab{all:unset;cursor:pointer;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#7C869B}
 .ab:hover{background:var(--soft);color:var(--navy)}
@@ -587,7 +588,8 @@ function saveWL(){try{localStorage.setItem(WLS,JSON.stringify(Object.fromEntries
 const wform=(id,trip,btn)=>`<form class="wf" data-trip="${esc(trip)}"><input type="email" required placeholder="Your email" aria-label="Your email" id="wf-${id}"><button class="w" type="submit">${btn}</button><span class="fmsg"></span></form>`;
 /* S6-ILSWITCH */
 const ILONLY=()=>IL&&A.ft.has('I');
-const ILTXT=['RETAIL + INTERLINE','  INTERLINE ONLY  '];
+/* S6-ILBOARDPH: on a phone the board is two rows of nine */
+const ILTXT=['RETAIL + INTERLINE',matchMedia('(max-width:640px)').matches?'INTERLINE  ONLY   ':'  INTERLINE ONLY  '];
 const ilTile=c=>`<i><b>${c===' '?'':c}</b></i>`;
 const ilStatic=()=>`<span class="flb" role="img" aria-label="Interline fares only">${ilTile('a').replace('>a<','>'+I.plane+'<')}<span class="sp"></span>${[...ILTXT[1]].map(c=>ilTile(c)).join('')}</span>`; /* S6-ILBAND: same tiles as the top board */
 const ilBand=()=>`<div class="ilband">${ilStatic()}<button data-ilm="all" data-jump="1">Show all cruises</button></div>`;
