@@ -39,13 +39,13 @@
  },
  {
   "line": "Ponant",
-  "headline": "Festif Superlatif: an extra 10% off",
+  "headline": "An extra 10% off",
   "points": [
    "New bookings on selected voyages",
    "Cannot be used with the solo offer"
   ],
   "book_by": "2027-01-31",
-  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/ponant.jpg",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/ponant_extra10.jpg",
   "checked": "2027-01-01"
  },
  {
@@ -102,5 +102,18 @@
   "book_by": "2027-03-31",
   "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/hx.jpg",
   "checked": "2027-01-01"
+ },
+ {
+  "line": "Explora Journeys",
+  "headline": "Up to 40% off and a free status match",
+  "points": [
+   "Up to 40% off paid in full, non-refundable",
+   "Up to 30% off on a flexible fare, 5% deposit",
+   "Potentially free laundry every day, ask me how"
+  ],
+  "book_by": "2027-01-05",
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/explora_sale.jpg",
+  "checked": "2027-01-02",
+  "rank": 3
  }
 ]
