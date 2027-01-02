@@ -764,7 +764,7 @@ function ilWrap(){const td=new Date(),today=td.getFullYear()+'-'+String(td.getMo
  ${sec('Captain&rsquo;s Picks with interline fares',I.filter(x=>has(x,'p')).sort((a,b)=>a.fare-b.fare).slice(0,10))}
  <p class="wf2">Sailings of 5 nights or more, still to sail. US$ per person, twin share. For airline staff only, please keep these fares off social media.</p>`}
 /* S6-WISHPROMO, 2 Jan 2027. James: always push the new Wish List, animated button and pop up.
-   Nothing is pinned to the screen, the page lives in a Wix frame. The pop up shows itself once a week at most. */
+   Nothing is pinned to the screen, the page lives in a Wix frame. The pop up shows itself each time the page opens. */
 function wishPromo(){const htx=document.querySelector('.hero .htx'),card=document.querySelector('.card');if(!htx||!card||htx.querySelector('.wpb'))return;
  const URL_='https://6star4less.github.io/6s4l-assets/where-next/',IMG=URL_+'img/',KEY='s6wishpop';
  const btn=document.createElement('button');btn.type='button';btn.className='wpb';btn.setAttribute('aria-haspopup','dialog');btn.innerHTML=I.heart+'<span>My wish list</span>';
@@ -779,8 +779,8 @@ function wishPromo(){const htx=document.querySelector('.hero .htx'),card=documen
  pop.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(shut,100)));
  document.addEventListener('click',e=>{if(!pop.contains(e.target)&&!btn.contains(e.target))shut()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
- let last=0;try{last=+localStorage.getItem(KEY)||0}catch(e){}
- if(Date.now()-last>7*864e5&&!window.S6MANUAL)setTimeout(()=>{const dd=document.getElementById('dd');if(window.scrollY<200&&(!dd||dd.hidden)&&pop.hidden){open();seen()}},3500)}
+ /* S6-WPEVERY, 2 Jan 2027. James: "no pop up appeared when reloaded new tab". Show it every time the page opens. */
+ if(!window.S6MANUAL)setTimeout(()=>{const dd=document.getElementById('dd');if(window.scrollY<200&&(!dd||dd.hidden)&&pop.hidden){open();seen()}},3500)}
 /* S6-CTH, 2 Jan 2027: close to home. The picks and their interline fares arrive only in the private page's data. */
 let OZCO=0;
 function cthStart(){const b=$('ozb');if(b&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',I.oz);
