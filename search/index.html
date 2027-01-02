@@ -329,6 +329,16 @@ a{color:var(--blue);text-decoration:none}
 .ctt1 .a a{flex:1;text-align:center;border:1.5px solid var(--navy);border-radius:999px;padding:6px 4px;font-size:12px;font-weight:700;color:var(--navy);text-decoration:none}
 .cthm{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;border:1.5px solid var(--navy);border-radius:999px;padding:9px;margin-top:12px;font-weight:700;font-size:13px;color:var(--navy);background:#fff}
 @media(prefers-reduced-motion:reduce){.oz.ozl svg,.pill.ozb .ozs{animation:none}}
+.cthsw{display:none}
+/* S6-CTHSWIPE: on a phone the picks sit in one row and swipe across */
+@media(max-width:640px){.cthb{padding:10px;min-width:0}.cthb h2{font-size:16px;gap:7px}.cthb h2 .ozs{width:22px;height:20px}.cthc>p{font-size:11.5px;margin-bottom:8px}
+.cthsw{display:block;margin:0 0 7px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.cthg{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.cthg::-webkit-scrollbar{display:none}
+.cthg>.ctt1{flex:0 0 86%;scroll-snap-align:start}.cthb .cthm,.ctht .cthf{display:none}
+.ctt1>img{aspect-ratio:2/1}.ctt1 .b{padding:8px 9px 9px;gap:3px}.ctt1 .n{font-size:14px}.ctt1 .l,.ctt1 .v{font-size:11px}
+.ctt1 .p{font-size:19px}.ctt1 .p small{display:inline;margin-left:7px}
+.ctt1 .lad{grid-template-columns:repeat(4,1fr);gap:3px;font-size:9.5px}.ctt1 .lad span{padding:4px 0}.ctt1 .lad b{font-size:11.5px}
+.ctt1 .a{margin-top:2px}}
 </style>
 
 <div class="wrap">
@@ -794,10 +804,11 @@ function cthStart(){const b=$('ozb');if(b&&!b.querySelector('svg'))b.insertAdjac
   const L=[['Inside',p.I],['Ocean view',p.O],['Balcony',p.B],['Suite',p.S]],low=Math.min(...L.filter(c=>c[1][1]).map(c=>c[1][0]));
   return `<article class="ctt1"${i>2?' data-more="1" hidden':''}>${D.maps[p.ship+'|'+p.iso]?`<img src="${esc(D.maps[p.ship+'|'+p.iso])}" alt="Route map, ${esc(p.from)} to ${esc(p.to)}" loading="lazy">`:''}<div class="b"><div class="n">${home?`<span class="oz ozl" data-tip="Close to home" tabindex="0">${I.oz}</span>`:''}${esc(p.ship)}</div><div class="l">${esc(p.line)} &middot; ${p.n} nights &middot; ${dl(p.iso)}</div><div class="v">${p.from===p.to?esc(p.from)+' return':esc(p.from)+' to '+esc(p.to)}, via ${esc(p.via)}</div><div class="p">US${usd(low)}<small>approx ${aud(low)}</small></div><div class="lad">${L.map(([n,c])=>`<span class="${c[1]?'':'r'}">${n}<b>${usd(c[0])}${c[1]?'':'*'}</b></span>`).join('')}</div><div class="a">${live(x)?`<a href="${esc(live(x))}" target="_blank" rel="noopener">Live price</a>`:''}<a href="${esc(ask(x).replace('intent=ask','intent=book'))}" target="_blank" rel="noopener">Book</a></div></div></article>`};
  /* S6-CTHCLOSE: close, or show fewer, from the top of the panel */
- el.innerHTML=`<div class="cthh"><h2><span class="oz ozl">${I.oz}</span>${esc(C.title)}</h2><div class="ctht">${list.length>3?'<button type="button" class="cthf" hidden>Show fewer</button>':''}<button type="button" class="cthx" aria-expanded="true">Close</button></div></div><div class="cthc"><p>My interline picks for airline staff, checked ${esc(C.checked)}. US$ per person, twin share. * is the open fare, not an interline one. Royal Caribbean fares need a non-refundable deposit. Cruise Only Fare: Budget $100 pp pd for drinks/tips/wifi.</p><div class="cthg">${list.map(tile).join('')}</div>${list.length>3?`<button type="button" class="cthm">Show all ${list.length} picks</button>`:''}</div>`;
+ el.innerHTML=`<div class="cthh"><h2><span class="oz ozl">${I.oz}</span>${esc(C.title)}</h2><div class="ctht">${list.length>3?'<button type="button" class="cthf" hidden>Show fewer</button>':''}<button type="button" class="cthx" aria-expanded="true">Close</button></div></div><div class="cthc"><p>My interline picks for airline staff, checked ${esc(C.checked)}. US$ per person, twin share. * is the open fare, not an interline one. Royal Caribbean fares need a non-refundable deposit. Cruise Only Fare: Budget $100 pp pd for drinks/tips/wifi.</p><div class="cthsw">Swipe across to see all ${list.length}</div><div class="cthg">${list.map(tile).join('')}</div>${list.length>3?`<button type="button" class="cthm">Show all ${list.length} picks</button>`:''}</div>`;
  el.hidden=false;const m=el.querySelector('.cthm'),f=el.querySelector('.cthf'),x=el.querySelector('.cthx'),body=el.querySelector('.cthc');let ALL=false;
  const more=v=>{ALL=v;el.querySelectorAll('[data-more]').forEach(a=>a.hidden=!v);if(m)m.textContent=v?'Show fewer':`Show all ${list.length} picks`;if(f)f.hidden=!v};
  const top=()=>{if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})};
+ const ph=matchMedia('(max-width:640px)'),fit=()=>more(ph.matches);ph.addEventListener('change',fit);fit();
  if(m)m.addEventListener('click',()=>{more(!ALL);if(!ALL)top()});if(f)f.addEventListener('click',()=>{more(false);top()});
  x.addEventListener('click',()=>{const shut=!body.hidden;body.hidden=shut;x.textContent=shut?'Open':'Close';x.setAttribute('aria-expanded',!shut);if(f)f.hidden=shut||!ALL;top()})}
 function start(d){D=d;prep();try{migrateWL()}catch(e){console.log('S6 wish list carry-over skipped',e)}
