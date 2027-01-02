@@ -218,6 +218,7 @@ a{color:var(--blue);text-decoration:none}
 .flb i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(27,46,107,.28)}
 .flb i b,.ilt1 i b{display:block;font-weight:inherit;line-height:1}
 .flb i svg{width:80%;height:15px}
+.tag.cop{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;font-weight:600}
 .tag.rtl{background:#fff;color:var(--mute);border-color:#CFD7E8}
 /* S6-ILHERO: the interline banner matches the flip board */
 .hero.il{background:#D6E0F5;color:var(--navy)}.hero.il .htx{width:100%;min-width:0}.hero.il .pref,.hero.il #sub{color:var(--navy);opacity:1}
@@ -540,7 +541,7 @@ const RLINKS={'Antarctica':['https://www.6star4less.com/post/antarctic_ultimate_
 const rlink=(u,t,i)=>`<a class="gl" href="${u}" target="_blank" rel="noopener" aria-label="${t}" data-tip="${t}">${i}</a>`;
 const regIcons=x=>{const r=RLINKS[x.reg];return !r?'':rlink(r[0],'Read my '+x.reg+' guide',I.guide)+(window.S6REG===x.reg?'':rlink(r[1],x.reg+' price index',I.pidx))};
 const icons=x=>{let s='';if(IL&&x.home)s+=`<span class="oz${has(x,'K')?' ozl':''}" data-tip="Close to home" tabindex="0">${I.oz}</span>`;if(x.hosted)s+=`<span class="ho" data-tip="Hosted by Fleet Captain James. I&rsquo;m on board with you">${I.hosted}</span>`;if(x.lb.length)s+=`<button class="lbb" data-lb="${CUR.indexOf(x)}" aria-label="On the leaderboard">${I.medal}</button>`;if(has(x,'p')){const mu=D.maps&&D.maps[x.ship+'|'+x.iso];s+=mu?`<button class="hatb" data-map="${esc(mu)}" aria-label="Captain&rsquo;s Pick, show the route map" data-tip="Captain&rsquo;s Pick. Tap for the route map">${I.hat}</button>`:`<span data-tip="Captain&rsquo;s Pick">${I.hat}</span>`}if(has(x,'i')&&!IL)s+=`<button class="pl ilb" aria-label="Interline rates available">${I.plane}</button>`;if(has(x,'f'))s+=`<span data-tip="Golf cruise">${I.golf}</span>`;if(has(x,'t'))s+=`<span data-tip="Sport event">${I.sport}</span>`;if(has(x,'o'))s+=`<span data-tip="Solo, no single supplement">${I.solo}</span>`;if(has(x,'g'))s+=`<span data-tip="Group departure">${I.group}</span>`;s+=regIcons(x);return s?`<span class="ic">${s}</span>`:''};
-const tags=x=>(IL?(x.ilf?'<span class="tag ilt">'+I.plane+'Interline</span>':'<span class="tag rtl">Retail fare</span>'):'')+(has(x,'s')?'<span class="tag">Sale</span>':'')+(has(x,'b')?'<span class="tag">Black Friday</span>':'')+(has(x,'x')?'<span class="tag" title="Exclusive rates we can&rsquo;t disclose here. Ask me how low">Exclusive</span>':'');
+const tags=x=>(A.when.has('home')&&(D.inc[x.line]||{}).tag==='CRUISE ONLY'?'<span class="tag cop" title="Drinks, tips and wifi extra">Cruise only</span>':'')+(IL?(x.ilf?'<span class="tag ilt">'+I.plane+'Interline</span>':'<span class="tag rtl">Retail fare</span>'):'')+(has(x,'s')?'<span class="tag">Sale</span>':'')+(has(x,'b')?'<span class="tag">Black Friday</span>':'')+(has(x,'x')?'<span class="tag" title="Exclusive rates we can&rsquo;t disclose here. Ask me how low">Exclusive</span>':'');
 /* S6-SOLOMODE: what one person pays. Zero supplement sailings at the twin fare, the rest estimated at double. */
 const SOLO=()=>A.solo.has('sm');
 const sp=x=>has(x,'o')?x.fare:2*x.fare;
@@ -677,7 +678,7 @@ function search(roll){A=clone(P);SHOWN=30;CUR=sorted(ROWS.filter(x=>ok(x,A)));ac
  anim=requestAnimationFrame(step)}
 
 /* events */
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='sortm'){SORT=t.value;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b.dataset.s===SORT));CUR=sorted(CUR);SHOWN=30;drawRes();return}if(t.dataset.co){if(t.checked)P.co.add('on');else{P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}changed();return}if(t.dataset.g){const g=t.dataset.g,s=P[g];t.checked?s.add(t.value):s.delete(t.value);if(t.checked&&((g==='line'&&MID.has(t.value))||(g==='who'&&t.value!=='pref')))P.co.add('on');changed()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='sortm'){SORT=t.value;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b.dataset.s===SORT));CUR=sorted(CUR);SHOWN=30;drawRes();return}if(t.dataset.co){if(t.checked)P.co.add('on');else{P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}changed();return}if(t.dataset.g){const g=t.dataset.g,s=P[g];t.checked?s.add(t.value):s.delete(t.value);if(t.checked&&((g==='line'&&MID.has(t.value))||(g==='who'&&t.value!=='pref')))P.co.add('on');/* S6-CTHCO: close to home shows every line */if(g==='when'&&t.value==='home'){if(t.checked){if(!P.co.has('on')){P.co.add('on');OZCO=1}}else if(OZCO){P.co.delete('on');OZCO=0}}changed()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='pn0'||t.id==='pn1'){let a=+$('pn0').value,b=+$('pn1').value;if(a>b){if(t.id==='pn0')a=b;else b=a;$('pn0').value=a;$('pn1').value=b}P.pn=[a,b];pnUI();dirty()}});
 document.addEventListener('change',e=>{if(e.target.id==='pn0'||e.target.id==='pn1'){const y=window.scrollY;drawSide();window.scrollTo(0,y);mcount()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');
@@ -692,7 +693,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.m){const s=P.mon;s.has(t.dataset.m)?s.delete(t.dataset.m):s.add(t.dataset.m);changed();return}
  if(t.dataset.clr){const k=t.dataset.clr;if(k==='pn')P.pn=[0,NB-1];else P[k].clear();changed();return}
  if(t.dataset.more){OPEN.has(t.dataset.more)?OPEN.delete(t.dataset.more):OPEN.add(t.dataset.more);drawSide();return}
- if(t.dataset.rm){const k=t.dataset.rm;if(k==='pn')P.pn=[0,NB-1];else if(k==='co'){P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}else P[k].delete(t.dataset.v);changed();search(true);return}
+ if(t.dataset.rm){const k=t.dataset.rm;if(k==='pn')P.pn=[0,NB-1];else if(k==='co'){P.co.clear();[...P.line].forEach(l=>{if(MID.has(l))P.line.delete(l)})}else{P[k].delete(t.dataset.v);if(k==='when'&&t.dataset.v==='home'&&OZCO){P.co.delete('on');OZCO=0}}changed();search(true);return}
  if(t.dataset.lim){const k=t.dataset.lim;if(k==='pn')P.pn=[0,NB-1];else if(k==='solo')P.solo.delete('o');else P[k].clear();changed();search(true);return}
  if(t.dataset.clrall){const ft=P.ft;P=blank();P.ft=ft;changed();search(true);return}
  if(t.dataset.s){SORT=t.dataset.s;$('sortm').value=SORT;[...$('sorts').children].forEach(b=>b.classList.toggle('on',b===t));CUR=sorted(CUR);SHOWN=30;drawRes();return}
@@ -705,7 +706,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(t.dataset.pm2){P.line=new Set([t.dataset.pl]);P.mon=new Set([t.dataset.pm2]);if(MID.has(t.dataset.pl))P.co.add('on');changed();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.pl){P.line=new Set([t.dataset.pl]);if(MID.has(t.dataset.pl))P.co.add('on');changed();search(true);$('cnt').closest('main').scrollIntoView({block:'start'});return}
  if(t.dataset.pm){P.mon=new Set([t.dataset.pm]);changed();search(true);return}
- if(t.closest('#ozb')){if(P.when.has('home')){P.when.delete('home');if(OZCO){P.co.delete('on');OZCO=0}}else{P.when.add('home');if(!window.S6REG)P.reg.clear();if(IL&&!P.co.has('on')){P.co.add('on');OZCO=1}}changed();search(true);return}
+ if(t.closest('#ozb')){if(P.when.has('home')){P.when.delete('home');if(OZCO){P.co.delete('on');OZCO=0}}else{P.when.add('home');if(!window.S6REG)P.reg.clear();if(!P.co.has('on')){P.co.add('on');OZCO=1}}changed();search(true);return}
  if(t.id==='solob'){if(P.solo.has('sm')){P.solo.delete('sm')}else{P.solo.add('sm')}changed();search(true);return}
  if(t.dataset.wlrm||t.dataset.wlclear){if(t.dataset.wlclear)WL.clear();else WL.delete(t.dataset.wlrm);saveWL();drawWL();drawRes();return}
  if(t.id==='wlb'){$('wlp').hidden=!$('wlp').hidden;if(!$('wlp').hidden)drawWL();return}
