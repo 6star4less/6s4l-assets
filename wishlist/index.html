@@ -225,6 +225,8 @@ function wishes(o){
     var who=x.party?(Number(x.party)===1?"Just me":x.party+" of us"):"";if(x.others)who=join([who,"maybe "+x.others+(who?" more":" others")],", ");
     return vb(PIC[x.id]||"",x.rank,x.name,join([join([(x.months||[]).join(", "),(x.years||[]).join(" or ")]," "),who,x.budget_aud?"Budget "+x.budget_aud+" each":"",(x.how||[]).length>1?"Hosted or independent":(x.how||[]).length&&(x.cat!=="hosted"||x.how[0]==="Independent")?x.how[0]:""]),x.note);};
   var all=p.wishes||[],sn=all.filter(function(x){return Number(x.soon);}),rest=all.filter(function(x){return !Number(x.soon);}),box=function(t,a){return a.length?'<h2>'+t+'</h2><div class="vbs">'+a.map(tr).join("")+'</div>':'';};
+  /* their earlier trips were put back after they made a fresh list. Goes away once they save a change. */
+  if(all.some(function(x){return Number(x.old)===1;}))h+='<p style="margin:18px 0 0;font-size:15px;line-height:1.45">I’ve added the trips from your earlier list too. Take off any you no longer want.</p>';
   h+=sn.length?box('My short list, next year or two',sn)+box('The rest of my dreams',rest):box('Trips I want',all);
   /* S6-HEARTSYNC: hearts from the website, with today's public fare. Interline ones never show a fare. */
   if((o.hearts||[]).length)h+='<h2>Cruises I have saved</h2><div class="card">'+o.hearts.map(function(x){return '<div class="tr" data-hk="'+esc(x.key)+'"><span><b>'+esc(x.ship)+'</b><small>'+esc(join([x.line,day(x.iso)+" "+String(x.iso).slice(0,4),x.nights?x.nights+" nights":""],", "))+'</small><small data-fare="1"></small><button type="button" data-hdrop="1" style="all:unset;cursor:pointer;color:#4A78D4;font-size:13px;text-decoration:underline">Remove</button></span></div>';}).join("")+'</div>';

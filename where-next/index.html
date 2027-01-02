@@ -228,7 +228,7 @@ button,.kicker,.swhint,.count,.rail{-webkit-user-select:none;user-select:none;-w
 .consent.on .box svg{opacity:1}
 .consent p{margin:0;font:600 13px/1.45 Raleway,sans-serif}
 .consent p b{display:block;font-weight:800;margin-bottom:2px}
-.consent.vrow{width:auto;max-width:100%;background:none;border:0;padding:8px 0;margin:2px 0 0;gap:8px;align-items:center;min-height:38px} .consent.vrow .box{width:20px;height:20px;margin:0} .riv.tight{margin-top:-18px}
+.consent.vrow{width:auto;max-width:100%;background:none;border:0;padding:8px 0;margin:2px 0 0;gap:8px;align-items:center;min-height:38px} .consent.vrow .box{width:20px;height:20px;margin:0} .riv.tight{margin-top:-18px} .riv .chips+.lb,.riv .cnt+.lb{margin-top:16px} .riv .chips+.cnt{margin-top:14px}
 
 /* done */
 .summary{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:12px}
@@ -747,13 +747,13 @@ const hFits=id=>(HMATCH[id]||[]).some(x=>S.picks.includes(x));
 function drawAcc(){
   $("#acc").innerHTML=CAT.map(c=>{
     const n=c.k==="other"?(S.other.trim()?1:0)+ownIds().length:S.picks.filter(p=>ITEM[p]&&(ITEM[p].cat===c.k||(p==="golf"&&c.k==="cruise"))).length, open=S.open.includes(c.k);
-    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv">${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;
+    const opt=i=>`<button class="opt" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="bx">${TICK}</span><span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</span></button>${S.picks.includes(i[0])&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv">${ask3(i[0])}${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;
     const inner=c.k==="other"
       ? `${ownIds().map(id=>`<div class="ownrow"><span>${esc(ITEM[id].name)}</span><button class="lnk" type="button" data-pick="${id}">Remove</button></div>`).join("")}<button class="showall" type="button" data-typein="1" style="margin:0 0 10px">Type in a cruise or a trip</button>${S.other.trim()?`<div class="field"><label for="q-other">Where, or what</label><textarea id="q-other" placeholder="EXAMPLE: Scotland, a family reunion, a ship I loved">${esc(S.other)}</textarea></div>
          <div class="field"><label for="q-line">Any cruise line in mind</label><input id="q-line" type="text" placeholder="EXAMPLE: Seabourn" value="${esc(S.line)}"></div>`:""}`
       : c.k==="hosted"
       ? (([its,btn])=>`${BK?`<div class="bkin">${bkSVG(2)}<span><b>The threshold bucket. Jump in.</b>Most hosted trips need enough people to make them happen. Tick one and you are in its bucket. The more people who jump in, the closer it gets.</span></div>`:""}<div class="pics">${its.map(i=>{const q=PLACES.find(x=>x.id===i[0])||{c:["#1B2E6B","#4A78D4"]};const im=photo(i[0]);return `<div class="cell hc"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${S.picks.includes(i[0])}"><span class="ph2" style="${im?"":paint(q.c)}">${im?`<img src="${im}" alt="">`:""}<span class="bx">${TICK}</span></span><b>${i[1]}</b>${hFits(i[0])?'<small style="color:var(--blue);font-weight:700">Matches your picks</small>':""}<small>${i[2]}</small></button>${bucket(i[0])}${infoLink(i[0])}</div>`;}).join("")}</div>${btn}`)(some("hosted","",c.groups[0][1]))
-      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map((i,x)=>{const on=S.picks.includes(i[0]),pv=x%2?its[x-1][0]:"",tight=pv&&S.picks.includes(pv)&&(RIVERS[pv]||EV_TRIP[pv]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv${tight?" tight":""}">${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
+      : c.groups.map(g=>(g[0]?`<div class="gh">${g[0]}</div>`:"")+(([its,btn])=>(picsOn(g[1].map(i=>i[0]))?`<div class="pics sq">${its.map((i,x)=>{const on=S.picks.includes(i[0]),pv=x%2?its[x-1][0]:"",tight=pv&&S.picks.includes(pv)&&(RIVERS[pv]||EV_TRIP[pv]);return `<div class="cell"><button class="pic" type="button" data-pick="${i[0]}" aria-pressed="${on}">${face(i[0])}<b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</button>${infoLink(i[0])}</div>${on&&(RIVERS[i[0]]||EV_TRIP[i[0]])?`<div class="riv${tight?" tight":""}">${ask3(i[0])}${riverPick(i[0])}${vipTrip(i[0])}</div>`:""}`;}).join("")}</div>`:its.map(opt).join(""))+btn)(some(c.k,g[0],g[1]))).join("");
     return `<div class="sec${open?" open":""}${n?" has":""}"><button type="button" data-sec="${c.k}" aria-expanded="${open}"><span><b>${c.name}</b><small${c.k==="hosted"&&Object.keys(HMATCH).some(hFits)?' style="color:var(--blue);font-weight:700"':""}>${(h=>c.k==="hosted"&&h?`Potentially ${h} that match${h===1?"es":""} what you have selected so far`:c.eg)(Object.keys(HMATCH).filter(hFits).length)}</small></span>${n?`<em>${n} picked</em>`:""}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><i class="shx">${open?"Close":""}</i></button><div class="in"${open?"":" hidden"}>${c.k==="sport"?`<a class="railtop" href="${DEALS}sport-calendar.html" target="_blank" rel="noopener"><b>Open the sport events calendar</b><span>The big events of 2027 and 2028, with dates, packages and the cruises that are in town at the time. Tick the ones you want here.</span></a><a class="railtop" href="${DEALS}golf-cruises.html" target="_blank" rel="noopener"><b>See all 17 golf cruises</b><span>Play as you sail with Azamara, 2027 and 2028. Maps, ports and golf prices.</span></a>`:""}${c.k==="train"&&railOn?`<a class="railtop" href="${RAILPDF}" target="_blank" rel="noopener"><b>Open the luxury rail brochure</b><span>94 pages of train trips for 2027 and 2028, from Railbookers. Find one you love, tick it here and I will arrange it for you.</span></a>`:""}${inner}<button class="shut" type="button" data-shut="1">Close ${c.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button></div></div>`;
   }).join("");
   const t=S.picks.length+(S.other.trim()?1:0), y=S.deckYes.length;
@@ -767,8 +767,11 @@ $("#acc").addEventListener("click",e=>{
   if(al){ S.all.push(al.dataset.all); drawAcc(); return; }
   if(e.target.closest("[data-typein]")){ drawOwn(); go("s-own"); return; }
   const mm=e.target.closest("[data-mm]"),s=e.target.closest("[data-sec]"),p=e.target.closest("[data-pick]"),vp=e.target.closest("[data-vip]"); let f="";
+  const ad=e.target.closest("[data-add]"),ct=e.target.closest("[data-ct]");
   if(vp){ vipSet(vp.dataset.vip); f=`[data-vip="${vp.dataset.vip}"]`; } else
-  if(mm){const d=mm.dataset,m=S.meta[d.mm]||(S.meta[d.mm]=blank());touch(d.mm);pickMulti(m.rivers,d.v,soloOf("rivers",d.mm));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
+  if(ad){ addOn(ad.dataset.add); f=`[data-add="${ad.dataset.add}"]`; } else
+  if(ct){const d=ct.dataset,m=S.meta[d.ct]||(S.meta[d.ct]=blank());touch(d.ct);m[d.f]=Math.min(20,Math.max(0,m[d.f]+(+d.by)));f=`[data-ct="${d.ct}"][data-by="${d.by}"]`;}
+  else if(mm){const d=mm.dataset,m=S.meta[d.mm]||(S.meta[d.mm]=blank()),ff=d.f||"rivers";touch(d.mm);pickMulti(m[ff],d.v,soloOf(ff,d.mm));f=`[data-mm="${d.mm}"][data-v="${d.v}"]`;}
   else if(s){const k=s.dataset.sec,i=S.open.indexOf(k); if(i<0)S.open.push(k); else S.open.splice(i,1); f=`[data-sec="${k}"]`;}
   else if(p){toggle(p.dataset.pick); f=`[data-pick="${p.dataset.pick}"]`;}
   else return;
@@ -783,11 +786,20 @@ function afterPicks(){
 }
 
 /* ---------- order, dates and price ---------- */
-const ANYR="Any river", SPT=["On a cruise","Tickets and hotel only"], WIN={"March to June":"Mar,Apr,May,Jun","July to September":"Jul,Aug,Sep"}, RIVERS={antarctica:["Standard","Extended with the Falklands and South Georgia"],"h-tahiti":Object.keys(WIN),games:SPT,monaco:SPT,theopen:SPT,ryder:SPT,wimbledon:SPT,rwc:SPT,f1:["Melbourne","Miami","Silverstone","Singapore","Abu Dhabi","Any race"],euroriver:["Danube","Rhine","Moselle","Main","Rhône and Saône","Seine","Douro","Garonne, Bordeaux","Elbe",ANYR],xmas:["Danube","Rhine","Moselle","Main",ANYR]};
-const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOrder(p,RIVERS[id]):[]; };
+const ANYR="Any river", SPT=["On a cruise","Tickets and hotel only"], WIN={"March to June":"Mar,Apr,May,Jun","July to September":"Jul,Aug,Sep"}, STAY=["Budget","Mid range","Luxury"], ADD={gorillas:["safari","With a safari","Add on a safari","Before or after the gorillas"],safari:["gorillas","With mountain gorillas","Add mountain gorillas","Before or after your safari"],zambezi:["gorillas","With mountain gorillas","Add mountain gorillas","Before or after the Zambezi"]}, RIVERS={gorillas:STAY.concat(ADD.gorillas[1]),safari:[ADD.safari[1]],zambezi:[ADD.zambezi[1]],antarctica:["Standard","Extended with the Falklands and South Georgia"],"h-tahiti":Object.keys(WIN),games:SPT,monaco:SPT,theopen:SPT,ryder:SPT,wimbledon:SPT,rwc:SPT,f1:["Melbourne","Miami","Silverstone","Singapore","Abu Dhabi","Any race"],euroriver:["Danube","Rhine","Moselle","Main","Rhône and Saône","Seine","Douro","Garonne, Bordeaux","Elbe",ANYR],xmas:["Danube","Rhine","Moselle","Main",ANYR]};
+const riversOf=id=>{ const p=(S.meta[id]||{}).rivers||[]; return RIVERS[id]?inOrder(p,RIVERS[id]).filter(v=>!ADD[id]||v!==ADD[id][1]||S.picks.includes(ADD[id][0])):[]; };
+/* an add on is a trip of its own, so it is counted and can be filled in. Taking it off takes that trip off again if this put it there */
+function addOn(id){ const [to,tag]=ADD[id],m=S.meta[id]||(S.meta[id]=blank()),on=riversOf(id).includes(tag),back=ADD[to]&&ADD[to][0]===id?ADD[to][1]:""; touch(id); m.rivers=m.rivers.filter(v=>v!==tag);
+  const o=S.meta[to]||(S.meta[to]=blank()); if(back)o.rivers=o.rivers.filter(v=>v!==back);
+  if(on){ if(o.via===id){ S.picks=S.picks.filter(x=>x!==to); delete S.meta[to]; } return; }
+  m.rivers.push(tag); if(back)o.rivers.push(back);
+  if(!S.picks.includes(to)){ S.picks.splice(S.picks.indexOf(id)+1,0,to); o.via=id; if(!o.years.length)o.years=m.years.slice(); if(!o.months.length)o.months=m.months.slice(); if(!o.party)o.party=m.party; if(m.soon)o.soon=true; } }
+const addRow=id=>{ if(!ADD[id])return ""; const on=riversOf(id).includes(ADD[id][1]); return `<button type="button" class="opt" data-add="${id}" aria-pressed="${on}" style="margin-top:12px"><span class="bx">${TICK}</span><span><b>${ADD[id][2]}</b><small>${ADD[id][3]}</small></span></button>${on&&id==="zambezi"?`<div class="lb" style="margin-top:14px">For the gorillas</div>${ask3("gorillas")}${multi("gorillas","rivers",STAY,riversOf("gorillas"),"What sort of accommodation? Pick all that suit")}`:""}`; };
+/* asked as soon as gorillas is ticked, because the lodge, the dates and the number of people decide the quote */
+const ask3=id=>{ if(id!=="gorillas")return ""; const m=S.meta[id]||blank(); return multi(id,"years",YEARS,m.years,"Which years? Pick all that suit")+multi(id,"months",[ANY].concat(MONTHS),m.months,"Which months? Pick all that suit")+count(id,"party",m.party,"How many people?",""); };
 /* the rivers travel in the trip name, so the sheet, the email page and the summary all carry them */
 const wname=id=>{ if(id==="other")return S.other.trim(); const v=riversOf(id); return ITEM[id].name+(v.length?": "+v.map(x=>x.replace(",","")).join(", "):""); };
-const riverPick=id=>RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),id==="h-tahiti"?"When in 2027? Pick both if either suits":RIVERS[id]===SPT?"Cruise or land? Pick both if either suits":id==="antarctica"?"Which voyage? Standard is 7 to 15 nights, extended is 16 to 25. Pick both if either suits":id==="f1"?"Which races? Pick all that suit":"Which rivers? Pick all that suit"):"";
+const riverPick=id=>id==="gorillas"?multi(id,"rivers",STAY,riversOf(id),"What sort of accommodation? Pick all that suit")+addRow(id):ADD[id]?addRow(id):RIVERS[id]?multi(id,"rivers",RIVERS[id],riversOf(id),id==="h-tahiti"?"When in 2027? Pick both if either suits":RIVERS[id]===SPT?"Cruise or land? Pick both if either suits":id==="antarctica"?"Which voyage? Standard is 7 to 15 nights, extended is 16 to 25. Pick both if either suits":id==="f1"?"Which races? Pick all that suit":"Which rivers? Pick all that suit"):"";
 const blank=()=>({years:[],months:[],budget:"",party:0,others:0,note:"",rivers:[],how:[],own:false,nohost:false,soon:false});
 /* Tick as many as you like. "Any month" and "No date yet" stand alone, so they clear the rest. */
 function pickMulti(list,v,solo){ const i=list.indexOf(v); if(i>-1){list.splice(i,1);return;} if(v===solo)list.length=0; else {const s=list.indexOf(solo);if(s>-1)list.splice(s,1);} list.push(v); }
@@ -816,7 +828,7 @@ function drawWhen(){
   const many=S.picks.length>=MANY;
   $("#when-h").textContent=many?"What is on your short list?":"Which comes first, and when?";
   $("#when-sub").innerHTML=many?`${S.picks.length>=7?`<p class="sub"><b style="color:var(--ink)">${S.picks.length} trips. Don\u2019t be daunted, be exhilarated.</b> Look at all the places you want to visit and experience.</p>`:""}<p class="sub">Tick the ones you want to focus on in the next year or two, and tell me when. The rest can live in your dreams until you are ready for them.</p>`:`<p class="sub">Move your favourites to the top and tap every year that suits.</p>`;
-  if(S.openWish===null) S.openWish="";   /* every trip starts closed */
+  if(S.openWish===null){ const g=S.meta.gorillas; S.openWish=S.picks.includes("gorillas")&&!S.editing&&!(g&&(g.party||g.rivers.some(v=>STAY.includes(v))))?"gorillas":""; }   /* every trip starts closed */
   $("#whenlist").innerHTML=S.picks.map((id,i)=>{
     const it=ITEM[id]||{sub:"",year:""}, m=S.meta[id]||(S.meta[id]=blank()), open=S.openWish===id;
     /* ship and dates of a hosted trip show once it is opened, so the closed row just says Hosted.
@@ -836,6 +848,7 @@ function touch(id){ if(!S.touched.includes(id))S.touched.push(id); }
 $("#whenlist").addEventListener("click",e=>{
   const mv=e.target.closest("[data-mv]"),ow=e.target.closest("[data-ow]"),mm=e.target.closest("[data-mm]"),ct=e.target.closest("[data-ct]"),bd=e.target.closest("[data-bd]"),ow2=e.target.closest("[data-own]"),so=e.target.closest("[data-soon]"),vp=e.target.closest("[data-vip]"); let f="";
   if(vp){ vipSet(vp.dataset.vip); f=`[data-vip="${vp.dataset.vip}"]`; } else
+  if(e.target.closest("[data-add]")){ const i=e.target.closest("[data-add]").dataset.add; addOn(i); f=`[data-add="${i}"]`; } else
   if(mv){const a=+mv.dataset.mv,c=a+(+mv.dataset.by);[S.picks[a],S.picks[c]]=[S.picks[c],S.picks[a]];}
   else if(so){const i=so.dataset.soon;touch(i);S.meta[i].soon=!S.meta[i].soon;f=`[data-soon="${i}"]`;}
   else if(ow){S.openWish=S.openWish===ow.dataset.ow?"":ow.dataset.ow;f=`[data-ow="${ow.dataset.ow}"]`;}
