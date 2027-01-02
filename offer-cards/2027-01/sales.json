@@ -1,5 +1,32 @@
 [
  {
+  "line": "Regent Seven Seas Cruises",
+  "headline": "Potentially US$850 bonus OBC/discounts",
+  "points": [
+   "US$350 shipboard credit per suite, anniversary voyages",
+   "US$250 new guest saving",
+   "US$250 referral saving"
+  ],
+  "book_by": "2027-12-31",
+  "no_end": true,
+  "rank": 1,
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/regent_anniversary.jpg",
+  "checked": "2027-01-02"
+ },
+ {
+  "line": "Regent Seven Seas Cruises",
+  "headline": "Free two category suite upgrade",
+  "points": [
+   "50% reduced deposits",
+   "Up to 30% off selected 2027 and 2028 sailings",
+   "Upgrades up to Penthouse, exclusions apply"
+  ],
+  "book_by": "2027-02-28",
+  "rank": 2,
+  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/regent_horizon.jpg",
+  "checked": "2027-01-02"
+ },
+ {
   "line": "Oceania Cruises",
   "headline": "New Year Sale: save up to 40%",
   "points": [
@@ -55,17 +82,6 @@
   "checked": "2027-01-01"
  },
  {
-  "line": "Cunard",
-  "headline": "The Destination Showcase",
-  "points": [
-   "A 5% deposit on selected 2027 and 2028 voyages",
-   "The deposit is non-refundable"
-  ],
-  "book_by": "2027-03-01",
-  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/cunard.jpg",
-  "checked": "2027-01-01"
- },
- {
   "line": "Silversea",
   "headline": "Save up to A$10,000 per suite",
   "points": [
@@ -74,17 +90,6 @@
   ],
   "book_by": "2027-03-02",
   "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/silversea.jpg",
-  "checked": "2027-01-01"
- },
- {
-  "line": "Princess Cruises",
-  "headline": "The 3 for Free Sale",
-  "points": [
-   "Up to A$300 per stateroom to spend on board",
-   "Free location upgrade and specialty dining voucher"
-  ],
-  "book_by": "2027-03-03",
-  "card": "https://6star4less.github.io/6s4l-assets/offer-cards/2027-01/princess.jpg",
   "checked": "2027-01-01"
  },
  {
